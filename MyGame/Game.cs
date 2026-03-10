@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -8,34 +9,60 @@ namespace MyGame
 {
     internal class Game
     {
-        static Person PersonList(int ID = 0)
-        {
-            switch (ID)
-            {
-                case 0:
-                    Person hero = new Person();
-                    hero.Name = "Hero";
-                    hero.lowDamage = 1;
-                    hero.highDamage = 4;
-                    hero.armorClass = 10;
-                    hero.HP = 20;
-                    hero.skin = 'H';
-                    return hero;
-                case 1:
-                    Person skelet = new Person();
-                    skelet.Name = "Skelet";
-                    skelet.HP = 10;
-                    skelet.armorClass = 5;
-                    skelet.lowDamage = 0;
-                    skelet.highDamage = 3;
-                    skelet.skin = 'S';
-                    return skelet;
-                default:
-                    return null;
+        //static Person PersonList(int ID = 0)
+        //{
+        //    switch (ID)
+        //    {
+        //        case 0:
 
-            }
-        }
-        static Person SearchHero(char[,] room, ref Person hero)
+        //            Person hero = new Person()
+        //            {
+        //                Name = "Hero",
+        //                lowDamage = 1,
+        //                highDamage = 4,
+        //                armorClass = 10,
+        //                HP = 20,
+        //                skin = 'H',
+        //                EXP = 0,
+        //                moveDistans = 1,
+        //                attackDistans = 1
+        //            };
+                    
+        //            return hero;
+        //        case 1:
+        //            Person skelet = new Person() 
+        //            {
+        //                Name = "Skelet",
+        //                HP = 10,
+        //                armorClass = 5,
+        //                lowDamage = 0,
+        //                highDamage = 3,
+        //                skin = 'S',
+        //                moveDistans = 1,
+        //                attackDistans = 1
+        //            };
+                    
+        //            return skelet;
+        //        case 2:
+        //            Person zombie = new Person()
+        //            {
+        //                Name = "Zombie",
+        //                HP = 15,
+        //                armorClass = 7,
+        //                lowDamage = 1,
+        //                highDamage = 6,
+        //                skin = 'Z',
+        //                moveDistans = 1,
+        //                attackDistans = 1
+        //            };
+        //            return zombie;
+        //        default:
+        //            return null;
+
+        //    }
+        //}
+        //Нужен для определения местаположения героя на карте. Нужен только в начале игры. Так же можно избавится задав координаты самому
+        static Person SearchHero(in char[,] room, ref Person hero)
         {
 
             for (int i = 0; i < room.GetLength(0); i++)
@@ -53,6 +80,7 @@ namespace MyGame
             }
             return null;
         }
+        //Сборка карты перед игрой. Можно отказатся в угоду меньшего размера игры и прописать массив в ручную
         static void VidRoom(char[,] room)
         {
             for (int i = 0; i < room.GetLength(1); i++)
@@ -73,7 +101,8 @@ namespace MyGame
                 room[room.GetLength(0) - 1, i] = '#';
             }
         }
-        static void WriteArray(char[,] Array)
+        //Отрисовка карты в каждом кадре
+        static void WriteArray(in char[,] Array)
         {
             for (int i = 0; i < Array.GetLength(0); i++)
             {
@@ -84,56 +113,184 @@ namespace MyGame
                 }
                 Console.WriteLine();
             }
+            Console.WriteLine();
+
         }
-        static void HeroMove(char[,] room, Person hero, Person mob, int x, int y)
+        //Метод для того чтобы двигать модельку героя. Работает так же как у ИИ
+        static void HeroMove(char[,] room, Person hero, int x, int y)
         {
             if (room[y, x] == '_')
             {
-                room[y, x] = room[hero.y, hero.x];
+                room[y, x] = hero.skin;
                 room[hero.y, hero.x] = '_';
                 hero.x = x;
                 hero.y = y;
             }
-            else if (room[y, x] == mob.skin)
-            {
-                FightMob(hero, mob);
-            }
         }
-        static void SpawnMob(char[,] room, Person mob)
+        //Метод затычка для первого спавна. В дальнейшем не используется
+        static Person SpawnMob(char[,] room)
         {
+            PersonList list = new PersonList();
             Random random = new Random();
+            Person mob;
+            if (random.Next(1, 11) > 9)
+                mob = list.zombie;
+            else
+                mob = list.skelet;
             while (true)
             {
                 mob.y = random.Next(1, room.GetLength(0) - 2);
                 mob.x = random.Next(3, room.GetLength(1) - 2);
-                if (room[mob.y, mob.x] == '_')
-                {
+
                     room[mob.y, mob.x] = mob.skin;
+                    return mob;
+
+            }
+        }
+        //Искуственный? Да! Интелект? Нет.
+        static void MobAI(char[,] room,ref Person mob, Person hero, Stats gameStats)
+        {
+            PersonList list = new PersonList();
+            Random rand = new Random();
+            //Проверка на смерть моба
+            if (mob.HP <= 0)
+            {
+                //Проверка абилки зомби
+                if (mob.skin == 'Z' && 5 >= rand.Next(1, 21))
+                {
+                    mob.HP = 1;
+                }
+                else
+                {
+                    //Сбор статистики
+                    gameStats.killMob++;
+                    switch (mob.skin)
+                    {
+                        case 'S':
+                            gameStats.killSkelet++;
+                            hero.EXP += rand.Next(1, 4);
+                            break;
+
+                        case 'Z':
+                            gameStats.killZombie++;
+                            hero.EXP += rand.Next(3, 8);
+                            break;
+                    }
+                    //Убираем моба с карты
+                    room[mob.y, mob.x] = '_';
+                    //Рандомим моба
+                    if (rand.Next(1, 11) > 9)
+                        mob = list.zombie;
+                    else
+                        mob = list.skelet;
+                    //Респавн моба
+                    while (true)
+                    {
+                        mob.y = rand.Next(1, room.GetLength(0) - 2);
+                        mob.x = rand.Next(1, room.GetLength(1) - 2);
+                        //Проверка на то свободно ли место
+                        if (room[mob.y, mob.x] == '_')
+                        {
+                            room[mob.y, mob.x] = mob.skin;
+                            return;
+                        }
+                    }
+                }
+            }
+            //Проверка области атаки 2 ным циклом
+            for (int i = mob.y - mob.attackDistans; i <= mob.y + mob.attackDistans; i++)
+            {
+                for (int j = mob.x - mob.attackDistans; j <= mob.x + mob.attackDistans; j++)
+                {
+                    //Проверка обьекта на скин героя
+                    if (room[i, j] == hero.skin)
+                    {
+                        //Проверка КД
+                        if (rand.Next(1, 21) > hero.armorClass)
+                        {
+                            //Непосредственно атака
+                            hero.HP -= rand.Next(mob.lowDamage, mob.highDamage);
+                        }
+                        //После того как был найден враг не важнр успешная атака или нет завершает ход
+                        return;
+                    }
+                }
+            }
+           //В случаи если атака не прошла ходит
+
+           //В каждой проверке сверяет свои координаты и героя и при первом же тру ходит и завершает ход
+
+            //Тут проверяет находится ли он выше героя или нет
+            if (mob.y < hero.y)
+            {
+                //тут он проверяет свободна ли клетка
+                if (room[mob.y + mob.moveDistans, mob.x] == '_')
+                {
+                    //Спавнит свою модельку на клетку ниже по y
+                    room[mob.y + mob.moveDistans, mob.x] = mob.skin;
+                    //Удаляет старую модельку
+                    room[mob.y, mob.x] = '_';
+                    //Записывает себе новые координаты
+                    mob.y += mob.moveDistans;
                     return;
                 }
             }
-        }
-
-        static void MoveMob(char[,] room, Person mob, Person hero)
-        {
-            if (mob.y < hero.y)
-                HeroMove(room, mob, hero, mob.x, mob.y + 1);
+            //Тут проверяет находится ли он ниже героя или нет
             else if (mob.y > hero.y)
-                HeroMove(room, mob, hero, mob.x, mob.y - 1);
+            {
+                if (room[mob.y - mob.moveDistans, mob.x] == '_')
+                {
+                    room[mob.y - mob.moveDistans, mob.x] = mob.skin;
+                    room[mob.y, mob.x] = '_';
+                    mob.y -= mob.moveDistans;
+                    return;
+                }
+            }
+            //Тут проверяет находится ли он левее героя или нет
             else if (mob.x < hero.x)
-                HeroMove(room, mob, hero, mob.x + 1, mob.y);
+            {
+                if (room[mob.y, mob.x + mob.moveDistans] == '_')
+                {
+                    room[mob.y, mob.x + mob.moveDistans] = mob.skin;
+                    room[mob.y, mob.x] = '_';
+                    mob.x += mob.moveDistans;
+                    return;
+                }
+            }
+            //Тут проверяет находится ли он правее героя или нет
             else if (mob.x > hero.x)
-                HeroMove(room, mob, hero, mob.x - 1, mob.y);
+            {
+                if (room[mob.y, mob.x - mob.moveDistans] == '_')
+                {
+                    room[mob.y, mob.x - mob.moveDistans] = mob.skin;
+                    room[mob.y, mob.x] = '_';
+                    mob.x -= mob.moveDistans;
+                    return;
+                }
+            }
+
         }
-        static void FightMob(Person character1, Person character2)
+        //Алгоритм битв
+        static void FightMob(Person hero, Person mob, char[,] room)
         {
             Random rand = new Random();
-            if (rand.Next(1, 20) >= character2.armorClass)
+            //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
+            int d20 = rand.Next(1, 21);
+            //Двойной цикл для сканирования территории атаки на предмет нахождения в ней врага
+            for (int i = hero.y - hero.attackDistans; i <= hero.y + hero.attackDistans; i++)
             {
-                character2.HP -= rand.Next(character1.lowDamage, character1.highDamage);
+                for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
+                {
+                    //Проверка на наличие в территоррии врага и сразу на пробитие
+                    if (room[i, j] == mob.skin && d20 >= mob.armorClass)
+                    {
+                        mob.HP -= rand.Next(hero.lowDamage, hero.highDamage);
+                        return;
+                    }
+                }
             }
         }
-        static bool SearchMob(char[,] room, Person mob)
+        /*static bool SearchMob(in char[,] room, in Person mob)
         {
 
             for (int i = 0; i < room.GetLength(0); i++)
@@ -159,11 +316,16 @@ namespace MyGame
                 case 'S':
                     gameStats.killSkelet++;
                     break;
+                case 'Z':
+                    gameStats.killZombie++; 
+                    break;
             }
         }
-
-        static void HUD(Person hero,Person mob, Stats gameStats, ConsoleKey key,in bool debugingMode = false)
+        */
+        //Отрисовка HUD
+        static void HUD(in Person hero,in Person mob,in Stats gameStats,in ConsoleKey key,in bool debugingMode = false)
         {
+            //Отрисовка HUD с включенным дебаг модом
             if (debugingMode)
             {
                 Console.WriteLine($"  Hero \t\t\t\t  {mob.Name} \v");
@@ -172,20 +334,40 @@ namespace MyGame
                 Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {mob.armorClass}");
                 Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {mob.skin}");
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {mob.y} X: {mob.y} \v");
+                Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
-                Console.WriteLine($"Last key: {key}");
+                Console.WriteLine($" Last key: {key}");
             }
+            //Отрисовка HUD с выключенным дебаг модом
             else
             {
                 Console.WriteLine($"  Hero\t\t  {mob.Name} \v");
                 Console.WriteLine($" HP: {hero.HP}\t\t HP: {mob.HP}");
                 Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage}");
                 Console.WriteLine($" Armor class: {hero.armorClass}");
+                Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
             }
         }
+
+        //static void EXPstats(Person hero, in Person mob)
+        //{
+        //    Random random = new Random();
+        //    switch (mob.skin)
+        //    {
+        //        case 'S':
+        //            hero.EXP += random.Next(1, 4);
+        //            break;
+        //        case 'Z':
+        //            hero.EXP += random.Next(3, 8);
+        //            break;
+        //    }
+        //}
         public static void GameRun(bool debugingMode,Stats stats, out Stats gameStats)
         {
+
+            PersonList list = new PersonList();
+
             char[,] Room = new char[10, 20];
 
             gameStats = new Stats()
@@ -196,13 +378,13 @@ namespace MyGame
             VidRoom(Room);
             Room[Room.GetLength(0) / 2, 1] = 'H';
 
-            Person hero = PersonList(0);
+            Person hero = list.hero;
 
             hero = SearchHero(Room, ref hero);
 
-            Person mob = PersonList(1);
+            Person mob = SpawnMob(Room);
 
-            SpawnMob(Room, mob);
+            
 
             ConsoleKey key = ConsoleKey.Enter;
 
@@ -211,47 +393,40 @@ namespace MyGame
                 Console.Clear();
                 WriteArray(Room);
                 Console.WriteLine();
-                HUD(hero, mob, gameStats, key,in debugingMode);
+                HUD(hero, mob, gameStats, key, debugingMode);
                 key = Console.ReadKey().Key;
                 switch (key)
                 {
                     case ConsoleKey.W:
-                        HeroMove(Room, hero, mob, hero.x, hero.y - 1);
+                        HeroMove(Room, hero, hero.x, hero.y - 1);
                         break;
                     case ConsoleKey.S:
-                        HeroMove(Room, hero, mob, hero.x, hero.y + 1);
+                        HeroMove(Room, hero, hero.x, hero.y + 1);
                         break;
                     case ConsoleKey.D:
-                        HeroMove(Room, hero, mob, hero.x + 1, hero.y);
+                        HeroMove(Room, hero, hero.x + 1, hero.y);
                         break;
                     case ConsoleKey.A:
-                        HeroMove(Room, hero, mob, hero.x - 1, hero.y);
+                        HeroMove(Room, hero, hero.x - 1, hero.y);
+                        break;
+                    case ConsoleKey.E:
+                        FightMob(hero, mob, Room);
+                        break;
+                    case ConsoleKey.Escape:
+                        GameMenu.Menu(hero, gameStats);
                         break;
 
                 }
                 if (hero.HP <= 0)
                     break;
 
-                if (SearchMob(Room, mob))
-                {
-                    if (mob.HP > 0)
-                        MoveMob(Room, mob, hero);
-                    else if (mob.HP <= 0)
-                    {
-                        Room[mob.y, mob.x] = '_';
-                        CollectStats(gameStats, mob);
-                    }
-                }
-                else
-                {
-                    mob = PersonList(1);
-                    SpawnMob(Room, mob);
-                }
+                MobAI(Room,ref mob, hero, gameStats);
 
             }
             stats.death++;
             stats.killMob += gameStats.killMob;
             stats.killSkelet += gameStats.killSkelet;
+            stats.killZombie += gameStats.killZombie;
         }
     }
 }
