@@ -1,42 +1,39 @@
 ﻿using System;
-using System.Xml;
-using static System.Diagnostics.DebuggableAttribute;
 
 namespace MyGame
 {
     internal class Program
     {
-        static bool GameOver(Stats stats)
+        static bool GameOver(in Stats stats)
         {
             byte choice = 0;
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("\v\v\t\t\t\tGame Over \v");
-                Console.WriteLine($"\t\t\t      Total kills: {stats.killMob} \v");
+                Console.WriteLine("\v\v\t\t Game Over \v");
+                Console.WriteLine($"\t Total kills: {stats.killMob} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t\t\t\t Restart \v");
+                    Console.WriteLine("\t Restart \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t\t Restart \v");
+                    Console.WriteLine("\t Restart \v");
                 }
 
                 if (choice == 1)
                 {
-                    Console.Write("\t\t\t\t ");
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine(" Back \v");
+                    Console.WriteLine("\t Back \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t\t  Back \v");
+                    Console.WriteLine("\t Back \v");
                 }
                 var key = Console.ReadKey().Key;
                 switch (key)
@@ -65,21 +62,23 @@ namespace MyGame
                 }
             }
         }
-        static void Statistics(Stats stats)
+
+        static void Statistics(in Stats stats)
         {
             Console.Clear();
-            Console.WriteLine("\t\t\t       Statistics \v\v");
-            Console.WriteLine($"\t\t\t      Total kills: {stats.killMob} \v");
-            Console.WriteLine($"\t\t\t     Kills Skelets: {stats.killSkelet} \v");
-            Console.WriteLine($"\t\t\t      Total death: {stats.death} \v");
-            Console.Write("\t\t\t\t ");
+            Console.WriteLine("\v\v\t\t Statistics \v");
+            Console.WriteLine($"\t Total kills: {stats.killMob} \v");
+            Console.WriteLine($"\t Kills Skelets: {stats.killSkelet} \v");
+            Console.WriteLine($"\t Kills Zombie: {stats.killZombie} \v");
+            Console.WriteLine($"\t Total death: {stats.death} \v");
             Console.BackgroundColor = ConsoleColor.White;
             Console.ForegroundColor = ConsoleColor.Black;
-            Console.WriteLine(" Back \v");
+            Console.WriteLine("\t Back \v");
             Console.ResetColor();
             Console.ReadKey();
             return;
         }
+
         static void Settings(ref bool debugingMode)
         {
             bool work = true;
@@ -87,31 +86,30 @@ namespace MyGame
             while (work)
             {
                 Console.Clear();
-                Console.Write("\t\t\t      ");
-                Console.WriteLine("\v\v Settings \v\v");
+                Console.WriteLine("\v\v\t\t Settings \v\v");
 
                 if (choiceY == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine($"\t\t\t Debuging mode: {debugingMode} \v");
+                    Console.WriteLine($"\t Debuging mode: {debugingMode} \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine($"\t\t\t Debuging mode: {debugingMode} \v");
+                    Console.WriteLine($"\t Debuging mode: {debugingMode} \v");
                 }
 
                 if (choiceY == 1)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t\t\t\t Back \v");
+                    Console.WriteLine("\t Back \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t\t Back \v");
+                    Console.WriteLine("\t Back \v");
                 }
                 var key = Console.ReadKey().Key;
                 switch (key)
@@ -141,6 +139,7 @@ namespace MyGame
                 }
             }
         }
+
         static void Main()
         {
             byte choice = 0;
@@ -156,56 +155,54 @@ namespace MyGame
             while (work)
             {
                 Console.Clear();
-                Console.WriteLine("\v\v\t\t\t\t Menu \v\v");
+                Console.WriteLine("\v\v\t\t Menu \v\v");
 
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t\t\t\t Play \v");
+                    Console.WriteLine("\t Play \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t\t Play \v");
+                    Console.WriteLine("\t Play \v");
                 }
 
                 if (choice == 1)
                 {
-                    Console.Write("\t\t\t      ");
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine(" Settings \v");
+                    Console.WriteLine("\t Settings \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t       Settings \v");
+                    Console.WriteLine("\t Settings \v");
                 }
 
                 if (choice == 2)
                 {
-                    Console.Write("\t\t\t     ");
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine(" Statistics \v");
+                    Console.WriteLine("\t Statistics \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t      Statistics \v");
+                    Console.WriteLine("\t Statistics \v");
                 }
 
                 if (choice == 3)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t\t\t\t Exit \v");
+                    Console.WriteLine("\t Exit \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t\t\t\t Exit \v");
+                    Console.WriteLine("\t Exit \v");
                 }
                 var key = Console.ReadKey().Key;
                 switch (key)
