@@ -17,8 +17,22 @@
         public int attackDistans;
         public int EXPmin;
         public int EXPmax;
+        public int isBoss;
 
     }
+    public enum Triggers
+    {
+        OnHit,
+        OnDamageGain,
+        OnDeath,
+    }
+
+    public class Passives
+    {
+        string Name;
+        Triggers Conditions;
+    }
+
     internal class Stats
     {
         public int killMob;
@@ -55,6 +69,7 @@
             attackDistans = 1,
             EXPmin = 2,
             EXPmax = 4,
+            isBoss = 0
         };
 
         public Person zombie = new Person()
@@ -69,6 +84,7 @@
             attackDistans = 1,
             EXPmin = 4,
             EXPmax = 6,
+            isBoss = 0
         };
 
         public Person archer = new Person()
@@ -83,6 +99,21 @@
             attackDistans = 2,
             EXPmin = 3,
             EXPmax = 5,
+            isBoss = 0
+        };
+        public Person Vampyr = new Person()
+        {
+            Name = "Vampyr",
+            HP = 50,
+            armorClass = 10,
+            lowDamage = 5,
+            highDamage = 15,
+            skin = 'V',
+            moveDistans = 1,
+            attackDistans = 1,
+            EXPmin = 20,
+            EXPmax = 35,
+            isBoss = 1,
         };
     }
 

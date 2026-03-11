@@ -259,13 +259,19 @@ namespace MyGame
                     //Убираем моба с карты
                     room[mob.y, mob.x] = '_';
                     //Рандомим моба
-                    byte spawn = (byte) rand.Next(1, 11);
-                    if (spawn > 7)
-                        mob = list.zombie;
-                    else if (spawn > 5)
-                        mob = list.archer;
+                    //Проверка на босса
+                    if (gameStats.killMob % 45 == 0 && gameStats.killMob > 30)
+                        mob = list.Vampyr;
                     else
-                        mob = list.skelet;
+                    {
+                        byte spawn = (byte)rand.Next(1, 101);
+                        if (spawn > 45)
+                            mob = list.zombie;
+                        else if (spawn > 35)
+                            mob = list.archer;
+                        else
+                            mob = list.skelet;
+                    }
                     //Респавн моба
                     while (true)
                     {
@@ -292,13 +298,15 @@ namespace MyGame
                         byte diceCheck = (byte)(rand.Next(1, 21));
                         if (diceCheck > hero.armorClass || diceCheck == 20)
                         {
+                            int damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
                             //Проверка крита
                             if (diceCheck == 20)
-                                hero.HP -= rand.Next(mob.lowDamage, mob.highDamage + 1) * 2;
+                                hero.HP -= damage * 2;
                             else
                             //Непосредственно атака
-                            hero.HP -= rand.Next(mob.lowDamage, mob.highDamage + 1);
-
+                            hero.HP -= damage;
+                            if (mob.skin == 'V')
+                                mob.HP += damage / 2;
                         }
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
                         return;
