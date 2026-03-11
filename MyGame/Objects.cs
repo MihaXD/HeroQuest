@@ -32,7 +32,7 @@
         public Person hero = new Person()
         {
             Name = "Hero",
-            lowDamage = 1,
+            lowDamage = 2,
             highDamage = 4,
             armorClass = 10,
             HP = 20,
@@ -67,8 +67,8 @@
             skin = 'Z',
             moveDistans = 1,
             attackDistans = 1,
-            EXPmin = 3,
-            EXPmax = 7,
+            EXPmin = 4,
+            EXPmax = 6,
         };
 
         public Person archer = new Person()
@@ -77,7 +77,7 @@
             HP = 6,
             armorClass = 7,
             lowDamage = 1,
-            highDamage = 8,
+            highDamage = 6,
             skin = 'A',
             moveDistans = 1,
             attackDistans = 2,
