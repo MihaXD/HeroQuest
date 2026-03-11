@@ -140,7 +140,7 @@ namespace MyGame
             }
         }
 
-        static void Main()
+        static void Main(string[] agrs)
         {
             byte choice = 0;
             bool debugingMode = false;
