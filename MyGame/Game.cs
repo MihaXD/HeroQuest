@@ -493,6 +493,8 @@ namespace MyGame
 
             while (true)
             {
+                if (hero.HP <= 0)
+                    break;
                 Console.Clear();
                 WriteArray(Room);
                 Console.WriteLine();
@@ -520,8 +522,7 @@ namespace MyGame
                         break;
 
                 }
-                if (hero.HP <= 0)
-                    break;
+                
 
                 MobAI(Room,ref mob, hero, gameStats);
 
