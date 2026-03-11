@@ -16,6 +16,8 @@ namespace MyGame
         public char skin;
         public int moveDistans;
         public int attackDistans;
+        public int EXPmin;
+        public int EXPmax;
 
     }
     internal class Stats
@@ -24,6 +26,7 @@ namespace MyGame
         public int death;
         public int killSkelet;
         public int killZombie;
+        public int killArcher;
     }
     internal class PersonList
     {
@@ -44,26 +47,44 @@ namespace MyGame
         {
             Name = "Skelet",
             HP = 10,
-            armorClass = 5,
-            lowDamage = 0,
+            armorClass = 9,
+            lowDamage = 1,
             highDamage = 3,
             skin = 'S',
             moveDistans = 1,
-            attackDistans = 1
+            attackDistans = 1,
+            EXPmin = 2,
+            EXPmax = 4,
         };
 
         public Person zombie = new Person()
         {
             Name = "Zombie",
-            HP = 15,
-            armorClass = 7,
-            lowDamage = 1,
-            highDamage = 6,
+            HP = 20,
+            armorClass = 5,
+            lowDamage = 2,
+            highDamage = 4,
             skin = 'Z',
             moveDistans = 1,
-            attackDistans = 1
+            attackDistans = 1,
+            EXPmin = 3,
+            EXPmax = 7,
         };
-    }
+
+        public Person archer = new Person()
+        {
+            Name = "Archer",
+            HP = 6,
+            armorClass = 7,
+            lowDamage = 1,
+            highDamage = 8,
+            skin = 'A',
+            moveDistans = 1,
+            attackDistans = 2,
+            EXPmin = 3,
+            EXPmax = 5,
+        };
+        }
 
     internal class Cost
     {
