@@ -71,6 +71,7 @@ namespace MyGame
         static void Upgrade(Person hero)
         {
             byte choice = 0;
+            Cost cost = new Cost();
             while (true)
             {
                 Console.Clear();
@@ -80,12 +81,12 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine($"\t Upgrade damage: {hero.lowDamage + 1} - {hero.highDamage + 1} Coin: -2 \v");
+                    Console.WriteLine($"\t Upgrade damage: {hero.lowDamage + 1} - {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine($"\t Upgrade damage: {hero.lowDamage + 1} - {hero.highDamage + 1} Coin: -2 \v");
+                    Console.WriteLine($"\t Upgrade damage: {hero.lowDamage + 1} - {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
                 if (hero.armorClass == 15)
@@ -108,12 +109,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -6 \v");
+                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{ cost.costUpgradeArmorClass} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -6 \v");
+                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{cost.costUpgradeArmorClass} \v");
                     }
                 }
                 if (hero.HP == 20)
@@ -136,12 +137,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Heal potion: +5 HP Coin: -1 \v");
+                        Console.WriteLine($"\t Heal potion: +5 HP Coin: -{cost.costHealPotion} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Heal potion: +5 HP Coin: -1 \v");
+                        Console.WriteLine($"\t Heal potion: +5 HP Coin: -{cost.costHealPotion} \v");
                     }
                 }
 
@@ -171,30 +172,32 @@ namespace MyGame
                         switch (choice)
                         {
                             case 0:
-                                if (hero.EXP >= 2)
+                                if (hero.EXP >= cost.costUpgradeDamage)
                                 {
-                                    hero.EXP -= 2;
+                                    hero.EXP -= cost.costUpgradeDamage;
                                     hero.lowDamage++;
                                     hero.highDamage++;
+                                    cost.costUpgradeDamage += 2;
                                 }
                                 break;
                             case 1:
-                                if (hero.EXP >= 6 && hero.armorClass != 15)
+                                if (hero.EXP >= cost.costUpgradeArmorClass && hero.armorClass != 15)
                                 {
-                                    hero.EXP -= 6;
+                                    hero.EXP -= cost.costUpgradeArmorClass;
                                     hero.armorClass++;
+                                    cost.costUpgradeArmorClass += 2; 
                                 }
                                 break;
                             case 2:
-                                if (hero.EXP >= 1 && hero.HP <= 15)
+                                if (hero.EXP >= cost.costHealPotion && hero.HP <= 15)
                                 {
-                                    hero.EXP -= 1;
+                                    hero.EXP -= cost.costHealPotion;
                                     hero.HP += 5;
                                 }
-                                else if (hero.EXP >= 1 && hero.HP != 20)
+                                else if (hero.EXP >= cost.costHealPotion && hero.HP != 20)
                                 {
                                     int remainder = 20 - hero.HP;
-                                    hero.EXP -= 1;
+                                    hero.EXP -= cost.costHealPotion;
                                     hero.HP += remainder;
                                 }
                                 break;
