@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace MyGame
+﻿namespace MyGame
 {
     internal class Person
     {
@@ -86,7 +84,7 @@ namespace MyGame
             EXPmin = 3,
             EXPmax = 5,
         };
-        }
+    }
 
     internal class Cost
     {

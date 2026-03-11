@@ -225,12 +225,12 @@ namespace MyGame
                                 }
                                 break;
                             case 3:
-                                if (hero.EXP >= cost.costHealPotion && hero.HP <= 15)
+                                if (hero.EXP >= cost.costHealPotion && hero.HP <= (hero.HPmax - 5))
                                 {
                                     hero.EXP -= cost.costHealPotion;
                                     hero.HP += 5;
                                 }
-                                else if (hero.EXP >= cost.costHealPotion && hero.HP != 20)
+                                else if (hero.EXP >= cost.costHealPotion && hero.HP != hero.HPmax)
                                 {
                                     int remainder = 20 - hero.HP;
                                     hero.EXP -= cost.costHealPotion; 
