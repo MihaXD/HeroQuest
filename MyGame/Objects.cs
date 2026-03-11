@@ -65,6 +65,12 @@ namespace MyGame
         };
     }
 
+    internal class Cost
+    {
+        public int costUpgradeDamage = 2;
+        public int costUpgradeArmorClass = 6;
+        public int costHealPotion = 2;
+    }
     //internal class KeyBinds
     //{
     //    public ConsoleKey Up = ConsoleKey.W;
