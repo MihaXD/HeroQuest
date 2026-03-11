@@ -495,6 +495,7 @@ namespace MyGame
             {
                 if (hero.HP <= 0)
                     break;
+
                 Console.Clear();
                 WriteArray(Room);
                 Console.WriteLine();

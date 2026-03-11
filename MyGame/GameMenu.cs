@@ -80,12 +80,12 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine($"\t Upgrade damage: {hero.lowDamage + 1} - {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
+                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine($"\t Upgrade damage: {hero.lowDamage + 1} - {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
+                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
                 if (hero.armorClass == 15)
@@ -204,7 +204,6 @@ namespace MyGame
                                 if (hero.EXP >= cost.costUpgradeDamage)
                                 {
                                     hero.EXP -= cost.costUpgradeDamage;
-                                    hero.lowDamage++;
                                     hero.highDamage++;
                                     cost.costUpgradeDamage += 2;
                                 }
