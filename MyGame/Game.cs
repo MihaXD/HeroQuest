@@ -475,6 +475,9 @@ namespace MyGame
                 killSkelet = 0,
                 killArcher = 0
             };
+
+            Cost cost = new Cost();
+
             VidRoom(Room);
             Room[Room.GetLength(0) / 2, Room.GetLength(1) / 2] = 'H';
 
@@ -513,7 +516,7 @@ namespace MyGame
                         FightMob(hero, mob, Room);
                         break;
                     case ConsoleKey.Escape:
-                        GameMenu.Menu(hero, gameStats);
+                        GameMenu.Menu(hero, gameStats, cost);
                         break;
 
                 }
