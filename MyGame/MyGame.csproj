@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{D9738094-DD31-4AE8-852A-7F85179DB9C4}</ProjectGuid>
+    <ProjectGuid>{B33E699F-A9CD-3448-AC9E-4101E6FD40C2}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <RootNamespace>MyGame</RootNamespace>
     <AssemblyName>MyGame</AssemblyName>
