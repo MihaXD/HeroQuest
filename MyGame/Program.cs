@@ -70,6 +70,7 @@ namespace MyGame
             Console.WriteLine($"\t Total kills: {stats.killMob} \v");
             Console.WriteLine($"\t Kills Skelets: {stats.killSkelet} \v");
             Console.WriteLine($"\t Kills Zombie: {stats.killZombie} \v");
+            Console.WriteLine($"\t Kills Archers: {stats.killArcher} \v");
             Console.WriteLine($"\t Total death: {stats.death} \v");
             Console.BackgroundColor = ConsoleColor.White;
             Console.ForegroundColor = ConsoleColor.Black;

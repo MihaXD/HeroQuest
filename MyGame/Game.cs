@@ -244,26 +244,33 @@ namespace MyGame
                     {
                         case 'S':
                             gameStats.killSkelet++;
-                            hero.EXP += rand.Next(1, 4);
+                            hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
                             break;
 
                         case 'Z':
                             gameStats.killZombie++;
-                            hero.EXP += rand.Next(3, 8);
+                            hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                            break;
+                        case 'A':
+                            gameStats.killArcher++;
+                            hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
                             break;
                     }
                     //Убираем моба с карты
                     room[mob.y, mob.x] = '_';
                     //Рандомим моба
-                    if (rand.Next(1, 11) > 9)
+                    byte spawn = (byte) rand.Next(1, 11);
+                    if (spawn > 7)
                         mob = list.zombie;
+                    else if (spawn > 5)
+                        mob = list.archer;
                     else
                         mob = list.skelet;
                     //Респавн моба
                     while (true)
                     {
-                        mob.y = rand.Next(1, room.GetLength(0) - 2);
-                        mob.x = rand.Next(1, room.GetLength(1) - 2);
+                        mob.y = rand.Next(5, room.GetLength(0) - 5);
+                        mob.x = rand.Next(5, room.GetLength(1) - 5);
                         //Проверка на то свободно ли место
                         if (room[mob.y, mob.x] == '_')
                         {
@@ -282,10 +289,16 @@ namespace MyGame
                     if (room[i, j] == hero.skin)
                     {
                         //Проверка КД
-                        if (rand.Next(1, 21) > hero.armorClass)
+                        byte diceCheck = (byte)(rand.Next(1, 21));
+                        if (diceCheck > hero.armorClass || diceCheck == 20)
                         {
+                            //Проверка крита
+                            if (diceCheck == 20)
+                                hero.HP -= rand.Next(mob.lowDamage, mob.highDamage + 1) * 2;
+                            else
                             //Непосредственно атака
-                            hero.HP -= rand.Next(mob.lowDamage, mob.highDamage);
+                            hero.HP -= rand.Next(mob.lowDamage, mob.highDamage + 1);
+
                         }
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
                         return;
@@ -360,8 +373,18 @@ namespace MyGame
                     //Проверка на наличие в территоррии врага и сразу на пробитие
                     if (room[i, j] == mob.skin && d20 >= mob.armorClass)
                     {
-                        mob.HP -= rand.Next(hero.lowDamage, hero.highDamage);
-                        return;
+                        //Проверка крита
+                        if (d20 == 20)
+                        {
+                            mob.HP -= rand.Next(hero.lowDamage, hero.highDamage) * 2;
+                            return;
+                        }
+                        else
+                        {
+                            mob.HP -= rand.Next(hero.lowDamage, hero.highDamage);
+                            return;
+                        }
+
                     }
                 }
             }
@@ -449,7 +472,8 @@ namespace MyGame
             gameStats = new Stats()
             {
                 killMob = 0,
-                killSkelet = 0
+                killSkelet = 0,
+                killArcher = 0
             };
             VidRoom(Room);
             Room[Room.GetLength(0) / 2, Room.GetLength(1) / 2] = 'H';
@@ -503,6 +527,7 @@ namespace MyGame
             stats.killMob += gameStats.killMob;
             stats.killSkelet += gameStats.killSkelet;
             stats.killZombie += gameStats.killZombie;
+            stats.killArcher += gameStats.killArcher;
         }
     }
 }
