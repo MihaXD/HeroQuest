@@ -197,7 +197,7 @@ namespace MyGame
                                 else if (hero.EXP >= cost.costHealPotion && hero.HP != 20)
                                 {
                                     int remainder = 20 - hero.HP;
-                                    hero.EXP -= cost.costHealPotion;
+                                    hero.EXP -= cost.costHealPotion; 
                                     hero.HP += remainder;
                                 }
                                 break;

@@ -7,6 +7,7 @@ namespace MyGame
 
         public string Name;
         public int HP;
+        public int HPmax;
         public int x;
         public int y;
         public int lowDamage;
@@ -37,6 +38,7 @@ namespace MyGame
             highDamage = 4,
             armorClass = 10,
             HP = 20,
+            HPmax = 20,
             skin = 'H',
             EXP = 0,
             moveDistans = 1,
