@@ -9,6 +9,8 @@
         public int x;
         public int y;
         public int lowDamage;
+        public int BreakthroughArmor;
+        public double CritDamage;
         public int highDamage;
         public int armorClass;
         public int EXP;
@@ -35,6 +37,8 @@
             lowDamage = 1,
             highDamage = 4,
             armorClass = 10,
+            CritDamage = 1,
+            BreakthroughArmor = 0,
             HP = 20,
             HPmax = 20,
             skin = 'H',
