@@ -82,30 +82,33 @@ namespace MyGame
         static void onDeathActivation (Person mob, Person Hero)
         {
             Random rand = new Random();
-            switch (mob.Passive)
+            for (int i = 0; i < mob.Passive.Length; i++)
             {
-                case "Undead":
-                    if (rand.Next(1, 21) >= 8 - mob.HP)
-                        mob.HP = 1;
-                    return;
-                case "Explosive":
-                    if (rand.Next(1, 21) >= Hero.armorClass)
-                        Hero.HP -= 10;
-                    else
-                        Hero.HP -= 5;
-                    return;
-                case "Venomous":
-                    Hero.HPmax --;
-                    return;
-                case "Rich":
-                    Hero.EXP += rand.Next (mob.EXPmin, mob.EXPmax + 1);
-                    return;
-                case "Tasty":
-                    Hero.HP += rand.Next(1, 9);
-                    return;
-                default:
-                    return;
+                switch (mob.Passive[i])
+                {
+                    case "Undead":
+                        if (rand.Next(1, 21) >= 8 - mob.HP)
+                            mob.HP = 1;
+                        return;
+                    case "Explosive":
+                        if (rand.Next(1, 21) >= Hero.armorClass)
+                            Hero.HP -= 10;
+                        else
+                            Hero.HP -= 5;
+                        return;
+                    case "Venomous":
+                        Hero.HPmax--;
+                        return;
+                    case "Rich":
+                        Hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                        return;
+                    case "Tasty":
+                        Hero.HP += rand.Next(1, 9);
+                        return;
+                    default:
+                        return;
 
+                }
             }
 
         }
@@ -113,37 +116,40 @@ namespace MyGame
         static void onHitActivation(Person mob, Person hero, int damage)
         {
             Random rand = new Random();
-            switch (mob.Passive)
+            for (int i = 0; i < mob.Passive.Length; i++)
             {
-                case "Vampirism":
-                    mob.HP += damage;
-                    break;
-                case "Thrust":
-                    mob.HP ++;
-                    break;
-                case "Stealer":
-                    hero.EXP --;
-                    mob.EXPmax ++;
-                    break;
-                case "Double atack":
-                    //Проверка КД
-                    byte diceCheck = (byte)(rand.Next(1, 21));
-                    if (diceCheck > hero.armorClass || diceCheck == 20)
-                    {
-                        damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-                        //Проверка крита
-                        if (diceCheck == 20)
-                            hero.HP -= damage * 2;
-                        else
-                            //Непосредственно атака
-                            hero.HP -= damage;
-                        // Прроверка на пассивку при попадании
+                switch (mob.Passive[i])
+                {
+                    case "Vampirism":
+                        mob.HP += damage;
+                        break;
+                    case "Thrust":
+                        mob.HP++;
+                        break;
+                    case "Stealer":
+                        hero.EXP--;
+                        mob.EXPmax++;
+                        break;
+                    case "Double atack":
+                        //Проверка КД
+                        byte diceCheck = (byte)(rand.Next(1, 21));
+                        if (diceCheck > hero.armorClass || diceCheck == 20)
+                        {
+                            damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
+                            //Проверка крита
+                            if (diceCheck == 20)
+                                hero.HP -= damage * 2;
+                            else
+                                //Непосредственно атака
+                                hero.HP -= damage;
+                            // Прроверка на пассивку при попадании
 
-                    }
-                    //После того как был найден враг не важнр успешная атака или нет завершает ход
-                    return;
-                default:
-                    break;
+                        }
+                        //После того как был найден враг не важнр успешная атака или нет завершает ход
+                        return;
+                    default:
+                        break;
+                }
             }
 
         }
@@ -151,28 +157,31 @@ namespace MyGame
         static void onDamageGain(Person mob, Person hero, int damage)
         {
             Random rand = new Random();
-            switch (mob.Passive)
+            for (int i = 0; i < mob.Passive.Length; i++)
             {
-                case "Dissolution":
-                    if (rand.Next(1, 21) < 5)
-                        if (hero.armorClass != 10)
-                            hero.armorClass --;
-                    if (rand.Next(1, 21) < 5)
-                        if (hero.highDamage != hero.lowDamage)
-                            hero.highDamage--;
-                    break;
-                case "Thorns":
-                    hero.HP--;
-                    break;
-                case "Endurance":
-                    damage = damage / 2;
-                    break;
-                case "Fragile":
-                    damage++;
-                    break;
-                default:
-                    break;
+                switch (mob.Passive[i])
+                {
+                    case "Dissolution":
+                        if (rand.Next(1, 21) < 5)
+                            if (hero.armorClass != 10)
+                                hero.armorClass--;
+                        if (rand.Next(1, 21) < 5)
+                            if (hero.highDamage != hero.lowDamage)
+                                hero.highDamage--;
+                        break;
+                    case "Thorns":
+                        hero.HP--;
+                        break;
+                    case "Endurance":
+                        damage = damage / 2;
+                        break;
+                    case "Fragile":
+                        damage++;
+                        break;
+                    default:
+                        break;
 
+                }
             }
 
         }

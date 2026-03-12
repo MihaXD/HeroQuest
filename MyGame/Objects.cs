@@ -21,7 +21,7 @@ namespace MyGame
         public int EXPmin;
         public int EXPmax;
         public bool isBoss;
-        public string Passive;
+        public string[] Passive;
 
     }
     public enum Triggers
@@ -74,7 +74,7 @@ namespace MyGame
             EXPmin = 2,
             EXPmax = 4,
             isBoss = false,
-            Passive = null
+            Passive = new string[] { "" }
         };
 
         public Person zombie = new Person()
@@ -90,7 +90,7 @@ namespace MyGame
             EXPmin = 4,
             EXPmax = 6,
             isBoss = false,
-            Passive = "Undead"
+            Passive = new string [] { "Undead" }
         };
 
         public Person archer = new Person()
@@ -106,7 +106,7 @@ namespace MyGame
             EXPmin = 3,
             EXPmax = 5,
             isBoss = false,
-            Passive = null
+            Passive = new string[] {""}
         };
         public Person Vampyr = new Person()
         {
@@ -121,7 +121,7 @@ namespace MyGame
             EXPmin = 20,
             EXPmax = 35,
             isBoss = true,
-            Passive = "Vampirism"
+            Passive = new string[] { "Vampirism" }
         };
     }
 
@@ -198,12 +198,15 @@ namespace MyGame
         };
         public Passives CheckPassive(Person mob, Triggers Condition)
         {
-            string name = mob.Passive;
-            foreach (Passives Passive in Ability)
+            for (int i = 0; i < mob.Passive.Length; i++)
             {
-                if (Passive.Name == name)
-                    if (Condition == Passive.Conditions)
-                        return Passive;
+                string name = mob.Passive[i];
+                foreach (Passives Passive in Ability)
+                {
+                    if (Passive.Name == name)
+                        if (Condition == Passive.Conditions)
+                            return Passive;
+                }
             }
             return null;
         }
