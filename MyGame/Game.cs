@@ -371,10 +371,10 @@ namespace MyGame
                 for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
                 {
                     //Проверка на наличие в территоррии врага и сразу на пробитие
-                    if (room[i, j] == mob.skin && d20 >= mob.armorClass)
+                    if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
                     {
                         //Проверка крита
-                        if (d20 <= 20)
+                        if (d20 == 20)
                         {
                             int damage = rand.Next(hero.lowDamage, hero.highDamage);
                             mob.HP -= (int) (damage * hero.CritDamage);

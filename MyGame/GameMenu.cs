@@ -113,13 +113,42 @@ namespace MyGame
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Crit. Damage: {100 * (hero.CritDamage - 1 + 0.1)} Coin: -{cost.costUpgradeCritDamage} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Damage: {100 * (hero.CritDamage - 1 + 0.1)}% Coin: -{cost.costUpgradeCritDamage} \v");
+                    }
+                }
+
+                if (hero.BreakthroughArmor == 5)
+                {
+                    if (choice == 2)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Breakthrough Armor: MAX \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Breakthrough Armor: MAX \v");
+                    }
+                }
+                else
+                {
+                    if (choice == 2)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{cost.costUpgradeBreakthroughArmor} \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{cost.costUpgradeBreakthroughArmor} \v");
                     }
                 }
 
                 if (hero.armorClass == 15)
                 {
-                    if (choice == 2)
+                    if (choice == 3)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -133,7 +162,7 @@ namespace MyGame
                 }
                 else
                 {
-                    if (choice == 2)
+                    if (choice == 3)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -148,7 +177,7 @@ namespace MyGame
 
                 if (hero.HPmax == 40)
                 {
-                    if (choice == 3)
+                    if (choice == 4)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -162,7 +191,7 @@ namespace MyGame
                 }
                 else
                 {
-                    if (choice == 3)
+                    if (choice == 4)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -177,7 +206,7 @@ namespace MyGame
 
                 if (hero.HP == hero.HPmax)
                 {
-                    if (choice == 4)
+                    if (choice == 5)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -191,7 +220,7 @@ namespace MyGame
                 }
                 else
                 {
-                    if (choice == 4)
+                    if (choice == 5)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -204,7 +233,7 @@ namespace MyGame
                     }
                 }
 
-                if (choice == 5)
+                if (choice == 6)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
@@ -223,7 +252,7 @@ namespace MyGame
                             choice--;
                         break;
                     case ConsoleKey.S:
-                        if (choice < 5)
+                        if (choice < 6)
                             choice++;
                         break;
                     case ConsoleKey.Enter:
@@ -246,6 +275,14 @@ namespace MyGame
                                 }
                                 break;
                             case 2:
+                                if (hero.EXP >= cost.costUpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
+                                {
+                                    hero.EXP -= cost.costUpgradeBreakthroughArmor;
+                                    hero.BreakthroughArmor++;
+                                    cost.costUpgradeBreakthroughArmor += 2;
+                                }
+                                break;
+                            case 3:
                                 if (hero.EXP >= cost.costUpgradeArmorClass && hero.armorClass != 15)
                                 {
                                     hero.EXP -= cost.costUpgradeArmorClass;
@@ -253,7 +290,7 @@ namespace MyGame
                                     cost.costUpgradeArmorClass += 2; 
                                 }
                                 break;
-                            case 3:
+                            case 4:
                                 if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 40)
                                 {
                                     hero.EXP -= cost.costUpgradeHPmax;
@@ -261,7 +298,7 @@ namespace MyGame
                                     cost.costUpgradeHPmax += 2;
                                 }
                                 break;
-                            case 4:
+                            case 5:
                                 if (hero.EXP >= cost.costHealPotion && hero.HP <= (hero.HPmax - 5))
                                 {
                                     hero.EXP -= cost.costHealPotion;
@@ -274,7 +311,7 @@ namespace MyGame
                                     hero.HP += remainder;
                                 }
                                 break;
-                            case 5:
+                            case 6:
                                 return;
 
                         }
