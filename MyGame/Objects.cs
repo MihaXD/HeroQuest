@@ -1,4 +1,7 @@
-﻿namespace MyGame
+﻿using System.Collections.Generic;
+using System.Xml.Linq;
+
+namespace MyGame
 {
     internal class Person
     {
@@ -17,7 +20,8 @@
         public int attackDistans;
         public int EXPmin;
         public int EXPmax;
-        public int isBoss;
+        public bool isBoss;
+        public string Passive;
 
     }
     public enum Triggers
@@ -29,8 +33,8 @@
 
     public class Passives
     {
-        string Name;
-        Triggers Conditions;
+        public string Name;
+        public Triggers Conditions;
     }
 
     internal class Stats
@@ -69,22 +73,24 @@
             attackDistans = 1,
             EXPmin = 2,
             EXPmax = 4,
-            isBoss = 0
+            isBoss = false,
+            Passive = "Explosive"
         };
 
         public Person zombie = new Person()
-        {
+        {// 2-4 5
             Name = "Zombie",
-            HP = 20,
+            HP = 15,
             armorClass = 5,
             lowDamage = 2,
-            highDamage = 4,
+            highDamage = 3,
             skin = 'Z',
             moveDistans = 1,
             attackDistans = 1,
             EXPmin = 4,
             EXPmax = 6,
-            isBoss = 0
+            isBoss = false,
+            Passive = "Undead"
         };
 
         public Person archer = new Person()
@@ -99,7 +105,8 @@
             attackDistans = 2,
             EXPmin = 3,
             EXPmax = 5,
-            isBoss = 0
+            isBoss = false,
+            Passive = "Vampirism"
         };
         public Person Vampyr = new Person()
         {
@@ -113,7 +120,35 @@
             attackDistans = 1,
             EXPmin = 20,
             EXPmax = 35,
-            isBoss = 1,
+            isBoss = true,
+            Passive = "Vampirism"
+        };
+    }
+    
+    internal class PassiveList
+    {
+        public Passives FindPassive(string name)
+        {
+            if (Undead.Name == name) return Undead;
+            if (Vampirism.Name == name) return Vampirism;
+
+            return null;
+        }
+
+        public Passives Undead = new Passives()
+        { /// Нормально работает
+            Name = "Undead",
+            Conditions = Triggers.OnDeath
+        };
+        public Passives Explosive = new Passives()
+        {/// Не работает
+            Name = "Explosive",
+            Conditions = Triggers.OnDeath
+        };
+        public Passives Vampirism = new Passives()
+        {/// Не работает
+            Name = "Vampirism",
+            Conditions = Triggers.OnHit
         };
     }
 

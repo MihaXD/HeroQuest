@@ -62,6 +62,62 @@ namespace MyGame
         //    }
         //}
         //Нужен для определения местаположения героя на карте. Нужен только в начале игры. Так же можно избавится задав координаты самому
+        
+
+        //Проверка на то, стриггерилась ли пассивка
+        static bool isTriggered (Triggers Trigger, Person User)
+        {
+            PassiveList List = new PassiveList ();
+            Passives check = List.FindPassive(User.Passive);
+            if (check != null)
+            {
+                if (Trigger == check.Conditions)
+                    return true;
+            }
+            return false;
+        }
+        //Активация посмертной пассивки
+        static bool onDeathActivation (Person mob, ref Person Hero)
+        {
+            PassiveList List = new PassiveList();
+            Passives check = List.FindPassive(mob.Passive);
+            Random rand = new Random();
+            switch (check.Name)
+            {
+                case "Undead":
+                    if (rand.Next(1, 21) >= 8 - mob.HP)
+                    {
+                        mob.HP = 1;
+                        return false;
+                    }
+                    else
+                    return true;
+                case "Explosive":
+                    Hero.highDamage += 2000;
+                    return true;
+                default:
+                    return true;
+
+            }
+
+        }
+        //Активация пассивки при попадании
+        static void onHitActivation(ref Person mob, int damage)
+        {
+            PassiveList List = new PassiveList();
+            Passives check = List.FindPassive(mob.Passive);
+            Random rand = new Random();
+            switch (check.Name)
+            {
+                case "Vampirism":
+                    mob.HP += damage / 2;
+                    break;
+                default:
+                    break;
+
+            }
+
+        }
         static Person SearchHero(in char[,] room, ref Person hero)
         {
 
@@ -224,19 +280,26 @@ namespace MyGame
             }
         }
         //Искуственный? Да! Интелект? Нет.
-        static void MobAI(char[,] room,ref Person mob, Person hero, Stats gameStats)
+        static void MobAI(char[,] room,ref Person mob, ref Person hero, Stats gameStats)
         {
             PersonList list = new PersonList();
             Random rand = new Random();
+            bool isDead;
             //Проверка на смерть моба
             if (mob.HP <= 0)
             {
+                // Прроверка на пассивку при смерти
+                if (isTriggered (Triggers.OnDeath, mob))
+                    isDead = onDeathActivation (mob, ref hero);
+                else
+                    isDead = true;
                 //Проверка абилки зомби
-                if (mob.skin == 'Z' && 5 >= rand.Next(1, 21))
+                /* if (mob.skin == 'Z' && 5 >= rand.Next(1, 21))
                 {
                     mob.HP = 1;
                 }
-                else
+                else */
+                if (isDead)
                 {
                     //Сбор статистики
                     gameStats.killMob++;
@@ -305,8 +368,10 @@ namespace MyGame
                             else
                             //Непосредственно атака
                             hero.HP -= damage;
-                            if (mob.skin == 'V')
-                                mob.HP += damage / 2;
+                            // Прроверка на пассивку при попадании
+                            if (isTriggered(Triggers.OnHit, mob))
+                                onHitActivation(ref mob, damage);
+
                         }
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
                         return;
@@ -533,7 +598,7 @@ namespace MyGame
                 }
                 
 
-                MobAI(Room,ref mob, hero, gameStats);
+                MobAI(Room,ref mob, ref hero, gameStats);
 
             }
             stats.death++;
