@@ -300,7 +300,7 @@ namespace MyGame
                                     cost.costUpgradeHPmax += 2;
                                 }
                                 break;
-                            case 3:
+                            case 5:
                                 int heal = Random.Next(2, 9);
                                 if (hero.EXP >= cost.costHealPotion && hero.HP <= (hero.HPmax - heal))
                                 {

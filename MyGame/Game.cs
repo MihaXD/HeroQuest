@@ -509,7 +509,6 @@ namespace MyGame
                         //Проверка крита
                         if (d20 == 20)
                         {
-                            int damage = rand.Next(hero.lowDamage, hero.highDamage);
                             mob.HP -= (int) (damage * hero.CritDamage);
                             return;
                         }
