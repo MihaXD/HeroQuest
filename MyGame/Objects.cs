@@ -36,13 +36,13 @@
             Name = "Hero",
             lowDamage = 1,
             highDamage = 4,
-            armorClass = 10,
+            armorClass = 7,
             CritDamage = 1,
             BreakthroughArmor = 0,
-            HP = 20,
-            HPmax = 20,
+            HP = 15,
+            HPmax = 15,
             skin = 'H',
-            EXP = 0,
+            EXP = 20,
             moveDistans = 1,
             attackDistans = 1
         };

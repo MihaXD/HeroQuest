@@ -295,6 +295,7 @@ namespace MyGame
                                 {
                                     hero.EXP -= cost.costUpgradeHPmax;
                                     hero.HPmax += 5;
+                                    hero.HP = hero.HPmax;
                                     cost.costUpgradeHPmax += 2;
                                 }
                                 break;

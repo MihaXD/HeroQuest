@@ -488,7 +488,7 @@ namespace MyGame
 
             Person mob = SpawnMob(Room);
 
-            
+            StartShop.CreatePerson(hero, cost);
 
             ConsoleKey key = ConsoleKey.Enter;
 
