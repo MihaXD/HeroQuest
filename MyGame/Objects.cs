@@ -74,7 +74,7 @@ namespace MyGame
             EXPmin = 2,
             EXPmax = 4,
             isBoss = false,
-            Passive = "Explosive"
+            Passive = null
         };
 
         public Person zombie = new Person()
@@ -106,7 +106,7 @@ namespace MyGame
             EXPmin = 3,
             EXPmax = 5,
             isBoss = false,
-            Passive = "Vampirism"
+            Passive = null
         };
         public Person Vampyr = new Person()
         {
@@ -124,13 +124,96 @@ namespace MyGame
             Passive = "Vampirism"
         };
     }
-    
+
     internal class PassiveList
     {
-        public Passives FindPassive(string name)
+        public Passives[] Ability = new Passives[]
+        {
+             new Passives()
+             {
+                 Name = "Undead",
+                 Conditions = Triggers.OnDeath
+             },
+            new Passives()
+            {
+            Name = "Explosive",
+            Conditions = Triggers.OnDeath
+            },
+            new Passives()
+            {
+            Name = "Vampirism",
+            Conditions = Triggers.OnHit
+            },
+            new Passives()
+            {
+            Name = "Venomous",
+            Conditions = Triggers.OnDeath
+            },
+            new Passives()
+            {
+            Name = "Rich",
+            Conditions = Triggers.OnDeath
+            },
+            new Passives()
+            {
+            Name = "Tasty",
+            Conditions = Triggers.OnDeath
+            },
+            new Passives()
+            {
+            Name = "Stealer",
+            Conditions = Triggers.OnHit
+            },
+            new Passives()
+            {
+            Name = "Thrust",
+            Conditions = Triggers.OnHit
+            },
+            new Passives()
+            {
+            Name = "Double atack",
+            Conditions = Triggers.OnHit
+            },
+            new Passives()
+            {
+            Name = "Dissolution",
+            Conditions = Triggers.OnDamageGain
+            },
+            new Passives()
+            {
+            Name = "Thorns",
+            Conditions = Triggers.OnDamageGain
+            },
+            new Passives()
+            {
+            Name = "Endurance",
+            Conditions = Triggers.OnDamageGain
+            },
+            new Passives()
+            {
+            Name = "Fragile",
+            Conditions = Triggers.OnDamageGain
+            },
+
+        };
+        public Passives CheckPassive(Person mob, Triggers Condition)
+        {
+            string name = mob.Passive;
+            foreach (Passives Passive in Ability)
+            {
+                if (Passive.Name == name)
+                    if (Condition == Passive.Conditions)
+                        return Passive;
+            }
+            return null;
+        }
+    }
+    
+        /*public Passives FindPassive(string name)
         {
             if (Undead.Name == name) return Undead;
             if (Vampirism.Name == name) return Vampirism;
+            if (Explosive.Name == name) return Explosive;
 
             return null;
         }
@@ -150,7 +233,7 @@ namespace MyGame
             Name = "Vampirism",
             Conditions = Triggers.OnHit
         };
-    }
+    } */
 
     internal class Cost
     {
