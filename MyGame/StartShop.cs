@@ -149,12 +149,12 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Back \v");
+                    Console.WriteLine("\t Start \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine("\t Back \v");
+                    Console.WriteLine("\t Start \v");
                 }
                 var key = Console.ReadKey().Key;
                 switch (key)

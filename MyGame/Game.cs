@@ -89,24 +89,24 @@ namespace MyGame
                     case "Undead":
                         if (rand.Next(1, 21) >= 8 - mob.HP)
                             mob.HP = 1;
-                        return;
+                        break;
                     case "Explosive":
                         if (rand.Next(1, 21) >= Hero.armorClass)
                             Hero.HP -= 10;
                         else
                             Hero.HP -= 5;
-                        return;
+                        break;
                     case "Venomous":
                         Hero.HPmax--;
-                        return;
+                        break;
                     case "Rich":
                         Hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
-                        return;
+                        break;
                     case "Tasty":
                         Hero.HP += rand.Next(1, 9);
-                        return;
+                        break;
                     default:
-                        return;
+                        break;
 
                 }
             }
@@ -122,14 +122,14 @@ namespace MyGame
                 {
                     case "Vampirism":
                         mob.HP += damage;
-                        break;
+                        continue;
                     case "Thrust":
                         mob.HP++;
-                        break;
+                        continue;
                     case "Stealer":
                         hero.EXP--;
                         mob.EXPmax++;
-                        break;
+                        continue;
                     case "Double atack":
                         //Проверка КД
                         byte diceCheck = (byte)(rand.Next(1, 21));
@@ -146,9 +146,9 @@ namespace MyGame
 
                         }
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
-                        return;
+                        continue;
                     default:
-                        break;
+                        continue;
                 }
             }
 
