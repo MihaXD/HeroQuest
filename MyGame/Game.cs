@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace MyGame
 {
@@ -27,7 +28,7 @@ namespace MyGame
         //                moveDistans = 1,
         //                attackDistans = 1
         //            };
-                    
+
         //            return hero;
         //        case 1:
         //            Person skelet = new Person() 
@@ -41,7 +42,7 @@ namespace MyGame
         //                moveDistans = 1,
         //                attackDistans = 1
         //            };
-                    
+
         //            return skelet;
         //        case 2:
         //            Person zombie = new Person()
@@ -62,6 +63,128 @@ namespace MyGame
         //    }
         //}
         //Нужен для определения местаположения героя на карте. Нужен только в начале игры. Так же можно избавится задав координаты самому
+
+
+        //Проверка на то, стриггерилась ли пассивка
+        //Активация посмертной пассивки
+        static void isTriggered(Triggers Trigger, Person User, Person Opponent, int damage = 0)
+        {
+            PassiveList List = new PassiveList();
+            Passives check = List.CheckPassive(User, Trigger);
+            if (check != null)
+                if (Trigger == Triggers.OnDeath)
+                    onDeathActivation(User, Opponent);
+                else if (Trigger == Triggers.OnHit)
+                    onHitActivation(User, Opponent, damage);
+                else onDamageGain(User, Opponent, damage);
+            return;
+        }
+        static void onDeathActivation (Person mob, Person Hero)
+        {
+            Random rand = new Random();
+            for (int i = 0; i < mob.Passive.Length; i++)
+            {
+                switch (mob.Passive[i])
+                {
+                    case "Undead":
+                        if (rand.Next(1, 21) >= 8 - mob.HP)
+                            mob.HP = 1;
+                        return;
+                    case "Explosive":
+                        if (rand.Next(1, 21) >= Hero.armorClass)
+                            Hero.HP -= 10;
+                        else
+                            Hero.HP -= 5;
+                        return;
+                    case "Venomous":
+                        Hero.HPmax--;
+                        return;
+                    case "Rich":
+                        Hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                        return;
+                    case "Tasty":
+                        Hero.HP += rand.Next(1, 9);
+                        return;
+                    default:
+                        return;
+
+                }
+            }
+
+        }
+        //Активация пассивки при попадании
+        static void onHitActivation(Person mob, Person hero, int damage)
+        {
+            Random rand = new Random();
+            for (int i = 0; i < mob.Passive.Length; i++)
+            {
+                switch (mob.Passive[i])
+                {
+                    case "Vampirism":
+                        mob.HP += damage;
+                        break;
+                    case "Thrust":
+                        mob.HP++;
+                        break;
+                    case "Stealer":
+                        hero.EXP--;
+                        mob.EXPmax++;
+                        break;
+                    case "Double atack":
+                        //Проверка КД
+                        byte diceCheck = (byte)(rand.Next(1, 21));
+                        if (diceCheck > hero.armorClass || diceCheck == 20)
+                        {
+                            damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
+                            //Проверка крита
+                            if (diceCheck == 20)
+                                hero.HP -= damage * 2;
+                            else
+                                //Непосредственно атака
+                                hero.HP -= damage;
+                            // Прроверка на пассивку при попадании
+
+                        }
+                        //После того как был найден враг не важнр успешная атака или нет завершает ход
+                        return;
+                    default:
+                        break;
+                }
+            }
+
+        }
+
+        static void onDamageGain(Person mob, Person hero, int damage)
+        {
+            Random rand = new Random();
+            for (int i = 0; i < mob.Passive.Length; i++)
+            {
+                switch (mob.Passive[i])
+                {
+                    case "Dissolution":
+                        if (rand.Next(1, 21) < 5)
+                            if (hero.armorClass != 10)
+                                hero.armorClass--;
+                        if (rand.Next(1, 21) < 5)
+                            if (hero.highDamage != hero.lowDamage)
+                                hero.highDamage--;
+                        break;
+                    case "Thorns":
+                        hero.HP--;
+                        break;
+                    case "Endurance":
+                        damage = damage / 2;
+                        break;
+                    case "Fragile":
+                        damage++;
+                        break;
+                    default:
+                        break;
+
+                }
+            }
+
+        }
         static Person SearchHero(in char[,] room, ref Person hero)
         {
 
@@ -209,11 +332,12 @@ namespace MyGame
             PersonList list = new PersonList();
             Random random = new Random();
             Person mob;
-            if (random.Next(1, 11) > 9)
+            /*if (random.Next(1, 11) > 9)
                 mob = list.zombie;
             else
                 mob = list.skelet;
-            while (true)
+            while (true)*/
+            mob = list.skelet;
             {
                 mob.y = random.Next(5, room.GetLength(0) - 5);
                 mob.x = random.Next(5, room.GetLength(1) - 5);
@@ -224,58 +348,62 @@ namespace MyGame
             }
         }
         //Искуственный? Да! Интелект? Нет.
-        static void MobAI(char[,] room,ref Person mob, Person hero, Stats gameStats)
+        static void MobAI(char[,] room,ref Person mob, ref Person hero, Stats gameStats)
         {
             PersonList list = new PersonList();
             Random rand = new Random();
             //Проверка на смерть моба
             if (mob.HP <= 0)
             {
-                //Проверка абилки зомби
-                if (mob.skin == 'Z' && 5 >= rand.Next(1, 21))
+                isTriggered(Triggers.OnDeath, mob, hero);
+                if (mob.HP <= 0)
                 {
-                    mob.HP = 1;
-                }
-                else
-                {
-                    //Сбор статистики
-                    gameStats.killMob++;
-                    switch (mob.skin)
                     {
-                        case 'S':
-                            gameStats.killSkelet++;
-                            hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
-                            break;
-
-                        case 'Z':
-                            gameStats.killZombie++;
-                            hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
-                            break;
-                        case 'A':
-                            gameStats.killArcher++;
-                            hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
-                            break;
-                    }
-                    //Убираем моба с карты
-                    room[mob.y, mob.x] = '_';
-                    //Рандомим моба
-                    byte spawn = (byte) rand.Next(1, 11);
-                    if (spawn > 7)
-                        mob = list.zombie;
-                    else if (spawn > 5)
-                        mob = list.archer;
-                    else
-                        mob = list.skelet;
-                    //Респавн моба
-                    while (true)
-                    {
-                        mob.y = rand.Next(5, room.GetLength(0) - 5);
-                        mob.x = rand.Next(5, room.GetLength(1) - 5);
-                        //Проверка на то свободно ли место
-                        if (room[mob.y, mob.x] == '_')
+                        //Сбор статистики
+                        gameStats.killMob++;
+                        switch (mob.skin)
                         {
-                            room[mob.y, mob.x] = mob.skin;
-                            return;
+                            case 'S':
+                                gameStats.killSkelet++;
+                                hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                                break;
+
+                            case 'Z':
+                                gameStats.killZombie++;
+                                hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                                break;
+                            case 'A':
+                                gameStats.killArcher++;
+                                hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                                break;
+                        }
+                        //Убираем моба с карты
+                        room[mob.y, mob.x] = '_';
+                        //Рандомим моба
+                        //Проверка на босса
+                        /* if (gameStats.killMob % 45 == 0 && gameStats.killMob > 30)
+                            mob = list.Vampyr;
+                        else
+                        {*/
+                            byte spawn = (byte)rand.Next(1, 101);
+                            if (spawn > 45)
+                                mob = list.zombie;
+                            else if (spawn > 75)
+                                mob = list.archer;
+                            else
+                                mob = list.skelet;
+                        //}
+                        //Респавн моба
+                        while (true)
+                        {
+                            mob.y = rand.Next(5, room.GetLength(0) - 5);
+                            mob.x = rand.Next(5, room.GetLength(1) - 5);
+                            //Проверка на то свободно ли место
+                            if (room[mob.y, mob.x] == '_')
+                            {
+                                room[mob.y, mob.x] = mob.skin;
+                                return;
+                            }
                         }
                     }
                 }
@@ -292,12 +420,15 @@ namespace MyGame
                         byte diceCheck = (byte)(rand.Next(1, 21));
                         if (diceCheck > hero.armorClass || diceCheck == 20)
                         {
+                            int damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
+                            isTriggered(Triggers.OnHit, mob, hero, damage);
                             //Проверка крита
                             if (diceCheck == 20)
-                                hero.HP -= rand.Next(mob.lowDamage, mob.highDamage + 1) * 2;
+                                hero.HP -= damage * 2;
                             else
                             //Непосредственно атака
-                            hero.HP -= rand.Next(mob.lowDamage, mob.highDamage + 1);
+                            hero.HP -= damage;
+                            // Прроверка на пассивку при попадании
 
                         }
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
@@ -373,6 +504,8 @@ namespace MyGame
                     //Проверка на наличие в территоррии врага и сразу на пробитие
                     if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
                     {
+                        int damage = rand.Next(hero.lowDamage, hero.highDamage);
+                        isTriggered(Triggers.OnDamageGain, mob, hero, damage);
                         //Проверка крита
                         if (d20 == 20)
                         {
@@ -382,7 +515,7 @@ namespace MyGame
                         }
                         else
                         {
-                            mob.HP -= rand.Next(hero.lowDamage, hero.highDamage);
+                            mob.HP -= damage;
                             return;
                         }
 
@@ -526,7 +659,7 @@ namespace MyGame
                 }
                 
 
-                MobAI(Room,ref mob, hero, gameStats);
+                MobAI(Room,ref mob, ref hero, gameStats);
 
             }
             stats.death++;
