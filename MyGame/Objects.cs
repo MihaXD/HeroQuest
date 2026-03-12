@@ -93,9 +93,11 @@
     internal class Cost
     {
         public int costUpgradeDamage = 2;
-        public int costUpgradeArmorClass = 6;
+        public int costUpgradeArmorClass = 4;
         public int costHealPotion = 2;
         public int costUpgradeHPmax = 2;
+        public int costUpgradeCritDamage = 2;
+        public int costUpgradeBreakthroughArmor = 2;
     }
     //internal class KeyBinds
     //{

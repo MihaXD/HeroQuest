@@ -374,9 +374,10 @@ namespace MyGame
                     if (room[i, j] == mob.skin && d20 >= mob.armorClass)
                     {
                         //Проверка крита
-                        if (d20 == 20)
+                        if (d20 <= 20)
                         {
-                            mob.HP -= rand.Next(hero.lowDamage, hero.highDamage) * 2;
+                            int damage = rand.Next(hero.lowDamage, hero.highDamage);
+                            mob.HP -= (int) (damage * hero.CritDamage);
                             return;
                         }
                         else
