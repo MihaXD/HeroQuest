@@ -20,10 +20,6 @@ namespace MyGame
         public char skin;
         public int moveDistans;
         public int attackDistans;
-        public int EXPmin;
-        public int EXPmax;
-        public bool isBoss;
-        public string[] Passive;
 
     }
     public enum Triggers
@@ -65,68 +61,6 @@ namespace MyGame
             attackDistans = 1
         };
 
-        public Person skelet = new Person()
-        {
-            Name = "Skelet",
-            HP = 10,
-            armorClass = 9,
-            lowDamage = 1,
-            highDamage = 3,
-            skin = 'S',
-            moveDistans = 1,
-            attackDistans = 1,
-            EXPmin = 2,
-            EXPmax = 4,
-            isBoss = false,
-            Passive = new string[] { "" }
-        };
-
-        public Person zombie = new Person()
-        {// 2-4 5
-            Name = "Zombie",
-            HP = 15,
-            armorClass = 5,
-            lowDamage = 2,
-            highDamage = 3,
-            skin = 'Z',
-            moveDistans = 1,
-            attackDistans = 1,
-            EXPmin = 4,
-            EXPmax = 6,
-            isBoss = false,
-            Passive = new string [] { "Undead" }
-        };
-
-        public Person archer = new Person()
-        {
-            Name = "Archer",
-            HP = 6,
-            armorClass = 7,
-            lowDamage = 1,
-            highDamage = 6,
-            skin = 'A',
-            moveDistans = 1,
-            attackDistans = 2,
-            EXPmin = 3,
-            EXPmax = 5,
-            isBoss = false,
-            Passive = new string[] {""}
-        };
-        public Person Vampyr = new Person()
-        {
-            Name = "Vampyr",
-            HP = 50,
-            armorClass = 10,
-            lowDamage = 5,
-            highDamage = 15,
-            skin = 'V',
-            moveDistans = 1,
-            attackDistans = 1,
-            EXPmin = 20,
-            EXPmax = 35,
-            isBoss = true,
-            Passive = new string[] { "Vampirism" }
-        };
     }
 
     internal class PassiveList
@@ -200,20 +134,20 @@ namespace MyGame
             },
 
         };
-        public Passives CheckPassive(Person mob, Triggers Condition)
-        {
-            for (int i = 0; i < mob.Passive.Length; i++)
-            {
-                string name = mob.Passive[i];
-                foreach (Passives Passive in Ability)
-                {
-                    if (Passive.Name == name)
-                        if (Condition == Passive.Conditions)
-                            return Passive;
-                }
-            }
-            return null;
-        }
+        //public Passives CheckPassive(Mob mob, Triggers Condition)
+        //{
+        //    for (int i = 0; i < mob.Passive.Length; i++)
+        //    {
+        //        string name = mob.Passive[i];
+        //        foreach (Passives Passive in Ability)
+        //        {
+        //            if (Passive.Name == name)
+        //                if (Condition == Passive.Conditions)
+        //                    return Passive;
+        //        }
+        //    }
+        //    return null;
+        //}
     }
     
         /*public Passives FindPassive(string name)

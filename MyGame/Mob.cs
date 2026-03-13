@@ -25,6 +25,8 @@ namespace MyGame
         public int EXPmax;
         public bool isBoss;
         public string[] Passive;
+        private int destinationX;
+        private int destinationY;
 
 
         private Mob List(MobID ID)
@@ -129,42 +131,44 @@ namespace MyGame
             }
             //Убираем моба с карты
             room[y, x] = '_';
-            Spawn(room);
         }
 
-        public Mob Spawn(char[,] room)
+        private void Spawn(out Mob mob, char[,] room)
         {
             Random rand = new Random();
-            Mob mob = new Mob();
             //Рандомим моба
             //Проверка на босса
             /* if (gameStats.killMob % 45 == 0 && gameStats.killMob > 30)
-                mob = list.Vampyr;
+                mob.List.vampyr;
             else
             {*/
             byte spawn = (byte)rand.Next(1, 101);
             if (spawn > 45)
-                mob.List(MobID.skelet);
+                mob = List(MobID.skelet);
             else if (spawn > 75)
-                mob.List(MobID.zombie);
+                mob = List(MobID.zombie);
             else
-                mob.List(MobID.archer);
+                mob = List(MobID.archer);
             //}
             //Респавн моба
             while (true)
             {
                 mob.y = rand.Next(5, room.GetLength(0) - 5);
                 mob.x = rand.Next(5, room.GetLength(1) - 5);
+                
                 //Проверка на то свободно ли место
                 if (room[mob.y, mob.x] == '_')
                 {
                     room[mob.y, mob.x] = mob.skin;
-                    return mob;
+                    mob.destinationX = mob.x;
+                    mob.destinationY = mob.y;
+                    return;
                 }
             }
+            
         }
 
-        private void Attack(Person hero, char[,] room)
+        private bool Attack(Person hero, char[,] room)
         {
             Random rand = new Random();
             //Проверка области атаки 2 ным циклом
@@ -191,25 +195,74 @@ namespace MyGame
 
                         }
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
-                        return;
+                        return true;
                     }
                 }
             }
+            return false;
         }
 
-        private void Move(char[,] room, int NextY, int NextX)
+        private void Move(char[,] room, int destinationX,int destinationY)
         {
-            if (room[NextY, NextX] == '_')
+            int[] dx = { 0, 0, -1, 1 };
+            int[] dy = { -1, 1, 0, 0 };
+
+            int bestDist = int.MaxValue;
+            int bestDir = -1;
+
+            for (int i = 0; i < 4; i++)
             {
-                room[NextY, NextX] = skin;
+                int nx = x + dx[i];
+                int ny = y + dy[i];
+                // Проверяем, что клетка в пределах карты и свободна
+                if (nx >= 0 && nx < room.GetLength(1) - 1 && ny >= 0 && ny < room.GetLength(0) - 1 && room[ny, nx] == '_')
+                {
+                    int dist = Math.Abs(destinationX - nx) + Math.Abs(destinationY - ny);
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        bestDir = i;
+                    }
+                }
+            }
+
+            if (bestDir != -1)
+            {
+                // Перемещаем моба в bestDir
+                int newX = x + dx[bestDir];
+                int newY = y + dy[bestDir];
+                room[newY, newX] = skin;
                 room[y, x] = '_';
-                x = NextX;
-                y = NextY;
+                x = newX;
+                y = newY;
             }
         }
 
-        public void AI(Person hero, Stats gameStats, char[,] room)
+        bool HasLineOfSight(in Person hero,in char[,] room, int range = 1)
         {
+            if (x == hero.x)
+            {
+                int stepY = Math.Sign(hero.y - y) * range;
+                for (int _y = y + stepY; _y != hero.y; _y += stepY)
+                    if (room[_y, x] != '_')
+                        return false;
+                return true;
+            }
+            else if (y == hero.y)
+            {
+                int stepX = Math.Sign(hero.x - x) * range;
+                for (int _x = x + stepX; _x != hero.x; _x += stepX)
+                    if (room[y, _x] != '_')
+                        return false;
+                return true;
+            }
+            return false; // не на одной линии – нет прямой видимости
+        }
+
+        public void AI(ref Mob mob, Person hero, Stats gameStats, char[,] room)
+        {
+            Random random = new Random();
+            
             //Проверка на смерть моба
             if (HP <= 0)
             {
@@ -217,15 +270,35 @@ namespace MyGame
                 if (HP <= 0)
                 {
                     Death(hero, gameStats, room);
-                    Spawn(room);
+                    Spawn(out mob, room);
                     return;
+                }
+            }
+
+            if (!Attack(hero, room) && HasLineOfSight(hero, room))
+            {
+                mob.destinationX = hero.x;
+                mob.destinationY = hero.y;
+                Move(room, hero.x, hero.y);
+                return;
+            }
+            else if (!Attack(hero, room))
+            {
+                if (x == mob.destinationX && mob.y == destinationY)
+                {
+                    mob.destinationX = random.Next(5, room.GetLength(1) - 6);
+                    mob.destinationY = random.Next(5, room.GetLength(0) - 6);
+                    Move(room, mob.destinationX, mob.destinationY);
+                }
+                else
+                {
+                    Move(room, mob.destinationX, mob.destinationY);
                 }
             }
 
         }
 
     }
-
 
 
 }
