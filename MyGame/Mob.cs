@@ -52,12 +52,12 @@ namespace MyGame
                     return skelet;
                 case 1:
                     Mob zombie = new Mob()
-                    {// 2-4 5
+                    {
                         Name = "Zombie",
                         HP = 15,
                         armorClass = 5,
                         lowDamage = 2,
-                        highDamage = 3,
+                        highDamage = 4,
                         skin = 'Z',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -143,12 +143,14 @@ namespace MyGame
             else
             {*/
             byte spawn = (byte)rand.Next(1, 101);
-            if (spawn > 45)
-                mob = List(MobID.skelet);
-            else if (spawn > 75)
-                mob = List(MobID.zombie);
-            else
+            if (spawn >= 40 && spawn < 70)
                 mob = List(MobID.archer);
+            else if (spawn >= 70 && spawn < 100)
+                mob = List(MobID.zombie);
+            else if (spawn == 100)
+                mob = List(MobID.vampyr);
+            else
+                mob = List(MobID.skelet);
             //}
             //Респавн моба
             while (true)
@@ -168,7 +170,7 @@ namespace MyGame
             
         }
 
-        private bool Attack(Person hero, char[,] room)
+        private bool Attack(Person hero, char[,] room, Mob mob)
         {
             Random rand = new Random();
             //Проверка области атаки 2 ным циклом
@@ -184,7 +186,7 @@ namespace MyGame
                         if (diceCheck > hero.armorClass || diceCheck == 20)
                         {
                             int damage = rand.Next(lowDamage, highDamage + 1);
-                            //isTriggered(Triggers.OnHit, mob, hero, damage);
+                            PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
                             //Проверка крита
                             if (diceCheck == 20)
                                 hero.HP -= damage * 2;
@@ -266,7 +268,7 @@ namespace MyGame
             //Проверка на смерть моба
             if (HP <= 0)
             {
-                //Game.isTriggered(Triggers.OnDeath, mob, hero);
+                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
                 if (HP <= 0)
                 {
                     Death(hero, gameStats, room);
@@ -274,15 +276,15 @@ namespace MyGame
                     return;
                 }
             }
-
-            if (!Attack(hero, room) && HasLineOfSight(hero, room))
+            bool Checkhit = Attack(hero, room, mob);
+            if (!Checkhit && HasLineOfSight(hero, room))
             {
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
                 Move(room, hero.x, hero.y);
                 return;
             }
-            else if (!Attack(hero, room))
+            else if (!Checkhit)
             {
                 if (x == mob.destinationX && mob.y == destinationY)
                 {

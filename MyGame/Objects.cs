@@ -22,18 +22,7 @@ namespace MyGame
         public int attackDistans;
 
     }
-    public enum Triggers
-    {
-        OnHit,
-        OnDamageGain,
-        OnDeath,
-    }
-
-    public class Passives
-    {
-        public string Name;
-        public Triggers Conditions;
-    }
+    
 
     internal class Stats
     {
@@ -63,77 +52,77 @@ namespace MyGame
 
     }
 
-    internal class PassiveList
-    {
-        public Passives[] Ability = new Passives[]
-        {
-             new Passives()
-             {
-                 Name = "Undead",
-                 Conditions = Triggers.OnDeath
-             },
-            new Passives()
-            {
-            Name = "Explosive",
-            Conditions = Triggers.OnDeath
-            },
-            new Passives()
-            {
-            Name = "Vampirism",
-            Conditions = Triggers.OnHit
-            },
-            new Passives()
-            {
-            Name = "Venomous",
-            Conditions = Triggers.OnDeath
-            },
-            new Passives()
-            {
-            Name = "Rich",
-            Conditions = Triggers.OnDeath
-            },
-            new Passives()
-            {
-            Name = "Tasty",
-            Conditions = Triggers.OnDeath
-            },
-            new Passives()
-            {
-            Name = "Stealer",
-            Conditions = Triggers.OnHit
-            },
-            new Passives()
-            {
-            Name = "Thrust",
-            Conditions = Triggers.OnHit
-            },
-            new Passives()
-            {
-            Name = "Double atack",
-            Conditions = Triggers.OnHit
-            },
-            new Passives()
-            {
-            Name = "Dissolution",
-            Conditions = Triggers.OnDamageGain
-            },
-            new Passives()
-            {
-            Name = "Thorns",
-            Conditions = Triggers.OnDamageGain
-            },
-            new Passives()
-            {
-            Name = "Endurance",
-            Conditions = Triggers.OnDamageGain
-            },
-            new Passives()
-            {
-            Name = "Fragile",
-            Conditions = Triggers.OnDamageGain
-            },
+    //internal class PassiveList
+    //{
+    //    public Passives[] Ability = new Passives[]
+    //    {
+    //         new Passives()
+    //         {
+    //             Name = "Undead",
+    //             Conditions = Triggers.OnDeath
+    //         },
+    //        new Passives()
+    //        {
+    //        Name = "Explosive",
+    //        Conditions = Triggers.OnDeath
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Vampirism",
+    //        Conditions = Triggers.OnHit
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Venomous",
+    //        Conditions = Triggers.OnDeath
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Rich",
+    //        Conditions = Triggers.OnDeath
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Tasty",
+    //        Conditions = Triggers.OnDeath
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Stealer",
+    //        Conditions = Triggers.OnHit
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Thrust",
+    //        Conditions = Triggers.OnHit
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Double atack",
+    //        Conditions = Triggers.OnHit
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Dissolution",
+    //        Conditions = Triggers.OnDamageGain
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Thorns",
+    //        Conditions = Triggers.OnDamageGain
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Endurance",
+    //        Conditions = Triggers.OnDamageGain
+    //        },
+    //        new Passives()
+    //        {
+    //        Name = "Fragile",
+    //        Conditions = Triggers.OnDamageGain
+    //        },
 
-        };
+    //    };
         //public Passives CheckPassive(Mob mob, Triggers Condition)
         //{
         //    for (int i = 0; i < mob.Passive.Length; i++)
@@ -195,4 +184,3 @@ namespace MyGame
     //    public ConsoleKey Pause = ConsoleKey.Escape;
     //    public ConsoleKey Ok = ConsoleKey.Enter;
     //}
-}

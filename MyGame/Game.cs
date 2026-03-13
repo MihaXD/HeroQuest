@@ -11,7 +11,7 @@ namespace MyGame
     internal class Game
     {
 
-        //public static void IsTriggered(Triggers Trigger, Person User, Person Opponent, int damage = 0)
+        //public static void IsTriggered(Triggers Trigger, Mob User, Person Opponent, int damage = 0)
         //{
         //    PassiveList List = new PassiveList();
         //    Passives check = List.CheckPassive(User, Trigger);
@@ -24,7 +24,7 @@ namespace MyGame
         //    return;
         //}
 
-        //static void OnDeathActivation (Person mob, Person Hero)
+        //static void OnDeathActivation(Mob mob, Person Hero)
         //{
         //    Random rand = new Random();
         //    for (int i = 0; i < mob.Passive.Length; i++)
@@ -57,8 +57,8 @@ namespace MyGame
         //    }
 
         //}
-        //Активация пассивки при попадании
-        //static void OnHitActivation(Person mob, Person hero, int damage)
+        ////Активация пассивки при попадании
+        //static void OnHitActivation(Mob mob, Person hero, int damage)
         //{
         //    Random rand = new Random();
         //    for (int i = 0; i < mob.Passive.Length; i++)
@@ -99,7 +99,7 @@ namespace MyGame
 
         //}
 
-        //static void OnDamageGain(Person mob, Person hero, int damage)
+        //static void OnDamageGain(Mob mob, Person hero, int damage)
         //{
         //    Random rand = new Random();
         //    for (int i = 0; i < mob.Passive.Length; i++)
@@ -274,7 +274,7 @@ namespace MyGame
                     if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
                     {
                         int damage = rand.Next(hero.lowDamage, hero.highDamage);
-                        //IsTriggered(Triggers.OnDamageGain, mob, hero, damage);
+                        PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, damage);
                         //Проверка крита
                         if (d20 == 20)
                         {
