@@ -67,7 +67,7 @@ namespace MyGame
 
         //Проверка на то, стриггерилась ли пассивка
         //Активация посмертной пассивки
-        static void isTriggered(Triggers Trigger, Person User, Person Opponent, int damage = 0)
+        public static void isTriggered(Triggers Trigger, Person User, Person Opponent, int damage = 0)
         {
             PassiveList List = new PassiveList();
             Passives check = List.CheckPassive(User, Trigger);
@@ -358,7 +358,7 @@ namespace MyGame
                 isTriggered(Triggers.OnDeath, mob, hero);
                 if (mob.HP <= 0)
                 {
-                    {
+                    
                         //Сбор статистики
                         gameStats.killMob++;
                         switch (mob.skin)
@@ -405,7 +405,7 @@ namespace MyGame
                                 return;
                             }
                         }
-                    }
+                    
                 }
             }
             //Проверка области атаки 2 ным циклом
