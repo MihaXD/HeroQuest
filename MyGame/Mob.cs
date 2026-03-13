@@ -19,11 +19,11 @@ namespace MyGame
         public int highDamage;
         public int armorClass;
         public char skin;
-        public int moveDistans;
-        public int attackDistans;
+        private int moveDistans;
+        private int attackDistans;
         public int EXPmin;
         public int EXPmax;
-        public bool isBoss;
+        private bool isBoss;
         public string[] Passive;
         private int destinationX;
         private int destinationY;
@@ -238,7 +238,7 @@ namespace MyGame
             }
         }
 
-        bool HasLineOfSight(in Person hero,in char[,] room, int range = 1)
+        private bool HasLineOfSight(in Person hero,in char[,] room, int range = 1)
         {
             if (x == hero.x)
             {
