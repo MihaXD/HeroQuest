@@ -325,7 +325,7 @@ namespace MyGame
 
             PersonList list = new PersonList();
 
-            char[,] Room = new char[19, 27];
+            char[,] Room = new char[34, 54];
 
             gameStats = new Stats()
             {
