@@ -130,6 +130,7 @@ namespace MyGame
                     break;
             }
             //Убираем моба с карты
+            if (y != 0 && x != 0 )
             room[y, x] = '_';
         }
 
@@ -155,8 +156,8 @@ namespace MyGame
             //Респавн моба
             while (true)
             {
-                mob.y = rand.Next(5, room.GetLength(0) - 5);
-                mob.x = rand.Next(5, room.GetLength(1) - 5);
+                mob.y = rand.Next(1, room.GetLength(0) - 2);
+                mob.x = rand.Next(1, room.GetLength(1) - 2);
                 
                 //Проверка на то свободно ли место
                 if (room[mob.y, mob.x] == '_')
@@ -179,30 +180,59 @@ namespace MyGame
                 for (int j = x - attackDistans; j <= x + attackDistans; j++)
                 {
                     //Проверка обьекта на скин героя
-                    if (room[i, j] == hero.skin)
+                    if (i > 0 && i < room.GetLength(0))
                     {
-                        //Проверка КД
-                        byte diceCheck = (byte)(rand.Next(1, 21));
-                        if (diceCheck > hero.armorClass || diceCheck == 20)
+                        if (j > 0 && j < room.GetLength(1))
                         {
-                            int damage = rand.Next(lowDamage, highDamage + 1);
-                            PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
-                            //Проверка крита
-                            if (diceCheck == 20)
-                                hero.HP -= damage * 2;
-                            else
-                                //Непосредственно атака
-                                hero.HP -= damage;
-                            // Прроверка на пассивку при попадании
+                            if (room[i, j] == hero.skin && HasLineOfSight(hero, room))
+                            {
+                                //Проверка КД
+                                byte diceCheck = (byte)(rand.Next(1, 21));
+                                if (diceCheck > hero.armorClass || diceCheck == 20)
+                                {
+                                    int damage = rand.Next(lowDamage, highDamage + 1);
+                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
+                                    //Проверка крита
+                                    if (diceCheck == 20)
+                                        hero.HP -= damage * 2;
+                                    else
+                                        //Непосредственно атака
+                                        hero.HP -= damage;
+                                    // Прроверка на пассивку при попадании
 
+                                }
+                                return true;
+                                //После того как был найден враг не важнр успешная атака или нет завершает ход
+                            }
                         }
-                        //После того как был найден враг не важнр успешная атака или нет завершает ход
-                        return true;
                     }
+                    //if (room[i, j] == hero.skin && HasLineOfSight (hero, room))
+                    //{
+                    //    //Проверка КД
+                    //    byte diceCheck = (byte)(rand.Next(1, 21));
+                    //    if (diceCheck > hero.armorClass || diceCheck == 20)
+                    //    {
+                    //        int damage = rand.Next(lowDamage, highDamage + 1);
+                    //        PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
+                    //        //Проверка крита
+                    //        if (diceCheck == 20)
+                    //            hero.HP -= damage * 2;
+                    //        else
+                    //            //Непосредственно атака
+                    //            hero.HP -= damage;
+                    //        // Прроверка на пассивку при попадании
+
+                    //    }
+                    //    //После того как был найден враг не важнр успешная атака или нет завершает ход
+                    //    return true;
                 }
             }
             return false;
         }
+
+        
+        
+            
 
         private void Move(char[,] room, int destinationX,int destinationY)
         {
@@ -240,21 +270,21 @@ namespace MyGame
             }
         }
 
-        private bool HasLineOfSight(in Person hero,in char[,] room, int range = 1)
+        private bool HasLineOfSight(in Person hero,in char[,] room)
         {
             if (x == hero.x)
             {
-                int stepY = Math.Sign(hero.y - y) * range;
-                for (int _y = y + stepY; _y != hero.y; _y += stepY)
-                    if (room[_y, x] != '_')
+                int stepX = Math.Sign(hero.x - x) ;
+                for (int _x = x + stepX; _x != hero.x; _x += stepX)
+                    if (room[y, _x] != '_')
                         return false;
                 return true;
             }
             else if (y == hero.y)
             {
-                int stepX = Math.Sign(hero.x - x) * range;
-                for (int _x = x + stepX; _x != hero.x; _x += stepX)
-                    if (room[y, _x] != '_')
+                int stepY = Math.Sign(hero.y - y);
+                for (int _y = y + stepY; _y != hero.y; _y += stepY)
+                    if (room[_y, x] != '_')
                         return false;
                 return true;
             }
@@ -288,10 +318,18 @@ namespace MyGame
             {
                 if (x == mob.destinationX && mob.y == destinationY)
                 {
-                    mob.destinationX = random.Next(5, room.GetLength(1) - 6);
-                    mob.destinationY = random.Next(5, room.GetLength(0) - 6);
+                    do
+                    {
+                        mob.destinationX = random.Next(1, room.GetLength(1) - 1);
+                        mob.destinationY = random.Next(1, room.GetLength(0) - 1);
+                    }
+                    while (room[mob.destinationY, mob.destinationX] == '#');
                     Move(room, mob.destinationX, mob.destinationY);
                 }
+                //    mob.destinationX = random.Next(1, room.GetLength(1) - 2);
+                //    mob.destinationY = random.Next(1, room.GetLength(0) - 2);
+                //    Move(room, mob.destinationX, mob.destinationY);
+                //}
                 else
                 {
                     Move(room, mob.destinationX, mob.destinationY);

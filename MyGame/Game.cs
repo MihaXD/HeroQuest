@@ -150,89 +150,26 @@ namespace MyGame
         }
         //Сборка карты перед игрой. Можно отказатся в угоду меньшего размера игры и прописать массив в ручную
         //Пробельчики добавил в кол-ве 4
-        static void VidRoom(char[,] room)
-        {
-            for (int y = 0; y < room.GetLength(0); y++)
-            {
-                if (y < 4)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        room[y, x] = ' ';
-                    }
-                }
-                if (y == 4)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        if (x < 4)
-                        {
-                            room[y, x] = ' ';
-                        }
-                        if (x >= 4 && x <= room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > room.GetLength(1) - 5)
-                        {
-                            room[y, x] = ' ';
-                        }
-                    }
-                }
-                if (y > 4 && y < room.GetLength(0) - 4)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        if (x < 4)
-                        {
-                            room[y, x] = ' ';
-                        }
-                        if (x == 4)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > 4 && x < room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '_';
-                        }
-                        if (x == room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > room.GetLength(1) - 5)
-                        {
-                            room[y, x] = ' ';
-                        }
-                    }
-                }
-                if (y == room.GetLength(0) - 5)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        if (x < 4)
-                        {
-                            room[y, x] = ' ';
-                        }
-                        if (x >= 4 && x <= room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > room.GetLength(1) - 5)
-                        {
-                            room[y, x] = ' ';
-                        }
-                    }
-                }
-                if (y > room.GetLength(0) - 5)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        room[y, x] = ' ';
-                    }
-                }
-            }
-
-        }
+        //static void VidRoom(char[,] room)
+        //{
+        //    for (int i = 0; i < room.GetLength(1); i++)
+        //    {
+        //        room[0, i] = '#';
+        //    }
+        //    for (int i = 1; i < room.GetLength(0) - 1; i++)
+        //    {
+        //        room[i, 0] = '#';
+        //        for (int j = 1; j < room.GetLength(1) - 1; j++)
+        //        {
+        //            room[i, j] = '_';
+        //        }
+        //        room[i, room.GetLength(1) - 1] = '#';
+        //    }
+        //    for (int i = 0; i < room.GetLength(1); i++)
+        //    {
+        //        room[room.GetLength(0) - 1, i] = '#';
+        //    }
+        //}
         //Отрисовка карты в каждом кадре
         static void WriteArray(char[,] Array)
         {
@@ -325,7 +262,16 @@ namespace MyGame
 
             PersonList list = new PersonList();
 
-            char[,] Room = new char[19, 27];
+            char[,] Room = new char[7, 12] {
+                { '#','#','#','#','#','#','#','#','#','#','#','#'},
+                { '#','_','_','_','_','_','_','_','_','_','_','#'},
+                { '#','_','_','_','_','_','_','_','_','_','_','#'},
+                { '#','_','_','_','_','_','_','_','_','_','_','#'},
+                { '#','_','_','_','_','_','_','_','_','_','_','#'},
+                { '#','_','_','_','_','_','_','_','_','_','_','#'},
+                { '#','#','#','#','#','#','#','#','#','#','#','#'}
+            }
+            ;
 
             gameStats = new Stats()
             {
@@ -336,8 +282,6 @@ namespace MyGame
 
             Cost cost = new Cost();
 
-            VidRoom(Room);
-            Room[(Room.GetLength(0) + 1) / 2, (Room.GetLength(1) + 1) / 2] = '#';
             Room[Room.GetLength(0) / 2, Room.GetLength(1) / 2] = 'H';
 
             Person hero = list.hero;
