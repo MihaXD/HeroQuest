@@ -234,6 +234,20 @@ namespace MyGame
 
         }
         //Отрисовка карты в каждом кадре
+        static void WriteArray(char[,] Array, int x, int y)
+        {
+            for (int i = y - 4; i <= y + 4; i++)
+            {
+                Console.Write("\t\t");
+                for (int j = x - 4; j <= x + 4; j++)
+                {
+                    Console.Write(Array[i, j]);
+                    Console.Write(" ");
+
+                }
+                Console.WriteLine();
+            }
+        }
         static void WriteArray(char[,] Array)
         {
             for (int i = 0; i < Array.GetLength(0); i++)
@@ -347,18 +361,18 @@ namespace MyGame
             Mob mob = new Mob();
             mob.HP = 0;
 
-            StartShop.CreatePerson(hero, cost);
+            //StartShop.CreatePerson(hero, cost);
 
             ConsoleKey key = ConsoleKey.Enter;
 
             while (true)
             {
-                mob.AI(ref mob, hero, gameStats, Room);
+                //mob.AI(ref mob, hero, gameStats, Room);
                 if (hero.HP <= 0)
                     break;
                 
                 Console.Clear();
-                WriteArray(Room);
+                WriteArray(Room, hero.x,hero.y);
                 Console.WriteLine();
                 HUD(hero, mob, gameStats, key, debugingMode);
                 key = Console.ReadKey().Key;
