@@ -236,7 +236,6 @@ namespace MyGame
                 }
             }
         }
- 
         //Отрисовка HUD
         static void HUD(in Person hero,in Mob mob,in Stats gameStats,in ConsoleKey key,in bool debugingMode = false)
         {
@@ -256,6 +255,12 @@ namespace MyGame
                 Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
                 Console.WriteLine($" Your d20: {gameStats.yourd20} \t\t\t Enemy d20: {gameStats.enemyd20}");
                 Console.WriteLine($" Your damage: {gameStats.yourdamage} \t\t Enemy damage: {gameStats.enemydamage}");
+                Console.Write("Trophies: ");
+                Console.Write(hero.Trophy[0] ? "V " : "_ ");
+                Console.Write(hero.Trophy[1] ? "H " : "_ ");
+                Console.Write(hero.Trophy[2] ? "D " : "_ ");
+                Console.Write(hero.Trophy[3] ? "M" : "_");
+                Console.WriteLine();
                 Console.WriteLine($" Last key: {key}");
             }
             //Отрисовка HUD с выключенным дебаг модом

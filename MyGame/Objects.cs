@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Xml.Linq;
 
 namespace MyGame
 {
+
     internal class Person
     {
 
@@ -20,12 +22,12 @@ namespace MyGame
         public char skin;
         public int moveDistans;
         public int attackDistans;
-        public bool [] Trophy;
+        public bool[] Trophy;
         public string[] Passive;
         public int BadLuck;
         public int FailChance;
     }
-    
+
 
     internal class Stats
     {
@@ -75,80 +77,81 @@ namespace MyGame
             BadLuck = 1,
             FailChance = 5
         };
+        }
 
-    }
+    
 
-    //internal class PassiveList
-    //{
-    //    public Passives[] Ability = new Passives[]
-    //    {
-    //         new Passives()
-    //         {
-    //             Name = "Undead",
-    //             Conditions = Triggers.OnDeath
-    //         },
-    //        new Passives()
-    //        {
-    //        Name = "Explosive",
-    //        Conditions = Triggers.OnDeath
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Vampirism",
-    //        Conditions = Triggers.OnHit
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Venomous",
-    //        Conditions = Triggers.OnDeath
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Rich",
-    //        Conditions = Triggers.OnDeath
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Tasty",
-    //        Conditions = Triggers.OnDeath
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Stealer",
-    //        Conditions = Triggers.OnHit
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Thrust",
-    //        Conditions = Triggers.OnHit
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Double atack",
-    //        Conditions = Triggers.OnHit
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Dissolution",
-    //        Conditions = Triggers.OnDamageGain
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Thorns",
-    //        Conditions = Triggers.OnDamageGain
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Endurance",
-    //        Conditions = Triggers.OnDamageGain
-    //        },
-    //        new Passives()
-    //        {
-    //        Name = "Fragile",
-    //        Conditions = Triggers.OnDamageGain
-    //        },
+        //internal class PassiveList
+        //{
+        //    public Passives[] Ability = new Passives[]
+        //    {
+        //         new Passives()
+        //         {
+        //             Name = "Undead",
+        //             Conditions = Triggers.OnDeath
+        //         },
+        //        new Passives()
+        //        {
+        //        Name = "Explosive",
+        //        Conditions = Triggers.OnDeath
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Vampirism",
+        //        Conditions = Triggers.OnHit
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Venomous",
+        //        Conditions = Triggers.OnDeath
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Rich",
+        //        Conditions = Triggers.OnDeath
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Tasty",
+        //        Conditions = Triggers.OnDeath
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Stealer",
+        //        Conditions = Triggers.OnHit
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Thrust",
+        //        Conditions = Triggers.OnHit
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Double atack",
+        //        Conditions = Triggers.OnHit
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Dissolution",
+        //        Conditions = Triggers.OnDamageGain
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Thorns",
+        //        Conditions = Triggers.OnDamageGain
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Endurance",
+        //        Conditions = Triggers.OnDamageGain
+        //        },
+        //        new Passives()
+        //        {
+        //        Name = "Fragile",
+        //        Conditions = Triggers.OnDamageGain
+        //        },
 
-    //    };
+        //    };
         //public Passives CheckPassive(Mob mob, Triggers Condition)
         //{
         //    for (int i = 0; i < mob.Passive.Length; i++)
@@ -163,8 +166,7 @@ namespace MyGame
         //    }
         //    return null;
         //}
-    }
-    
+    }    
         /*public Passives FindPassive(string name)
         {
             if (Undead.Name == name) return Undead;
@@ -212,3 +214,4 @@ namespace MyGame
     //    public ConsoleKey Pause = ConsoleKey.Escape;
     //    public ConsoleKey Ok = ConsoleKey.Enter;
     //}
+
