@@ -125,6 +125,11 @@ namespace MyGame
             Name = "Greed",
             Conditions = Triggers.OnDamageGainHero
             },
+            new Passives()
+            {
+            Name = "LEX",
+            Conditions = Triggers.OnDeath
+            },
 
         };
         static string[] AddPassive(Person hero, string newPassive)
@@ -202,7 +207,7 @@ namespace MyGame
                 }
             }
 
-        public static void IsTriggered(Triggers Trigger, Mob mob, Person hero, in char[,] room, Cost cost, int damage = 0)
+        public static void IsTriggered(Triggers Trigger, Mob mob, Person hero, in char[,] room, Cost cost, Stats gamestats, int damage = 0)
         {
                 if (mob?.Passive == null)
                     return;
@@ -213,7 +218,7 @@ namespace MyGame
                     switch (p.Conditions)
                     {
                         case Triggers.OnDeath:
-                            OnDeathActivation(mob, hero, room, cost);
+                            OnDeathActivation(mob, hero, room, cost, gamestats);
                             break;
                         case Triggers.OnHit:
                             OnHitActivation(mob, hero, ref damage);
@@ -227,7 +232,7 @@ namespace MyGame
 
         }
 
-        static void OnDeathActivation(Mob mob, Person Hero, in char[,] room, Cost cost)
+        static void OnDeathActivation(Mob mob, Person Hero, in char[,] room, Cost cost, Stats gamestats)
         {
             bool near = mob.HasLineOfSight(Hero, room);
             Random rand = new Random();
@@ -238,6 +243,9 @@ namespace MyGame
                     case "Undead":
                         if (rand.Next(1, 21) >= 8 - mob.HP)
                             mob.HP = 1;
+                        break;
+                    case "LEX":
+                        gamestats.win = true;
                         break;
                     case "Explosive":
                         if (near) {
@@ -357,7 +365,7 @@ namespace MyGame
                         break;
                     case "Two heads":
                         if (mob.HP <= mob.HP/2)
-                        mob.Passive = new string[] { "Endurance", "Fragile"};
+                        mob.Passive = new string[] { "Dissolution", "Fragile", "Endurance"};
                         break;
                     default:
                         break;

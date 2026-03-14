@@ -20,6 +20,7 @@ namespace MyGame
         Hunter = 12,
         Dragon = 13,
         Mage = 14,
+        Lex = 15,
     }
     internal class Mob
     {
@@ -66,7 +67,7 @@ namespace MyGame
                     Mob zombie = new Mob()
                     {
                         Name = "Zombie",
-                        HP = 20,
+                        HP = 15,
                         armorClass = 5,
                         lowDamage = 1,
                         highDamage = 5,
@@ -108,7 +109,7 @@ namespace MyGame
                         moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 15,
-                        EXPmax = 25,
+                        EXPmax = 30,
                         tier = 3,
                         Passive = new string[] { "Vampirism", "Undead", "Thrust", "Vampyr" }
                     };
@@ -151,7 +152,7 @@ namespace MyGame
                     Mob Lootbug = new Mob()
                     {
                         Name = "Lootbug",
-                        HP = 5,
+                        HP = 8,
                         armorClass = 10,
                         lowDamage = 1,
                         highDamage = 3,
@@ -185,7 +186,7 @@ namespace MyGame
                     Mob Slime = new Mob()
                     {
                         Name = "Slime",
-                        HP = 9,
+                        HP = 17,
                         armorClass = 6,
                         lowDamage = 2,
                         highDamage = 5,
@@ -236,7 +237,7 @@ namespace MyGame
                     Mob Fighter = new Mob()
                     {
                         Name = "Fighter",
-                        HP = 10,
+                        HP = 12,
                         armorClass = 10,
                         lowDamage = 5,
                         highDamage = 5,
@@ -244,7 +245,7 @@ namespace MyGame
                         moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 6,
-                        EXPmax = 8,
+                        EXPmax = 10,
                         tier = 2,
                         Passive = new string[] { "Endurance", "Rich" }
                     };
@@ -260,8 +261,8 @@ namespace MyGame
                         skin = 'h',
                         moveDistans = 3,
                         attackDistans = 1,
-                        EXPmin = 12,
-                        EXPmax = 18,
+                        EXPmin = 15,
+                        EXPmax = 30,
                         tier = 3,
                         Passive = new string[] { "Stealer", "Double strike", "Hunter" }
                     };
@@ -270,15 +271,15 @@ namespace MyGame
                     Mob Dragon = new Mob()
                     {
                         Name = "Dragon",
-                        HP = 40,
+                        HP = 50,
                         armorClass = 10,
                         lowDamage = 5,
                         highDamage = 10,
                         skin = 'D',
                         moveDistans = 2,
                         attackDistans = 2,
-                        EXPmin = 20,
-                        EXPmax = 30,
+                        EXPmin = 25,
+                        EXPmax = 40,
                         tier = 3,
                         Passive = new string[] { "Double strike", "Two heads", "Dragon"}
                     };
@@ -294,12 +295,29 @@ namespace MyGame
                         skin = 'M',
                         moveDistans = 1,
                         attackDistans = 3,
-                        EXPmin = 15,
-                        EXPmax = 30,
+                        EXPmin = 20,
+                        EXPmax = 45,
                         tier = 3,
                         Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage"}
                     };
                     return Mage;
+                case 15:
+                    Mob Lex = new Mob()
+                    {
+                        Name = "L .E. X.",
+                        HP = 75,
+                        armorClass = 13,
+                        lowDamage = 8,
+                        highDamage = 15,
+                        skin = 'L',
+                        moveDistans = 1,
+                        attackDistans = 2,
+                        EXPmin = 999,
+                        EXPmax = 999,
+                        tier = 0,
+                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Explosive", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX" }
+                    };
+                    return Lex;
                 default:
                     return null;
             }
@@ -412,7 +430,7 @@ namespace MyGame
             room[y, x] = '_';
         }
 
-        private void Spawn(out Mob mob, char[,] room, Stats gamestats)
+        private void Spawn(out Mob mob, Person hero, char[,] room, Stats gamestats)
         {
             Random rand = new Random();
             //Рандомим моба
@@ -421,7 +439,9 @@ namespace MyGame
                 mob.List.vampyr;
             else
             {*/
-            if (gamestats.killMob % 25 == 0 && gamestats.killMob >= 50)
+            if (hero.Trophy[0] == true && hero.Trophy[1] == true && hero.Trophy[2] == true && hero.Trophy[3] == true)
+                mob = new Mob().List(MobID.Lex);
+            else if (gamestats.killMob % 25 == 0 && gamestats.killMob >= 50)
             {
                 Mob[] moblist = GetMobsByTier(3);
                 byte spawn = (byte)rand.Next(0, moblist.Length);
@@ -485,11 +505,17 @@ namespace MyGame
                                 //Проверка КД
                                 int diceCheck = (rand.Next(1, 21));
                                 gamestats.enemyd20 = diceCheck;
-                                if (diceCheck > hero.armorClass || diceCheck == 20)
+                                if (diceCheck <= hero.BadLuck)
                                 {
                                     int damage = rand.Next(lowDamage, highDamage + 1);
                                     gamestats.enemydamage = damage;
-                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, cost, damage);
+                                    mob.HP -= damage;
+                                }
+                                else if (diceCheck > hero.armorClass || diceCheck == 20)
+                                {
+                                    int damage = rand.Next(lowDamage, highDamage + 1);
+                                    gamestats.enemydamage = damage;
+                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, cost, gamestats, damage);
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                     //Проверка крита
                                     if (diceCheck == 20)
@@ -611,11 +637,11 @@ namespace MyGame
             //Проверка на смерть моба
             if (HP <= 0)
             {
-                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero, room, cost);
+                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero, room, cost, gameStats);
                 if (HP <= 0)
                 {
                     Death(hero, mob, gameStats, room);
-                    Spawn(out mob, room, gameStats);
+                    Spawn(out mob,hero, room, gameStats);
                     return;
                 }
             }

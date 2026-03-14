@@ -209,12 +209,18 @@ namespace MyGame
                 for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
                 {
                     //Проверка на наличие в территоррии врага и сразу на пробитие
-                    if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
+                    if (rand.Next(1, 101) <= hero.FailChance)
+                    {
+                        int damage = rand.Next(hero.lowDamage, hero.highDamage);
+                        gamestats.enemydamage = damage;
+                        hero.HP -= damage;
+                    }
+                    else if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
                     {
                         int damage = rand.Next(hero.lowDamage, hero.highDamage);
                         PassiveList.IsTriggeredHero(Triggers.OnHitHero, mob, hero, damage);
                         gamestats.yourdamage = damage;
-                        PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, damage);
+                        PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, gamestats, damage);
                         if (d20 + hero.CritChance >= 20)
                         {
                             mob.HP -= damage * 2;
@@ -246,6 +252,8 @@ namespace MyGame
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {mob.y} X: {mob.y} \v");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
+                Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
+                Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
                 Console.WriteLine($" Your d20: {gameStats.yourd20} \t\t\t Enemy d20: {gameStats.enemyd20}");
                 Console.WriteLine($" Your damage: {gameStats.yourdamage} \t\t Enemy damage: {gameStats.enemydamage}");
                 Console.WriteLine($" Last key: {key}");
@@ -298,6 +306,7 @@ namespace MyGame
                 yourd20 = 0,
                 yourdamage = 0,
                 enemydamage = 0,
+                win = false,
             };
 
             Cost cost = new Cost();
@@ -320,7 +329,7 @@ namespace MyGame
                 mob.AI(ref mob, hero, gameStats, Room, cost);
                 if (hero.HP <= 0)
                     break;
-                if (stats.win)
+                if (gameStats.win)
                     break;
                 
                 Console.Clear();
@@ -351,10 +360,15 @@ namespace MyGame
 
                 }
             }
-            stats.death++;
-            // Походу киллмоб считает еще и смерти твои, но я доказать это не могу
-            stats.killMob += gameStats.killMob - 1;
+            bool victory = gameStats.win;  // Запоминаем, победили или нет
 
+            if (!victory)  // Если не победили, значит умерли
+            {
+                stats.death++;
+            }
+
+            // Сбор статистики убийств
+            stats.killMob += gameStats.killMob;
             stats.killSkelet += gameStats.killSkelet;
             stats.killZombie += gameStats.killZombie;
             stats.killArcher += gameStats.killArcher;

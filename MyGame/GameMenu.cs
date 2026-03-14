@@ -234,7 +234,65 @@ namespace MyGame
                     }
                 }
 
-                if (choice == 6)
+                if (hero.BadLuck == 5)
+                {
+                    if (choice == 6)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Bad Luck: MAX \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Bad Luck: MAX \v");
+                    }
+                }
+                else
+                {
+                    if (choice == 6)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{cost.costUpgradeBadLuck} \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{cost.costUpgradeBadLuck} \v");
+                    }
+                }
+
+                if (hero.FailChance == 0)
+                {
+                    if (choice == 7)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Fail Chance: MAX \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Fail Chance: MAX \v");
+                    }
+                }
+                else
+                {
+                    if (choice == 7)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 1} Coin: -{cost.costUpgradeFailChance} \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 1} Coin: -{cost.costUpgradeFailChance} \v");
+                    }
+                }
+
+                if (choice == 8)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
@@ -253,7 +311,7 @@ namespace MyGame
                             choice--;
                         break;
                     case ConsoleKey.S:
-                        if (choice < 6)
+                        if (choice < 8)
                             choice++;
                         break;
                     case ConsoleKey.Enter:
@@ -314,6 +372,22 @@ namespace MyGame
                                 }
                                 break;
                             case 6:
+                                if (hero.EXP >= cost.costUpgradeBadLuck && hero.BadLuck != 5)
+                                {
+                                    hero.EXP -= cost.costUpgradeBadLuck;
+                                    hero.BadLuck += 1;
+                                    cost.costUpgradeBadLuck += 5;
+                                }
+                                break;
+                            case 7:
+                                if (hero.EXP >= cost.costUpgradeFailChance && hero.FailChance != 0)
+                                {
+                                    hero.EXP -= cost.costUpgradeFailChance;
+                                    hero.BadLuck -= 1;
+                                    cost.costUpgradeFailChance += 5;
+                                }
+                                break;
+                            case 8:
                                 return;
 
                         }

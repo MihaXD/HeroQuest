@@ -299,8 +299,23 @@ namespace MyGame
                                 do
                                 {
                                     Game.GameRun(debugingMode, stats, out gameStats);
+
+                                    if (gameStats.win)
+                                    {
+                                        // Если победили — показываем экран победы
+                                        if (!Win(gameStats))  // Если выбрали "Back"
+                                            break;  // Выходим в меню
+                                                    // Если выбрали "Restart" — продолжаем цикл
+                                    }
+                                    else
+                                    {
+                                        // Если проиграли — показываем Game Over
+                                        if (!GameOver(gameStats))  // Если выбрали "Back"
+                                            break;  // Выходим в меню
+                                                    // Если выбрали "Restart" — продолжаем цикл
+                                    }
                                 }
-                                while (GameOver(gameStats));
+                                while (true);  // Бесконечный цикл, выход через break
                                 break;
                             case 1:
                                 Settings(ref debugingMode);

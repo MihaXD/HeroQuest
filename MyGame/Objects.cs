@@ -22,13 +22,14 @@ namespace MyGame
         public int attackDistans;
         public bool [] Trophy;
         public string[] Passive;
-
+        public int BadLuck;
+        public int FailChance;
     }
     
 
     internal class Stats
     {
-        public int killMob = 49;
+        public int killMob = 0;
         public int death;
         public int killSkelet;
         public int killZombie;
@@ -50,7 +51,7 @@ namespace MyGame
         public int enemyd20;
         public int yourdamage;
         public int enemydamage;
-        public bool win = false;
+        public bool win;
 
     }
     internal class PersonList
@@ -66,11 +67,13 @@ namespace MyGame
             HP = 15,
             HPmax = 15,
             skin = 'H',
-            EXP = 2500,
+            EXP = 25,
             moveDistans = 1,
             attackDistans = 1,
-            Trophy = new bool[] {false, false, false, false},
-            Passive = new string [] {""},
+            Trophy = new bool[] { false, false, false, false },
+            Passive = new string[] { "" },
+            BadLuck = 1,
+            FailChance = 5
         };
 
     }
@@ -196,7 +199,9 @@ namespace MyGame
         public int costUpgradeHPmax = 2;
         public int costUpgradeCritChance = 2;
         public int costUpgradeBreakthroughArmor = 2;
-    }
+        public int costUpgradeBadLuck = 5;
+        public int costUpgradeFailChance = 5;
+}
     //internal class KeyBinds
     //{
     //    public ConsoleKey Up = ConsoleKey.W;
