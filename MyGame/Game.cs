@@ -325,7 +325,7 @@ namespace MyGame
 
             PersonList list = new PersonList();
 
-            char[,] Room = new char[34, 54];
+            char[,] Room = new char[38, 58];
 
             gameStats = new Stats()
             {
@@ -337,8 +337,8 @@ namespace MyGame
             Cost cost = new Cost();
 
             VidRoom(Room);
-            Room[(Room.GetLength(0) + 1) / 2, (Room.GetLength(1) + 1) / 2] = '#';
-            Room[Room.GetLength(0) / 2, Room.GetLength(1) / 2] = 'H';
+            RoomSample.ProcedurGen(ref Room);
+            Room[6, 8] = 'H';
 
             Person hero = list.hero;
 
