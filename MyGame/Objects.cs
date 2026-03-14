@@ -44,7 +44,8 @@ namespace MyGame
         public int killDragon;
         public int killMage;
         public int killBoss;
-
+        public int yourd20;
+        public int enemyd20;
     }
     internal class PersonList
     {

@@ -467,7 +467,7 @@ namespace MyGame
             
         }
 
-        private bool Attack(Person hero, char[,] room, Mob mob)
+        private bool Attack(Person hero, char[,] room, Mob mob, Stats gamestats)
         {
             Random rand = new Random();
             //Проверка области атаки 2 ным циклом
@@ -483,7 +483,8 @@ namespace MyGame
                             if (room[i, j] == hero.skin && HasLineOfSight(hero, room))
                             {
                                 //Проверка КД
-                                byte diceCheck = (byte)(rand.Next(1, 21));
+                                int diceCheck = (rand.Next(1, 21));
+                                gamestats.enemyd20 = diceCheck;
                                 if (diceCheck > hero.armorClass || diceCheck == 20)
                                 {
                                     int damage = rand.Next(lowDamage, highDamage + 1);
@@ -614,7 +615,7 @@ namespace MyGame
                     return;
                 }
             }
-            bool Checkhit = Attack(hero, room, mob);
+            bool Checkhit = Attack(hero, room, mob, gameStats);
             if (!Checkhit && HasLineOfSight(hero, room))
             {
                 mob.destinationX = hero.x;

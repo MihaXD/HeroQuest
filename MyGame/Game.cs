@@ -197,11 +197,12 @@ namespace MyGame
         }
 
         //Алгоритм битв
-        static void FightMob(Person hero, Mob mob, char[,] room)
+        static void FightMob(Person hero, Mob mob, char[,] room, Stats gamestats)
         {
             Random rand = new Random();
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
             int d20 = rand.Next(1, 21);
+            gamestats.yourd20 = d20;
             //Двойной цикл для сканирования территории атаки на предмет нахождения в ней врага
             for (int i = hero.y - hero.attackDistans; i <= hero.y + hero.attackDistans; i++)
             {
@@ -237,6 +238,7 @@ namespace MyGame
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {mob.y} X: {mob.y} \v");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
+                Console.WriteLine($" Your d20: {gameStats.yourd20} \t Enemy d20: {gameStats.enemyd20}");
                 Console.WriteLine($" Last key: {key}");
             }
             //Отрисовка HUD с выключенным дебаг модом
@@ -248,6 +250,7 @@ namespace MyGame
                 Console.WriteLine($" Armor class: {hero.armorClass}");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
+                Console.WriteLine($" Your d20: {gameStats.yourd20} \t Enemy d20: {gameStats.enemyd20}");
             }
         }
 
@@ -284,6 +287,7 @@ namespace MyGame
          killHunter = 0,
          killDragon = 0,
          killMage = 0,
+         yourd20 = 0,
     };
 
             Cost cost = new Cost();
@@ -327,7 +331,7 @@ namespace MyGame
                         HeroMove(Room, hero, hero.x - 1, hero.y);
                         break;
                     case ConsoleKey.E:
-                        FightMob(hero, mob, Room);
+                        FightMob(hero, mob, Room, gameStats);
                         break;
                     case ConsoleKey.Escape:
                         GameMenu.Menu(hero, gameStats, cost);
