@@ -28,7 +28,7 @@ namespace MyGame
                     Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
-                if (hero.CritChance == 5)
+                if (hero.CritChance == 7)
                 {
                     if (choice == 1)
                     {
@@ -115,7 +115,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HPmax == 40)
+                if (hero.HPmax == 50)
                 {
                     if (choice == 4)
                     {
@@ -203,7 +203,7 @@ namespace MyGame
                                 }
                                 break;
                             case 4:
-                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 40)
+                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 50)
                                 {
                                     hero.EXP -= cost.costUpgradeHPmax;
                                     hero.HPmax += 5;

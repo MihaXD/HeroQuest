@@ -89,7 +89,7 @@ namespace MyGame
                     Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 2} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
-                if (hero.CritChance == 5)
+                if (hero.CritChance == 7)
                 {
                     if (choice == 1)
                     {
@@ -176,7 +176,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HPmax == 40)
+                if (hero.HPmax == 50)
                 {
                     if (choice == 4)
                     {
@@ -225,12 +225,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Heal potion: +2-8 HP Coin: -{cost.costHealPotion} \v");
+                        Console.WriteLine($"\t Heal potion: +2-8 + 2 HP Coin: -{cost.costHealPotion} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Heal potion: +2-8 HP Coin: -{cost.costHealPotion} \v");
+                        Console.WriteLine($"\t Heal potion: +2-8 + 2 HP Coin: -{cost.costHealPotion} \v");
                     }
                 }
 
@@ -292,16 +292,15 @@ namespace MyGame
                                 }
                                 break;
                             case 4:
-                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 40)
+                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 50)
                                 {
                                     hero.EXP -= cost.costUpgradeHPmax;
                                     hero.HPmax += 5;
-                                    hero.HP = hero.HPmax;
                                     cost.costUpgradeHPmax += 2;
                                 }
                                 break;
                             case 5:
-                                int heal = Random.Next(2, 9);
+                                int heal = Random.Next(2, 9) + 2;
                                 if (hero.EXP >= cost.costHealPotion && hero.HP <= (hero.HPmax - heal))
                                 {
                                     hero.EXP -= cost.costHealPotion;

@@ -63,6 +63,65 @@ namespace MyGame
             }
         }
 
+        static bool Win (in Stats stats)
+        {
+            byte choice = 0;
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("\v\v\t\t You WON !!! \v");
+                Console.WriteLine($"\t Total kills: {stats.killMob} \v");
+                if (choice == 0)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
+                    Console.WriteLine("\t Restart \v");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine("\t Restart \v");
+                }
+
+                if (choice == 1)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
+                    Console.WriteLine("\t Back \v");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine("\t Back \v");
+                }
+                var key = Console.ReadKey().Key;
+                switch (key)
+                {
+                    case ConsoleKey.W:
+                        if (choice > 0)
+                            choice--;
+                        break;
+                    case ConsoleKey.S:
+                        if (choice < 1)
+                            choice++;
+                        break;
+                    case ConsoleKey.Enter:
+                        switch (choice)
+                        {
+                            case 0:
+
+                                return true;
+                            case 1:
+
+                                return false;
+
+                        }
+                        break;
+
+                }
+            }
+        }
+
         static void Statistics(in Stats stats)
         {
             Console.Clear();
@@ -158,7 +217,7 @@ namespace MyGame
             }
         }
 
-        static void Main(string[] agrs)
+        static void Main()
         {
             byte choice = 0;
             bool debugingMode = false;

@@ -20,13 +20,15 @@ namespace MyGame
         public char skin;
         public int moveDistans;
         public int attackDistans;
+        public bool [] Trophy;
+        public string[] Passive;
 
     }
     
 
     internal class Stats
     {
-        public int killMob;
+        public int killMob = 49;
         public int death;
         public int killSkelet;
         public int killZombie;
@@ -46,6 +48,10 @@ namespace MyGame
         public int killBoss;
         public int yourd20;
         public int enemyd20;
+        public int yourdamage;
+        public int enemydamage;
+        public bool win = false;
+
     }
     internal class PersonList
     {
@@ -55,14 +61,16 @@ namespace MyGame
             lowDamage = 2,
             highDamage = 4,
             armorClass = 7,
-            CritChance = 1,
-            BreakthroughArmor = 0,
+            CritChance = -1,
+            BreakthroughArmor = -1,
             HP = 15,
             HPmax = 15,
             skin = 'H',
-            EXP = 25,
+            EXP = 2500,
             moveDistans = 1,
-            attackDistans = 1
+            attackDistans = 1,
+            Trophy = new bool[] {false, false, false, false},
+            Passive = new string [] {""},
         };
 
     }

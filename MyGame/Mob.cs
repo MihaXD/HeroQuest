@@ -110,7 +110,7 @@ namespace MyGame
                         EXPmin = 15,
                         EXPmax = 25,
                         tier = 3,
-                        Passive = new string[] { "Vampirism", "Undead", "Thrust" }
+                        Passive = new string[] { "Vampirism", "Undead", "Thrust", "Vampyr" }
                     };
                     return Vampyr;
                 case 4:
@@ -263,7 +263,7 @@ namespace MyGame
                         EXPmin = 12,
                         EXPmax = 18,
                         tier = 3,
-                        Passive = new string[] { "Stealer", "Double strike" }
+                        Passive = new string[] { "Stealer", "Double strike", "Hunter" }
                     };
                     return Hunter;
                 case 13:
@@ -280,7 +280,7 @@ namespace MyGame
                         EXPmin = 20,
                         EXPmax = 30,
                         tier = 3,
-                        Passive = new string[] { "Double strike", "Two heads" }
+                        Passive = new string[] { "Double strike", "Two heads", "Dragon"}
                     };
                     return Dragon;
                 case 14:
@@ -297,7 +297,7 @@ namespace MyGame
                         EXPmin = 15,
                         EXPmax = 30,
                         tier = 3,
-                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust"}
+                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage"}
                     };
                     return Mage;
                 default:
@@ -467,7 +467,7 @@ namespace MyGame
             
         }
 
-        private bool Attack(Person hero, char[,] room, Mob mob, Stats gamestats)
+        private bool Attack(Person hero, char[,] room, Mob mob, Stats gamestats, Cost cost)
         {
             Random rand = new Random();
             //Проверка области атаки 2 ным циклом
@@ -488,7 +488,9 @@ namespace MyGame
                                 if (diceCheck > hero.armorClass || diceCheck == 20)
                                 {
                                     int damage = rand.Next(lowDamage, highDamage + 1);
-                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
+                                    gamestats.enemydamage = damage;
+                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, cost, damage);
+                                    PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                     //Проверка крита
                                     if (diceCheck == 20)
                                         hero.HP -= damage * 2;
@@ -501,6 +503,8 @@ namespace MyGame
                                 return true;
                                 //После того как был найден враг не важнр успешная атака или нет завершает ход
                             }
+                            gamestats.enemydamage = 0;
+                            gamestats.enemyd20 = 0;
                         }
                     }
                     //if (room[i, j] == hero.skin && HasLineOfSight (hero, room))
@@ -579,7 +583,7 @@ namespace MyGame
             }
         }
 
-        private bool HasLineOfSight(in Person hero,in char[,] room)
+        public bool HasLineOfSight(in Person hero,in char[,] room)
         {
             if (x == hero.x)
             {
@@ -600,14 +604,14 @@ namespace MyGame
             return false; // не на одной линии – нет прямой видимости
         }
 
-        public void AI(ref Mob mob, Person hero, Stats gameStats, char[,] room)
+        public void AI(ref Mob mob, Person hero, Stats gameStats, char[,] room, Cost cost)
         {
             Random random = new Random();
             
             //Проверка на смерть моба
             if (HP <= 0)
             {
-                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
+                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero, room, cost);
                 if (HP <= 0)
                 {
                     Death(hero, mob, gameStats, room);
@@ -615,7 +619,7 @@ namespace MyGame
                     return;
                 }
             }
-            bool Checkhit = Attack(hero, room, mob, gameStats);
+            bool Checkhit = Attack(hero, room, mob, gameStats, cost);
             if (!Checkhit && HasLineOfSight(hero, room))
             {
                 mob.destinationX = hero.x;

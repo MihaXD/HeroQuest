@@ -197,7 +197,7 @@ namespace MyGame
         }
 
         //Алгоритм битв
-        static void FightMob(Person hero, Mob mob, char[,] room, Stats gamestats)
+        static void FightMob(Person hero, Mob mob, char[,] room, Stats gamestats, Cost cost)
         {
             Random rand = new Random();
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
@@ -212,12 +212,19 @@ namespace MyGame
                     if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
                     {
                         int damage = rand.Next(hero.lowDamage, hero.highDamage);
-                        PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, damage);
+                        PassiveList.IsTriggeredHero(Triggers.OnHitHero, mob, hero, damage);
+                        gamestats.yourdamage = damage;
+                        PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, damage);
                         if (d20 + hero.CritChance >= 20)
+                        {
                             mob.HP -= damage * 2;
+                            return;
+                        }
                         else
-                            mob.HP -= damage * 2;
-                        return;
+                        {
+                            mob.HP -= damage;
+                            return;
+                        }
 
                     }
                 }
@@ -232,13 +239,15 @@ namespace MyGame
             {
                 Console.WriteLine($"  Hero \t\t\t\t  {mob.Name} \v");
                 Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {mob.HP}");
+                Console.WriteLine($" MAX HP: {hero.HPmax}");
                 Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage} \t\t\t Damage: {mob.lowDamage}-{mob.highDamage} ");
                 Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {mob.armorClass}");
                 Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {mob.skin}");
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {mob.y} X: {mob.y} \v");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
-                Console.WriteLine($" Your d20: {gameStats.yourd20} \t Enemy d20: {gameStats.enemyd20}");
+                Console.WriteLine($" Your d20: {gameStats.yourd20} \t\t\t Enemy d20: {gameStats.enemyd20}");
+                Console.WriteLine($" Your damage: {gameStats.yourdamage} \t\t Enemy damage: {gameStats.enemydamage}");
                 Console.WriteLine($" Last key: {key}");
             }
             //Отрисовка HUD с выключенным дебаг модом
@@ -250,7 +259,6 @@ namespace MyGame
                 Console.WriteLine($" Armor class: {hero.armorClass}");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {gameStats.killMob}");
-                Console.WriteLine($" Your d20: {gameStats.yourd20} \t Enemy d20: {gameStats.enemyd20}");
             }
         }
 
@@ -272,23 +280,25 @@ namespace MyGame
 
             gameStats = new Stats()
             {
-         killSkelet = 0,
-         killZombie = 0,
-         killArcher = 0,
-         killVampyr = 0,
-         killThief = 0,
-         killCreeper = 0,
-         killLootbug = 0,
-         killGhoul = 0,
-         killSlime = 0,
-         killRottedCorpse = 0,
-         killBat = 0,
-         killFighter = 0,
-         killHunter = 0,
-         killDragon = 0,
-         killMage = 0,
-         yourd20 = 0,
-    };
+                killSkelet = 0,
+                killZombie = 0,
+                killArcher = 0,
+                killVampyr = 0,
+                killThief = 0,
+                killCreeper = 0,
+                killLootbug = 0,
+                killGhoul = 0,
+                killSlime = 0,
+                killRottedCorpse = 0,
+                killBat = 0,
+                killFighter = 0,
+                killHunter = 0,
+                killDragon = 0,
+                killMage = 0,
+                yourd20 = 0,
+                yourdamage = 0,
+                enemydamage = 0,
+            };
 
             Cost cost = new Cost();
 
@@ -307,8 +317,10 @@ namespace MyGame
 
             while (true)
             {
-                mob.AI(ref mob, hero, gameStats, Room);
+                mob.AI(ref mob, hero, gameStats, Room, cost);
                 if (hero.HP <= 0)
+                    break;
+                if (stats.win)
                     break;
                 
                 Console.Clear();
@@ -331,7 +343,7 @@ namespace MyGame
                         HeroMove(Room, hero, hero.x - 1, hero.y);
                         break;
                     case ConsoleKey.E:
-                        FightMob(hero, mob, Room, gameStats);
+                        FightMob(hero, mob, Room, gameStats, cost);
                         break;
                     case ConsoleKey.Escape:
                         GameMenu.Menu(hero, gameStats, cost);
