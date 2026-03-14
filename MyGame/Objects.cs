@@ -31,6 +31,20 @@ namespace MyGame
         public int killSkelet;
         public int killZombie;
         public int killArcher;
+        public int killVampyr;
+        public int killThief;
+        public int killCreeper;
+        public int killLootbug;
+        public int killGhoul;
+        public int killSlime;
+        public int killRottedCorpse;
+        public int killBat;
+        public int killFighter;
+        public int killHunter;
+        public int killDragon;
+        public int killMage;
+        public int killBoss;
+
     }
     internal class PersonList
     {

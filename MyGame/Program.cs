@@ -67,15 +67,32 @@ namespace MyGame
         {
             Console.Clear();
             Console.WriteLine("\v\v\t\t Statistics \v");
+
             Console.WriteLine($"\t Total kills: {stats.killMob} \v");
-            Console.WriteLine($"\t Kills Skelets: {stats.killSkelet} \v");
-            Console.WriteLine($"\t Kills Zombie: {stats.killZombie} \v");
-            Console.WriteLine($"\t Kills Archers: {stats.killArcher} \v");
-            Console.WriteLine($"\t Total death: {stats.death} \v");
+            Console.WriteLine($"\t Total deaths: {stats.death} \v");
+
+            Console.WriteLine($"\t Skeletons: {stats.killSkelet}");
+            Console.WriteLine($"\t Zombies: {stats.killZombie}");
+            Console.WriteLine($"\t Archers: {stats.killArcher}");
+            Console.WriteLine($"\t Vampyrs: {stats.killVampyr}");
+            Console.WriteLine($"\t Thieves: {stats.killThief}");
+            Console.WriteLine($"\t Creepers: {stats.killCreeper}");
+            Console.WriteLine($"\t Lootbugs: {stats.killLootbug}");
+            Console.WriteLine($"\t Ghouls: {stats.killGhoul}");
+            Console.WriteLine($"\t Slimes: {stats.killSlime}");
+            Console.WriteLine($"\t Rotted Corpses: {stats.killRottedCorpse}");
+            Console.WriteLine($"\t Bats: {stats.killBat}");
+            Console.WriteLine($"\t Fighters: {stats.killFighter}");
+            Console.WriteLine($"\t Hunters: {stats.killHunter}");
+            Console.WriteLine($"\t Dragons: {stats.killDragon}");
+            Console.WriteLine($"\t Mages: {stats.killMage}");
+            Console.WriteLine($"\t Bosses: {stats.killBoss} \v");
+
             Console.BackgroundColor = ConsoleColor.White;
             Console.ForegroundColor = ConsoleColor.Black;
             Console.WriteLine("\t Back \v");
             Console.ResetColor();
+
             Console.ReadKey();
             return;
         }

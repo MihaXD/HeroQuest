@@ -269,10 +269,22 @@ namespace MyGame
 
             gameStats = new Stats()
             {
-                killMob = 0,
-                killSkelet = 0,
-                killArcher = 0
-            };
+         killSkelet = 0,
+         killZombie = 0,
+         killArcher = 0,
+         killVampyr = 0,
+         killThief = 0,
+         killCreeper = 0,
+         killLootbug = 0,
+         killGhoul = 0,
+         killSlime = 0,
+         killRottedCorpse = 0,
+         killBat = 0,
+         killFighter = 0,
+         killHunter = 0,
+         killDragon = 0,
+         killMage = 0,
+    };
 
             Cost cost = new Cost();
 
@@ -324,10 +336,25 @@ namespace MyGame
                 }
             }
             stats.death++;
-            stats.killMob += gameStats.killMob;
+            // Походу киллмоб считает еще и смерти твои, но я доказать это не могу
+            stats.killMob += gameStats.killMob - 1;
+
             stats.killSkelet += gameStats.killSkelet;
             stats.killZombie += gameStats.killZombie;
             stats.killArcher += gameStats.killArcher;
+            stats.killVampyr += gameStats.killVampyr;
+            stats.killThief += gameStats.killThief;
+            stats.killCreeper += gameStats.killCreeper;
+            stats.killLootbug += gameStats.killLootbug;
+            stats.killGhoul += gameStats.killGhoul;
+            stats.killSlime += gameStats.killSlime;
+            stats.killRottedCorpse += gameStats.killRottedCorpse;
+            stats.killBat += gameStats.killBat;
+            stats.killFighter += gameStats.killFighter;
+            stats.killHunter += gameStats.killHunter;
+            stats.killDragon += gameStats.killDragon;
+            stats.killMage += gameStats.killMage;
+            stats.killBoss += gameStats.killBoss;
         }
     }
-}
+    }

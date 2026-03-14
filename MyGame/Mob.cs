@@ -5,12 +5,12 @@ namespace MyGame
 {
     enum MobID
     {
-        skelet = 0,
-        zombie = 1,
-        archer = 2,
-        vampyr = 3,
-        thief = 4,
-        Creaper = 5,
+        Skelet = 0,
+        Zombie = 1,
+        Archer = 2,
+        Vampyr = 3,
+        Thief = 4,
+        Creeper = 5,
         Lootbug = 6,
         Ghoul = 7,
         Slime = 8,
@@ -131,22 +131,22 @@ namespace MyGame
                     };
                     return Thief;
                 case 5:
-                    Mob Creaper = new Mob()
+                    Mob Creeper = new Mob()
                     {
-                        Name = "Creaper",
+                        Name = "Creeper",
                         HP = 10,
                         armorClass = 2,
                         lowDamage = 0,
                         highDamage = 1,
                         skin = 'C',
-                        moveDistans = 2,
+                        moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 1,
                         EXPmax = 4,
                         tier = 1,
                         Passive = new string[] { "Explosive" }
                     };
-                    return Creaper;
+                    return Creeper;
                 case 6:
                     Mob Lootbug = new Mob()
                     {
@@ -158,7 +158,7 @@ namespace MyGame
                         skin = 'l',
                         moveDistans = 1,
                         attackDistans = 1,
-                        EXPmin = 2,
+                        EXPmin = 1,
                         EXPmax = 4,
                         tier = 1,
                         Passive = new string[] { "Rich", "Tasty" }
@@ -322,25 +322,88 @@ namespace MyGame
             return result.ToArray();
         }
 
-        private void Death(Person hero, Stats gameStats, char[,] room)
+        private void Death(Person hero,Mob mob, Stats gameStats, char[,] room)
         {
             Random rand = new Random();
 
             //Сбор статистики
             gameStats.killMob++;
+            if (mob.tier == 3)
+                gameStats.killBoss++;
             switch (skin)
             {
-                case 'S':
+                case 'S': // Skelet
                     gameStats.killSkelet++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
-                case 'Z':
+                case 'Z': // Zombie
                     gameStats.killZombie++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
-                case 'A':
+
+                case 'A': // Archer
                     gameStats.killArcher++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'V': // Vampyr
+                    gameStats.killVampyr++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'T': // Thief
+                    gameStats.killThief++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'C': // Creeper
+                    gameStats.killCreeper++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'l': // Lootbug (большая L)
+                    gameStats.killLootbug++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'G': // Ghoul
+                    gameStats.killGhoul++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 's': // Slime (маленькая L)
+                    gameStats.killSlime++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'r': // Rotted Corpse
+                    gameStats.killRottedCorpse++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'B': // Bat
+                    gameStats.killBat++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'F': // Fighter
+                    gameStats.killFighter++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'H': // Hunter
+                    gameStats.killHunter++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'D': // Dragon
+                    gameStats.killDragon++;
+                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    break;
+
+                case 'M': // Mage
+                    gameStats.killMage++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
             }
@@ -546,7 +609,7 @@ namespace MyGame
                 PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
                 if (HP <= 0)
                 {
-                    Death(hero, gameStats, room);
+                    Death(hero, mob, gameStats, room);
                     Spawn(out mob, room, gameStats);
                     return;
                 }

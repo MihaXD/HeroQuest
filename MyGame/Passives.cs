@@ -149,13 +149,13 @@ namespace MyGame
                             Hero.HP -= 2;
                         break;
                     case "Venomous":
-                        Hero.HPmax--;
+                        Hero.HPmax-= rand.Next (1,3);
                         break;
                     case "Rich":
                         Hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
                         break;
                     case "Tasty":
-                        Hero.HP += rand.Next(1, 9);
+                        Hero.HP += rand.Next(mob.EXPmin, mob.EXPmax);
                         break;
                     default:
                         break;
