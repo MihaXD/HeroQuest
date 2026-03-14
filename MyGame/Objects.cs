@@ -13,7 +13,7 @@ namespace MyGame
         public int y;
         public int lowDamage;
         public int BreakthroughArmor;
-        public double CritDamage;
+        public int CritChance;
         public int highDamage;
         public int armorClass;
         public int EXP;
@@ -40,12 +40,12 @@ namespace MyGame
             lowDamage = 2,
             highDamage = 4,
             armorClass = 7,
-            CritDamage = 1,
+            CritChance = 1,
             BreakthroughArmor = 0,
             HP = 15,
             HPmax = 15,
             skin = 'H',
-            EXP = 20,
+            EXP = 25,
             moveDistans = 1,
             attackDistans = 1
         };
@@ -171,7 +171,7 @@ namespace MyGame
         public int costUpgradeArmorClass = 4;
         public int costHealPotion = 2;
         public int costUpgradeHPmax = 2;
-        public int costUpgradeCritDamage = 2;
+        public int costUpgradeCritChance = 2;
         public int costUpgradeBreakthroughArmor = 2;
     }
     //internal class KeyBinds

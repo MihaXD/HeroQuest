@@ -89,18 +89,18 @@ namespace MyGame
                     Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 2} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
-                if (hero.CritDamage == 1.5)
+                if (hero.CritChance == 5)
                 {
                     if (choice == 1)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Damage: MAX \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: MAX \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Crit. Damage: MAX \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: MAX \v");
                     }
                 }
                 else
@@ -109,12 +109,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Damage: {100 * (hero.CritDamage - 1 + 0.1)}% Coin: -{cost.costUpgradeCritDamage} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{cost.costUpgradeCritChance} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Crit. Damage: {100 * (hero.CritDamage - 1 + 0.1)}% Coin: -{cost.costUpgradeCritDamage} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{cost.costUpgradeCritChance} \v");
                     }
                 }
 
@@ -268,11 +268,11 @@ namespace MyGame
                                 }
                                 break;
                             case 1:
-                                if (hero.EXP >= cost.costUpgradeCritDamage && hero.CritDamage != 1.5)
+                                if (hero.EXP >= cost.costUpgradeCritChance && hero.CritChance != 7)
                                 {
-                                    hero.EXP -= cost.costUpgradeCritDamage;
-                                    hero.CritDamage += 0.1;
-                                    cost.costUpgradeCritDamage += 2;
+                                    hero.EXP -= cost.costUpgradeCritChance;
+                                    hero.CritChance += 1;
+                                    cost.costUpgradeCritChance += 3;
                                 }
                                 break;
                             case 2:

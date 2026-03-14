@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace MyGame
 {
@@ -7,7 +8,18 @@ namespace MyGame
         skelet = 0,
         zombie = 1,
         archer = 2,
-        vampyr = 3
+        vampyr = 3,
+        thief = 4,
+        Creaper = 5,
+        Lootbug = 6,
+        Ghoul = 7,
+        Slime = 8,
+        RottedCorpse = 9,
+        Bat = 10,
+        Fighter = 11,
+        Hunter = 12,
+        Dragon = 13,
+        Mage = 14,
     }
     internal class Mob
     {
@@ -23,7 +35,7 @@ namespace MyGame
         private int attackDistans;
         public int EXPmin;
         public int EXPmax;
-        private bool isBoss;
+        private int tier;
         public string[] Passive;
         private int destinationX;
         private int destinationY;
@@ -46,7 +58,7 @@ namespace MyGame
                         attackDistans = 1,
                         EXPmin = 2,
                         EXPmax = 4,
-                        isBoss = false,
+                        tier = 1,
                         Passive = new string[] { "" }
                     };
                     return skelet;
@@ -54,16 +66,16 @@ namespace MyGame
                     Mob zombie = new Mob()
                     {
                         Name = "Zombie",
-                        HP = 15,
+                        HP = 20,
                         armorClass = 5,
-                        lowDamage = 2,
-                        highDamage = 4,
+                        lowDamage = 1,
+                        highDamage = 5,
                         skin = 'Z',
                         moveDistans = 1,
                         attackDistans = 1,
-                        EXPmin = 4,
+                        EXPmin = 2,
                         EXPmax = 6,
-                        isBoss = false,
+                        tier = 1,
                         Passive = new string[] { "Undead" }
                     };
                     return zombie;
@@ -80,7 +92,7 @@ namespace MyGame
                         attackDistans = 2,
                         EXPmin = 3,
                         EXPmax = 5,
-                        isBoss = false,
+                        tier = 1,
                         Passive = new string[] { "" }
                     };
                     return archer;
@@ -91,20 +103,223 @@ namespace MyGame
                         HP = 50,
                         armorClass = 10,
                         lowDamage = 5,
-                        highDamage = 15,
+                        highDamage = 10,
                         skin = 'V',
                         moveDistans = 1,
                         attackDistans = 1,
-                        EXPmin = 20,
-                        EXPmax = 35,
-                        isBoss = true,
-                        Passive = new string[] { "Vampirism" }
+                        EXPmin = 15,
+                        EXPmax = 25,
+                        tier = 3,
+                        Passive = new string[] { "Vampirism", "Undead", "Thrust" }
                     };
                     return Vampyr;
-
+                case 4:
+                    Mob Thief = new Mob()
+                    {
+                        Name = "Thief",
+                        HP = 10,
+                        armorClass = 12,
+                        lowDamage = 2,
+                        highDamage = 2,
+                        skin = 'T',
+                        moveDistans = 1,
+                        attackDistans = 1,
+                        EXPmin = 1,
+                        EXPmax = 5,
+                        tier = 2,
+                        Passive = new string[] { "Stealer", "Double strike" }
+                    };
+                    return Thief;
+                case 5:
+                    Mob Creaper = new Mob()
+                    {
+                        Name = "Creaper",
+                        HP = 10,
+                        armorClass = 2,
+                        lowDamage = 0,
+                        highDamage = 1,
+                        skin = 'C',
+                        moveDistans = 2,
+                        attackDistans = 1,
+                        EXPmin = 1,
+                        EXPmax = 4,
+                        tier = 1,
+                        Passive = new string[] { "Explosive" }
+                    };
+                    return Creaper;
+                case 6:
+                    Mob Lootbug = new Mob()
+                    {
+                        Name = "Lootbug",
+                        HP = 5,
+                        armorClass = 10,
+                        lowDamage = 1,
+                        highDamage = 3,
+                        skin = 'l',
+                        moveDistans = 1,
+                        attackDistans = 1,
+                        EXPmin = 2,
+                        EXPmax = 4,
+                        tier = 1,
+                        Passive = new string[] { "Rich", "Tasty" }
+                    };
+                    return Lootbug;
+                case 7:
+                    Mob Ghoul = new Mob()
+                    {
+                        Name = "Ghoul",
+                        HP = 20,
+                        armorClass = 8,
+                        lowDamage = 3,
+                        highDamage = 6,
+                        skin = 'G',
+                        moveDistans = 1,
+                        attackDistans = 1,
+                        EXPmin = 6,
+                        EXPmax = 10,
+                        tier = 2,
+                        Passive = new string[] { "Thrust", "Undead" }
+                    };
+                    return Ghoul;
+                case 8:
+                    Mob Slime = new Mob()
+                    {
+                        Name = "Slime",
+                        HP = 9,
+                        armorClass = 6,
+                        lowDamage = 2,
+                        highDamage = 5,
+                        skin = 's',
+                        moveDistans = 1,
+                        attackDistans = 1,
+                        EXPmin = 4,
+                        EXPmax = 7,
+                        tier = 2,
+                        Passive = new string[] { "Dissolution" }
+                    };
+                    return Slime;
+                case 9:
+                    Mob RottedCorpse = new Mob()
+                    {
+                        Name = "Rotted Corpse",
+                        HP = 11,
+                        armorClass = 5,
+                        lowDamage = 1,
+                        highDamage = 3,
+                        skin = 'r',
+                        moveDistans = 0,
+                        attackDistans = 1,
+                        EXPmin = 2,
+                        EXPmax = 4,
+                        tier = 1,
+                        Passive = new string[] { "Venomous", "Fragile" }
+                    };
+                    return RottedCorpse;
+                case 10:
+                    Mob Bat = new Mob()
+                    {
+                        Name = "Bat",
+                        HP = 8,
+                        armorClass = 12,
+                        lowDamage = 1,
+                        highDamage = 3,
+                        skin = 'B',
+                        moveDistans = 2,
+                        attackDistans = 2,
+                        EXPmin = 3,
+                        EXPmax = 7,
+                        tier = 2,
+                        Passive = new string[] { "Thrust", "Double strike" }
+                    };
+                    return Bat;
+                case 11:
+                    Mob Fighter = new Mob()
+                    {
+                        Name = "Fighter",
+                        HP = 10,
+                        armorClass = 10,
+                        lowDamage = 5,
+                        highDamage = 5,
+                        skin = 'F',
+                        moveDistans = 1,
+                        attackDistans = 1,
+                        EXPmin = 6,
+                        EXPmax = 8,
+                        tier = 2,
+                        Passive = new string[] { "Endurance", "Rich" }
+                    };
+                    return Fighter;
+                case 12:
+                    Mob Hunter = new Mob()
+                    {
+                        Name = "Hunter",
+                        HP = 25,
+                        armorClass = 13,
+                        lowDamage = 3,
+                        highDamage = 7,
+                        skin = 'h',
+                        moveDistans = 3,
+                        attackDistans = 1,
+                        EXPmin = 12,
+                        EXPmax = 18,
+                        tier = 3,
+                        Passive = new string[] { "Stealer", "Double strike" }
+                    };
+                    return Hunter;
+                case 13:
+                    Mob Dragon = new Mob()
+                    {
+                        Name = "Dragon",
+                        HP = 40,
+                        armorClass = 10,
+                        lowDamage = 5,
+                        highDamage = 10,
+                        skin = 'D',
+                        moveDistans = 2,
+                        attackDistans = 2,
+                        EXPmin = 20,
+                        EXPmax = 30,
+                        tier = 3,
+                        Passive = new string[] { "Double strike", "Two heads" }
+                    };
+                    return Dragon;
+                case 14:
+                    Mob Mage = new Mob()
+                    {
+                        Name = "Mage",
+                        HP = 20,
+                        armorClass = 10,
+                        lowDamage = 1,
+                        highDamage = 13,
+                        skin = 'M',
+                        moveDistans = 1,
+                        attackDistans = 3,
+                        EXPmin = 15,
+                        EXPmax = 30,
+                        tier = 3,
+                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust"}
+                    };
+                    return Mage;
                 default:
                     return null;
             }
+
+        }
+        private Mob[] GetMobsByTier(int targetTier)
+        {
+            Array mobIDs = Enum.GetValues(typeof(MobID));
+            List<Mob> result = new List<Mob>();
+
+            foreach (MobID id in mobIDs)
+            {
+                Mob mob = new Mob().List(id);
+                if (mob != null && mob.tier == targetTier)
+                {
+                    result.Add(mob);
+                }
+            }
+
+            return result.ToArray();
         }
 
         private void Death(Person hero, Stats gameStats, char[,] room)
@@ -134,7 +349,7 @@ namespace MyGame
             room[y, x] = '_';
         }
 
-        private void Spawn(out Mob mob, char[,] room)
+        private void Spawn(out Mob mob, char[,] room, Stats gamestats)
         {
             Random rand = new Random();
             //Рандомим моба
@@ -143,15 +358,33 @@ namespace MyGame
                 mob.List.vampyr;
             else
             {*/
-            byte spawn = (byte)rand.Next(1, 101);
-            if (spawn >= 40 && spawn < 70)
-                mob = List(MobID.archer);
-            else if (spawn >= 70 && spawn < 100)
-                mob = List(MobID.zombie);
-            else if (spawn == 100)
-                mob = List(MobID.vampyr);
+            if (gamestats.killMob % 25 == 0 && gamestats.killMob >= 50)
+            {
+                Mob[] moblist = GetMobsByTier(3);
+                byte spawn = (byte)rand.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
+            else if (gamestats.killMob <= 35)
+            {
+                Mob[] moblist = GetMobsByTier(1);
+                byte spawn = (byte)rand.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
             else
-                mob = List(MobID.skelet);
+            {
+                Mob[] moblist = GetMobsByTier(2);
+                byte spawn = (byte)rand.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
+
+            //if (spawn >= 40 && spawn < 70)
+            //    mob = List(MobID.archer);
+            //else if (spawn >= 70 && spawn < 100)
+            //    mob = List(MobID.zombie);
+            //else if (spawn == 100)
+            //    mob = List(MobID.vampyr);
+            //else
+            //    mob = List(MobID.skelet);
             //}
             //Респавн моба
             while (true)
@@ -233,7 +466,7 @@ namespace MyGame
         
         
             
-
+        // Мобы со скоростью выше 1 могут тупить из-за точки назначения
         private void Move(char[,] room, int destinationX,int destinationY)
         {
             int[] dx = { 0, 0, -1, 1 };
@@ -246,6 +479,18 @@ namespace MyGame
             {
                 int nx = x + dx[i];
                 int ny = y + dy[i];
+                if (room[ny, nx] == 'H')
+                {
+                    // Игрок прямо рядом - стоим на месте
+                    return;
+                }
+            }
+
+            for (int i = 0; i < 4; i++)
+            {
+                int nx = x + dx[i];
+                int ny = y + dy[i];
+
                 // Проверяем, что клетка в пределах карты и свободна
                 if (nx >= 0 && nx < room.GetLength(1) - 1 && ny >= 0 && ny < room.GetLength(0) - 1 && room[ny, nx] == '_')
                 {
@@ -302,7 +547,7 @@ namespace MyGame
                 if (HP <= 0)
                 {
                     Death(hero, gameStats, room);
-                    Spawn(out mob, room);
+                    Spawn(out mob, room, gameStats);
                     return;
                 }
             }
@@ -311,7 +556,10 @@ namespace MyGame
             {
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
-                Move(room, hero.x, hero.y);
+                for (int step = 0; step < mob.moveDistans; step++)
+                {
+                    Move(room, mob.destinationX, mob.destinationY);
+                }
                 return;
             }
             else if (!Checkhit)
@@ -324,13 +572,12 @@ namespace MyGame
                         mob.destinationY = random.Next(1, room.GetLength(0) - 1);
                     }
                     while (room[mob.destinationY, mob.destinationX] == '#');
-                    Move(room, mob.destinationX, mob.destinationY);
                 }
                 //    mob.destinationX = random.Next(1, room.GetLength(1) - 2);
                 //    mob.destinationY = random.Next(1, room.GetLength(0) - 2);
                 //    Move(room, mob.destinationX, mob.destinationY);
                 //}
-                else
+                for (int step = 0; step < mob.moveDistans; step++)
                 {
                     Move(room, mob.destinationX, mob.destinationY);
                 }

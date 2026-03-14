@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -64,7 +65,7 @@ namespace MyGame
             },
             new Passives()
             {
-            Name = "Double atack",
+            Name = "Double strike",
             Conditions = Triggers.OnHit
             },
             new Passives()
@@ -90,8 +91,9 @@ namespace MyGame
 
         };
 
-        public Passives CheckPassive(Mob mob, Triggers Condition)
+        public List<Passives> CheckPassive(Mob mob, Triggers Condition)
         {
+            List <Passives> Checked = new List<Passives> (); 
             for (int i = 0; i < mob.Passive.Length; i++)
             {
                 string name = mob.Passive[i];
@@ -99,26 +101,33 @@ namespace MyGame
                 {
                     if (Passive.Name == name)
                         if (Condition == Passive.Conditions)
-                            return Passive;
+                            Checked.Add (Passive);
                 }
             }
-            return null;
+                return Checked;
         }
 
         public static void IsTriggered(Triggers Trigger, Mob User, Person Opponent, int damage = 0)
         {
-            if (User.Name != null)
-            {
+                if (User?.Passive == null)
+                    return;
                 PassiveList List = new PassiveList();
-                Passives check = List.CheckPassive(User, Trigger);
-                if (check != null)
-                    if (Trigger == Triggers.OnDeath)
-                        OnDeathActivation(User, Opponent);
-                    else if (Trigger == Triggers.OnHit)
-                        OnHitActivation(User, Opponent, damage);
-                    else OnDamageGain(User, Opponent, damage);
-                return;
-            }
+                List<Passives> passives = List.CheckPassive(User, Trigger);
+                foreach (Passives p in passives)
+                {
+                    switch (p.Conditions)
+                    {
+                        case Triggers.OnDeath:
+                            OnDeathActivation(User, Opponent);
+                            break;
+                        case Triggers.OnHit:
+                            OnHitActivation(User, Opponent, ref damage);
+                            break;
+                        case Triggers.OnDamageGain:
+                            OnDamageGain(User, Opponent, ref damage);
+                            break;
+                    }
+                }
             return;
         }
 
@@ -135,9 +144,9 @@ namespace MyGame
                         break;
                     case "Explosive":
                         if (rand.Next(1, 21) >= Hero.armorClass)
-                            Hero.HP -= 10;
-                        else
                             Hero.HP -= 5;
+                        else
+                            Hero.HP -= 2;
                         break;
                     case "Venomous":
                         Hero.HPmax--;
@@ -156,7 +165,7 @@ namespace MyGame
 
         }
         //Активация пассивки при попадании
-        static void OnHitActivation(Mob mob, Person hero, int damage)
+        static void OnHitActivation(Mob mob, Person hero, ref int damage)
         {
             Random rand = new Random();
             for (int i = 0; i < mob.Passive.Length; i++)
@@ -172,6 +181,7 @@ namespace MyGame
                     case "Stealer":
                         hero.EXP--;
                         mob.EXPmax++;
+                        damage += (mob.EXPmax - mob.EXPmin) / 2;
                         continue;
                     case "Double atack":
                         //Проверка КД
@@ -197,7 +207,7 @@ namespace MyGame
 
         }
 
-        static void OnDamageGain(Mob mob, Person hero, int damage)
+        static void OnDamageGain(Mob mob, Person hero, ref int damage)
         {
             Random rand = new Random();
             for (int i = 0; i < mob.Passive.Length; i++)
@@ -220,6 +230,10 @@ namespace MyGame
                         break;
                     case "Fragile":
                         damage++;
+                        break;
+                    case "Two heads":
+                        if (mob.HP <= mob.HP/2)
+                        mob.Passive = new string[] { "Endurance", "Fragile"};
                         break;
                     default:
                         break;

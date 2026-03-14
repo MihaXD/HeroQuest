@@ -212,17 +212,11 @@ namespace MyGame
                     {
                         int damage = rand.Next(hero.lowDamage, hero.highDamage);
                         PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, damage);
-                        //Проверка крита
-                        if (d20 == 20)
-                        {
-                            mob.HP -= (int) (damage * hero.CritDamage);
-                            return;
-                        }
+                        if (d20 + hero.CritChance >= 20)
+                            mob.HP -= damage * 2;
                         else
-                        {
-                            mob.HP -= damage;
-                            return;
-                        }
+                            mob.HP -= damage * 2;
+                        return;
 
                     }
                 }
