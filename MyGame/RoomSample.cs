@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using AssetGame;
 
 namespace MyGame
 {
@@ -10,6 +11,7 @@ namespace MyGame
         private bool rightDoor;
         private bool leftDoor;
         private char[,] room = new char[7, 12];
+        private bool spawn = true;
 
         static RoomSample[] List()
         {
@@ -300,7 +302,8 @@ namespace MyGame
                         {'#','#','#','#','#','#','#','#','#','#','#','#'},
                         {'#','#','#','#','#','#','#','#','#','#','#','#'},
                         {'#','#','#','#','#','#','#','#','#','#','#','#'}
-                   }
+                   },
+                   spawn = false
                 },
 
             };
@@ -329,7 +332,7 @@ namespace MyGame
                         for (int k = 0; k < list.Length; k++)
                         {
 
-                            if (list[k].upDoor == false && list[k].leftDoor == false)
+                            if (list[k].upDoor == false && list[k].leftDoor == false && list[k].downDoor == true && list[k].rightDoor == true)
                             {
                                 variat.Add(list[k]);
                                 iter++;
@@ -604,6 +607,26 @@ namespace MyGame
                             worldGen[i, j] = list[15];
                     }
 
+                }
+            }
+
+            List <Obstacles> listObstracles = Obstacles.GetObstracles();
+            int rand = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                for(int j = 0; j < 4; j++)
+                {
+                    if (i == 0 && j == 0)
+                        continue;
+                    rand = random.Next(listObstracles.Count);
+                    for (int y  = 1, _y = 0; y < 6; y++, _y++)
+                    {
+                        for (int x = 1, _x = 0; x < 11; x++, _x++)
+                        {
+                            if (worldGen[i,j].spawn == true)  
+                                worldGen[i, j].room[y,x] = listObstracles[rand].roomObstacles[_y,_x];
+                        }
+                    }
                 }
             }
             int[] nextY1 = new int[] { 5, 12, 19, 26 };

@@ -133,7 +133,7 @@ namespace MyGame
             room[y, x] = '_';
         }
 
-        private void Spawn(out Mob mob, char[,] room)
+        public void Spawn(out Mob mob, char[,] room)
         {
             Random rand = new Random();
             //Рандомим моба
