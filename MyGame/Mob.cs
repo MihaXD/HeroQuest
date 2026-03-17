@@ -151,7 +151,7 @@ namespace MyGame
                 case 6:
                     Mob Lootbug = new Mob()
                     {
-                        Name = "Lootbug",
+                        Name = "Hoarder bug",
                         HP = 8,
                         armorClass = 10,
                         lowDamage = 1,
