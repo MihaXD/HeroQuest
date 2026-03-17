@@ -27,6 +27,7 @@ namespace MyGame
         public string[] Passive;
         private int destinationX;
         private int destinationY;
+        public static char[] listSkin = new char[] { 'S','Z','A','V'};
 
 
         private Mob List(MobID ID)
@@ -133,7 +134,7 @@ namespace MyGame
             room[y, x] = '_';
         }
 
-        public void Spawn(out Mob mob, char[,] room)
+        public void Spawn(out Mob mob, char[,] room, int x1, int x2, int y1, int y2)
         {
             Random rand = new Random();
             //Рандомим моба
@@ -153,8 +154,8 @@ namespace MyGame
             //Респавн моба
             while (true)
             {
-                mob.y = rand.Next(5, room.GetLength(0) - 5);
-                mob.x = rand.Next(5, room.GetLength(1) - 5);
+                mob.y = rand.Next(y1, y2);
+                mob.x = rand.Next(x1, x2);
                 
                 //Проверка на то свободно ли место
                 if (room[mob.y, mob.x] == '_')
@@ -259,7 +260,7 @@ namespace MyGame
             return false; // не на одной линии – нет прямой видимости
         }
 
-        public void AI(ref Mob mob, Person hero, Stats gameStats, char[,] room)
+        public void AI(Mob mob, Person hero, Stats gameStats, char[,] room)
         {
             Random random = new Random();
             
@@ -270,19 +271,21 @@ namespace MyGame
                 if (HP <= 0)
                 {
                     Death(hero, gameStats, room);
-                    Spawn(out mob, room);
+                    //Spawn(out mob, room);
                     return;
                 }
             }
 
-            if (!Attack(hero, room) && HasLineOfSight(hero, room))
+            bool AttackIsSuccess = Attack(hero, room);
+
+            if (!AttackIsSuccess && HasLineOfSight(hero, room))
             {
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
                 Move(room, hero.x, hero.y);
                 return;
             }
-            else if (!Attack(hero, room))
+            else if (!AttackIsSuccess)
             {
                 if (x == mob.destinationX && mob.y == destinationY)
                 {

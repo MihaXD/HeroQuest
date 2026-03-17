@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http.Headers;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Net.Mime.MediaTypeNames;
@@ -274,33 +275,47 @@ namespace MyGame
         }
 
         //Алгоритм битв
-        static void FightMob(Person hero, Mob mob, char[,] room)
+        static void FightMob(Person hero, List<Mob> mobs, char[,] room)
         {
             Random rand = new Random();
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
             int d20 = rand.Next(1, 21);
             //Двойной цикл для сканирования территории атаки на предмет нахождения в ней врага
+            int index = 0;
+            bool isMob = false;
             for (int i = hero.y - hero.attackDistans; i <= hero.y + hero.attackDistans; i++)
             {
                 for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
                 {
+                    for (int k =  0; k < Mob.listSkin.Length; k++)
+                    {
+                        if (room[i,j] == Mob.listSkin[k])
+                            for (int l = 0; l< mobs.Count; l++)
+                            {
+                                if (mobs[l].y == i && mobs[l].x == j)
+                                {
+                                    index = l;
+                                    isMob = true;
+                                }
+                            }
+                    }
                     //Проверка на наличие в территоррии врага и сразу на пробитие
-                    if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
+                    if (isMob && (d20 + hero.BreakthroughArmor) >= mobs[index].armorClass)
                     {
                         int damage = rand.Next(hero.lowDamage, hero.highDamage);
                         //IsTriggered(Triggers.OnDamageGain, mob, hero, damage);
                         //Проверка крита
                         if (d20 == 20)
                         {
-                            mob.HP -= (int) (damage * hero.CritDamage);
+                            mobs[index].HP -= (int) (damage * hero.CritDamage);
                             return;
                         }
                         else
                         {
-                            mob.HP -= damage;
+                            mobs[index].HP -= damage;
                             return;
                         }
-
+                        
                     }
                 }
             }
@@ -334,6 +349,47 @@ namespace MyGame
             }
         }
 
+        static void RoundMob(List<Mob> mobs, Person hero, Stats gameStats, char[,] room)
+        {
+            List<int> MobInVisible = new List<int>();
+            for (int i = hero.y - 5; i <= hero.y + 5; i++)
+            {
+
+                for (int j = hero.x - 5; j <= hero.x + 5; j++)
+                {
+                    for (int k = 0; k < Mob.listSkin.Length; k++)
+                    {
+                        if (room[i, j] == Mob.listSkin[k])
+                            for (int l = 0; l < mobs.Count; l++)
+                            {
+                                if (mobs[l].y == i && mobs[l].x == j)
+                                {
+                                    MobInVisible.Add(l);
+
+                                }
+                            }
+                    }
+
+                }
+
+            }
+
+            for (int i = 0; i < MobInVisible.Count; i++)
+            {
+                mobs[MobInVisible[i]].AI(mobs[MobInVisible[i]], hero, gameStats, room);
+
+            }
+            for (int i = 0; i < MobInVisible.Count; i++)
+            {
+                if (mobs[MobInVisible[i]].HP <= 0)
+                {
+                    mobs.RemoveAt(MobInVisible[i]);
+                    break;
+                }
+
+            }
+        }
+
         public static void GameRun(bool debugingMode,Stats stats, out Stats gameStats)
         {
 
@@ -351,15 +407,14 @@ namespace MyGame
             Cost cost = new Cost();
 
             VidRoom(Room);
-            RoomSample.ProcedurGen(ref Room);
+            List<Mob> mobs = new List<Mob>();
+            RoomSample.ProcedurGen(ref Room, ref mobs);
             Room[6, 8] = 'H';
 
             Person hero = list.hero;
 
             hero = SearchHero(Room, ref hero);
 
-            Mob mob = new Mob();
-            mob.HP = 0;
 
             //StartShop.CreatePerson(hero, cost);
 
@@ -367,14 +422,17 @@ namespace MyGame
 
             while (true)
             {
-                //mob.AI(ref mob, hero, gameStats, Room);
+                RoundMob(mobs, hero, gameStats, Room);
+
+                if (mobs.Count == 0)
+                    break;
                 if (hero.HP <= 0)
                     break;
                 
                 Console.Clear();
                 WriteArray(Room, hero.x,hero.y);
                 Console.WriteLine();
-                HUD(hero, mob, gameStats, key, debugingMode);
+                HUD(hero, mobs[0], gameStats, key, debugingMode);
                 key = Console.ReadKey().Key;
                 switch (key)
                 {
@@ -391,7 +449,7 @@ namespace MyGame
                         HeroMove(Room, hero, hero.x - 1, hero.y);
                         break;
                     case ConsoleKey.E:
-                        FightMob(hero, mob, Room);
+                        FightMob(hero, mobs, Room);
                         break;
                     case ConsoleKey.Escape:
                         GameMenu.Menu(hero, gameStats, cost);

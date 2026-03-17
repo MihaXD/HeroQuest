@@ -314,7 +314,7 @@ namespace MyGame
 
 
 
-        public static void ProcedurGen(ref char[,] world)
+        public static void ProcedurGen(ref char[,] world, ref List<Mob> mobs)
         {
             Random random = new Random();
             RoomSample[] list = List();
@@ -611,7 +611,7 @@ namespace MyGame
             }
 
             List <Obstacles> listObstracles = Obstacles.GetObstracles();
-            int rand = 0;
+            int rand;
             for (int i = 0; i < 4; i++)
             {
                 for(int j = 0; j < 4; j++)
@@ -629,6 +629,7 @@ namespace MyGame
                     }
                 }
             }
+
             int[] nextY1 = new int[] { 5, 12, 19, 26 };
             int[] nextX1 = new int[] { 5, 17, 29, 41 };
             int[] nextY2 = new int[] { 11, 18, 25, 32 };
@@ -644,8 +645,14 @@ namespace MyGame
                         {
                             world[y, x] = worldGen[i, j].room[_y, _x];
                         }
+                        
                     }
-
+                    if (worldGen[i, j].spawn)
+                    {
+                        Mob mob = new Mob();
+                        mob.Spawn(out mob, world, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);
+                        mobs.Add(mob);
+                    }
                 }
             }
         }
