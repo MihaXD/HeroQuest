@@ -89,7 +89,7 @@ namespace MyGame
                     Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 2} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
-                if (hero.CritChance == 7)
+                if (hero.CritChance == 10)
                 {
                     if (choice == 1)
                     {
@@ -283,12 +283,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 1} Coin: -{cost.costUpgradeFailChance} \v");
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{cost.costUpgradeFailChance} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 1} Coin: -{cost.costUpgradeFailChance} \v");
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{cost.costUpgradeFailChance} \v");
                     }
                 }
 
@@ -326,7 +326,7 @@ namespace MyGame
                                 }
                                 break;
                             case 1:
-                                if (hero.EXP >= cost.costUpgradeCritChance && hero.CritChance != 7)
+                                if (hero.EXP >= cost.costUpgradeCritChance && hero.CritChance != 10)
                                 {
                                     hero.EXP -= cost.costUpgradeCritChance;
                                     hero.CritChance += 1;
@@ -383,7 +383,7 @@ namespace MyGame
                                 if (hero.EXP >= cost.costUpgradeFailChance && hero.FailChance != 0)
                                 {
                                     hero.EXP -= cost.costUpgradeFailChance;
-                                    hero.BadLuck -= 1;
+                                    hero.FailChance -= 2;
                                     cost.costUpgradeFailChance += 5;
                                 }
                                 break;

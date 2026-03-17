@@ -201,12 +201,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 1} Coin: -{cost.costUpgradeFailChance} \v");
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{cost.costUpgradeFailChance} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 1} Coin: -{cost.costUpgradeFailChance} \v");
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{cost.costUpgradeFailChance} \v");
                     }
                 }
 
@@ -290,7 +290,7 @@ namespace MyGame
                                 if (hero.EXP >= cost.costUpgradeFailChance && hero.FailChance != 0)
                                 {
                                     hero.EXP -= cost.costUpgradeFailChance;
-                                    hero.FailChance -= 1;
+                                    hero.FailChance -= 2;
                                     cost.costUpgradeFailChance += 5;
                                 }
                                 break;

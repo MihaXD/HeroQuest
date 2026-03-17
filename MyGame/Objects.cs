@@ -75,7 +75,7 @@ namespace MyGame
             Trophy = new bool[] { false, false, false, false },
             Passive = new string[] { "" },
             BadLuck = 1,
-            FailChance = 5
+            FailChance = 10
         };
         }
 

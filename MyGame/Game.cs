@@ -209,30 +209,33 @@ namespace MyGame
                 for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
                 {
                     //Проверка на наличие в территоррии врага и сразу на пробитие
-                    if (rand.Next(1, 101) <= hero.FailChance)
-                    {
-                        int damage = rand.Next(hero.lowDamage, hero.highDamage);
-                        gamestats.enemydamage = damage;
-                        hero.HP -= damage;
-                    }
-                    else if (room[i, j] == mob.skin && (d20 + hero.BreakthroughArmor) >= mob.armorClass)
-                    {
-                        int damage = rand.Next(hero.lowDamage, hero.highDamage);
-                        PassiveList.IsTriggeredHero(Triggers.OnHitHero, mob, hero, damage);
-                        gamestats.yourdamage = damage;
-                        PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, gamestats, damage);
-                        if (d20 + hero.CritChance >= 20)
+                    
+                        if (room[i, j] == mob.skin)
                         {
-                            mob.HP -= damage * 2;
-                            return;
-                        }
-                        else
-                        {
-                            mob.HP -= damage;
-                            return;
-                        }
+                            int damage = rand.Next(hero.lowDamage, hero.highDamage);
+                            if (rand.Next(1, 101) <= hero.FailChance)
+                                {
+                                    gamestats.enemydamage = damage;
+                                    hero.HP -= damage / 2;
+                                return;
+                                }
+                            else if ((d20 + hero.BreakthroughArmor) >= mob.armorClass)
+                                PassiveList.IsTriggeredHero(Triggers.OnHitHero, mob, hero, damage);
+                                gamestats.yourdamage = damage;
+                                PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, gamestats, damage);
+                                if (d20 >= 20 - hero.CritChance)
+                                {
+                                    mob.HP -= damage * 2;
+                                    return;
+                                }
+                                else
+                                {
+                                    mob.HP -= damage;
+                                    return;
+                                }
 
-                    }
+                        }
+                
                 }
             }
         }

@@ -76,7 +76,7 @@ namespace MyGame
                         attackDistans = 1,
                         EXPmin = 2,
                         EXPmax = 6,
-                        tier = 1,
+                        tier = 2,
                         Passive = new string[] { "Undead" }
                     };
                     return zombie;
