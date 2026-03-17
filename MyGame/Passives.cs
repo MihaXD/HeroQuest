@@ -73,7 +73,7 @@ namespace MyGame
             new Passives()
             {
             Name = "Dissolution",
-            Conditions = Triggers.OnDamageGain
+            Conditions = Triggers.OnHit
             },
             new Passives()
             {
@@ -117,13 +117,13 @@ namespace MyGame
             },
             new Passives()
             {
-            Name = "ThornHero",
+            Name = "ThornsHero",
             Conditions = Triggers.OnDamageGainHero
             },
             new Passives()
             {
             Name = "Greed",
-            Conditions = Triggers.OnDamageGainHero
+            Conditions = Triggers.OnHitHero
             },
             new Passives()
             {
@@ -193,15 +193,26 @@ namespace MyGame
                     return;
                 PassiveList List = new PassiveList();
                 List<Passives> passives = List.CheckPassive(hero, Trigger);
+                bool OnHitActivated, OnDamageActivated;
+                OnHitActivated = false;
+                OnDamageActivated = false;
                 foreach (Passives p in passives)
                 {
                     switch (p.Conditions)
                     {
                         case Triggers.OnHitHero:
+                        if (!OnHitActivated)
+                        {
                             OnHitHeroActivation(mob, hero, ref damage);
+                            OnHitActivated = true;
+                        }
                             break;
                         case Triggers.OnDamageGainHero:
+                        if (!OnDamageActivated)
+                        {
                             OnDamageGainHeroActivation(mob, hero, ref damage);
+                            OnDamageActivated = true;
+                        }
                             break;
                     }
                 }
@@ -213,18 +224,34 @@ namespace MyGame
                     return;
                 PassiveList List = new PassiveList();
                 List<Passives> passives = List.CheckPassive(mob, Trigger);
+            bool OnDeathActivated, OnHitActivated, OnDamageActivated;
+            OnDeathActivated = false;
+            OnHitActivated = false;
+            OnDamageActivated = false;
                 foreach (Passives p in passives)
                 {
                     switch (p.Conditions)
                     {
                         case Triggers.OnDeath:
+                        if (OnDeathActivated == false)
+                        {
                             OnDeathActivation(mob, hero, room, cost, gamestats);
+                            OnDeathActivated = true;
+                        }
                             break;
                         case Triggers.OnHit:
-                            OnHitActivation(mob, hero, ref damage);
+                        if (OnHitActivated == false)
+                        {
+                            OnHitActivation(mob, hero,gamestats, room, cost, ref damage);
+                            OnHitActivated = true;
+                        }
                             break;
                         case Triggers.OnDamageGain:
+                        if (OnDamageActivated == false)
+                        {
                             OnDamageGainActivation(mob, hero, ref damage);
+                            OnDamageActivated = true;
+                        }
                             break;
                     }
                 }
@@ -250,9 +277,9 @@ namespace MyGame
                     case "Explosive":
                         if (near) {
                             if (rand.Next(1, 21) >= Hero.armorClass)
-                                Hero.HP -= 5;
+                                Hero.HP -= 7;
                             else
-                                Hero.HP -= 2;
+                                Hero.HP -= 4;
                         }
                         break;
                     case "Venomous":
@@ -276,7 +303,6 @@ namespace MyGame
                         cost.costUpgradeBreakthroughArmor /= 2;
                         cost.costUpgradeHPmax /= 2;
                         cost.costUpgradeDamage /= 2;
-                        cost.costHealPotion /= 2;
                         Hero.Passive = AddPassive(Hero, "Greed");
                         Hero.Trophy[1] = true;
                         break;
@@ -286,7 +312,7 @@ namespace MyGame
                         break;
                     case "Mage":
                         Hero.Trophy[3] = true;
-                        Hero.Passive = AddPassive(Hero, "ThornHero");
+                        Hero.Passive = AddPassive(Hero, "ThornsHero");
                         break;
                     default:
                         break;
@@ -296,15 +322,16 @@ namespace MyGame
 
         }
         //Активация пассивки при попадании
-        static void OnHitActivation(Mob mob, Person hero, ref int damage)
+        static void OnHitActivation(Mob mob, Person hero, Stats gamestats, char[,] room, Cost cost, ref int damage)
         {
             Random rand = new Random();
+            bool stop = false;
             for (int i = 0; i < mob.Passive.Length; i++)
             {
                 switch (mob.Passive[i])
                 {
                     case "Vampirism":
-                        mob.HP += damage;
+                        mob.HP += damage / 2;
                         continue;
                     case "Thrust":
                         mob.HP++;
@@ -316,20 +343,36 @@ namespace MyGame
                         damage += (mob.EXPmax - mob.EXPmin) / 2;
                         continue;
                     case "Double strike":
-                        //Проверка КД
-                        byte diceCheck = (byte)(rand.Next(1, 21));
-                        if (diceCheck > hero.armorClass || diceCheck == 20)
+                        if (!stop)
                         {
-                            damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-                            //Проверка крита
-                            if (diceCheck == 20)
-                                hero.HP -= damage * 2;
-                            else
-                                //Непосредственно атака
-                                hero.HP -= damage;
-                            // Прроверка на пассивку при попадании
+                            stop = true;
+                            // Проверка КД
+                            int diceCheck = (rand.Next(1, 21));
+                            gamestats.enemyd20 = diceCheck;
+                            if (diceCheck <= hero.BadLuck)
+                            {
+                                damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
+                                gamestats.enemydamage = damage;
+                                mob.HP -= damage;
+                            }
+                            else if (diceCheck > hero.armorClass || diceCheck == 20)
+                            {
+                                damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
+                                gamestats.enemydamage = damage;
+                                PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, cost, gamestats, damage);
+                                PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
+                                //Проверка крита
+                                if (diceCheck == 20)
+                                    hero.HP -= damage * 2;
+                                else
+                                    //Непосредственно атака
+                                    hero.HP -= damage;
+                                // Прроверка на пассивку при попадании
 
+                            }
                         }
+                        else
+                            stop = false;
                         //После того как был найден враг не важнр успешная атака или нет завершает ход
                         continue;
                     default:
@@ -364,7 +407,7 @@ namespace MyGame
                         damage++;
                         break;
                     case "Two heads":
-                        if (mob.HP <= mob.HP/2)
+                        if (mob.HP <= 25)
                         mob.Passive = new string[] { "Dissolution", "Fragile", "Endurance"};
                         break;
                     default:

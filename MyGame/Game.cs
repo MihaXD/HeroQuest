@@ -214,26 +214,25 @@ namespace MyGame
                         {
                             int damage = rand.Next(hero.lowDamage, hero.highDamage);
                             if (rand.Next(1, 101) <= hero.FailChance)
-                                {
-                                    gamestats.enemydamage = damage;
-                                    hero.HP -= damage / 2;
-                                return;
-                                }
+                            {
+                                gamestats.yourdamage = damage;
+                                hero.HP -= damage / 2;
+                            }
                             else if ((d20 + hero.BreakthroughArmor) >= mob.armorClass)
+                            {
                                 PassiveList.IsTriggeredHero(Triggers.OnHitHero, mob, hero, damage);
                                 gamestats.yourdamage = damage;
                                 PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, gamestats, damage);
                                 if (d20 >= 20 - hero.CritChance)
                                 {
                                     mob.HP -= damage * 2;
-                                    return;
                                 }
                                 else
                                 {
                                     mob.HP -= damage;
-                                    return;
                                 }
-
+                            }
+                        return;
                         }
                 
                 }

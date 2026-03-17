@@ -51,7 +51,7 @@ namespace MyGame
                     {
                         Name = "Skelet",
                         HP = 10,
-                        armorClass = 9,
+                        armorClass = 10,
                         lowDamage = 1,
                         highDamage = 3,
                         skin = 'S',
@@ -60,7 +60,7 @@ namespace MyGame
                         EXPmin = 2,
                         EXPmax = 4,
                         tier = 1,
-                        Passive = new string[] { "" }
+                        Passive = new string[] { "Fragile" }
                     };
                     return skelet;
                 case 1:
@@ -76,7 +76,7 @@ namespace MyGame
                         attackDistans = 1,
                         EXPmin = 2,
                         EXPmax = 6,
-                        tier = 2,
+                        tier = 1,
                         Passive = new string[] { "Undead" }
                     };
                     return zombie;
@@ -94,7 +94,7 @@ namespace MyGame
                         EXPmin = 3,
                         EXPmax = 5,
                         tier = 1,
-                        Passive = new string[] { "" }
+                        Passive = new string[] { "Stealer" }
                     };
                     return archer;
                 case 3:
@@ -162,7 +162,7 @@ namespace MyGame
                         EXPmin = 1,
                         EXPmax = 4,
                         tier = 1,
-                        Passive = new string[] { "Rich", "Tasty" }
+                        Passive = new string[] { "Rich", "Tasty", "Venomous" }
                     };
                     return Lootbug;
                 case 7:
@@ -179,7 +179,7 @@ namespace MyGame
                         EXPmin = 6,
                         EXPmax = 10,
                         tier = 2,
-                        Passive = new string[] { "Thrust", "Undead" }
+                        Passive = new string[] { "Vampirism", "Undead" }
                     };
                     return Ghoul;
                 case 8:
@@ -237,7 +237,7 @@ namespace MyGame
                     Mob Fighter = new Mob()
                     {
                         Name = "Fighter",
-                        HP = 12,
+                        HP = 15,
                         armorClass = 10,
                         lowDamage = 5,
                         highDamage = 5,
@@ -264,7 +264,7 @@ namespace MyGame
                         EXPmin = 15,
                         EXPmax = 30,
                         tier = 3,
-                        Passive = new string[] { "Stealer", "Double strike", "Hunter" }
+                        Passive = new string[] { "Stealer", "Double strike", "Hunter", "Thrust" }
                     };
                     return Hunter;
                 case 13:
@@ -281,7 +281,7 @@ namespace MyGame
                         EXPmin = 25,
                         EXPmax = 40,
                         tier = 3,
-                        Passive = new string[] { "Double strike", "Two heads", "Dragon"}
+                        Passive = new string[] { "Double strike", "Two heads", "Dragon", "Dissolution"}
                     };
                     return Dragon;
                 case 14:
@@ -305,17 +305,17 @@ namespace MyGame
                     Mob Lex = new Mob()
                     {
                         Name = "L .E. X.",
-                        HP = 75,
+                        HP = 100,
                         armorClass = 13,
                         lowDamage = 8,
                         highDamage = 15,
                         skin = 'L',
                         moveDistans = 1,
-                        attackDistans = 2,
+                        attackDistans = 1,
                         EXPmin = 999,
                         EXPmax = 999,
                         tier = 0,
-                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Explosive", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX" }
+                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX" }
                     };
                     return Lex;
                 default:
@@ -380,7 +380,7 @@ namespace MyGame
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
-                case 'l': // Lootbug (большая L)
+                case 'l': // Lootbug 
                     gameStats.killLootbug++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
@@ -390,7 +390,7 @@ namespace MyGame
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
-                case 's': // Slime (маленькая L)
+                case 's': // Slime 
                     gameStats.killSlime++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
