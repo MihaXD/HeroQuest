@@ -311,7 +311,7 @@ namespace MyGame
                         highDamage = 15,
                         skin = 'L',
                         moveDistans = 1,
-                        attackDistans = 1,
+                        attackDistans = 3,
                         EXPmin = 999,
                         EXPmax = 999,
                         tier = 0,
