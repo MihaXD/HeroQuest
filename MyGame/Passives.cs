@@ -130,6 +130,11 @@ namespace MyGame
             Name = "LEX",
             Conditions = Triggers.OnDeath
             },
+            new Passives()
+            {
+            Name = "Mirror",
+            Conditions = Triggers.OnDamageGain
+            },
 
         };
         static string[] AddPassive(Person hero, string newPassive)
@@ -242,7 +247,7 @@ namespace MyGame
                         case Triggers.OnHit:
                         if (OnHitActivated == false)
                         {
-                            OnHitActivation(mob, hero,gamestats, room, cost, ref damage);
+                            OnHitActivation(mob, hero,gamestats, ref damage);
                             OnHitActivated = true;
                         }
                             break;
@@ -297,6 +302,8 @@ namespace MyGame
                     case "Vampyr":
                         Hero.Trophy[0] = true;
                         Hero.Passive = AddPassive(Hero, "ThrustHero");
+                        if (Hero.HP < Hero.HPmax)
+                            Hero.HP = Hero.HPmax;
                         break;
                     case "Hunter":
                         cost.costUpgradeCritChance /= 2;
@@ -322,7 +329,7 @@ namespace MyGame
 
         }
         //Активация пассивки при попадании
-        static void OnHitActivation(Mob mob, Person hero, Stats gamestats, char[,] room, Cost cost, ref int damage)
+        static void OnHitActivation(Mob mob, Person hero, Stats gamestats, ref int damage)
         {
             Random rand = new Random();
             bool stop = false;
@@ -359,7 +366,6 @@ namespace MyGame
                             {
                                 damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
                                 gamestats.enemydamage = damage;
-                                PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, cost, gamestats, damage);
                                 PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                 //Проверка крита
                                 if (diceCheck == 20)
@@ -409,6 +415,9 @@ namespace MyGame
                     case "Two heads":
                         if (mob.HP <= 25)
                         mob.Passive = new string[] { "Dissolution", "Fragile", "Endurance"};
+                        break;
+                    case "Mirror":
+                        mob.highDamage = hero.highDamage;
                         break;
                     default:
                         break;

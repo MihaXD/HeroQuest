@@ -176,7 +176,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HPmax == 50)
+                if (hero.HPmax >= 50)
                 {
                     if (choice == 4)
                     {
@@ -350,7 +350,7 @@ namespace MyGame
                                 }
                                 break;
                             case 4:
-                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 50)
+                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax <= 50)
                                 {
                                     hero.EXP -= cost.costUpgradeHPmax;
                                     hero.HPmax += 5;

@@ -11,125 +11,7 @@ namespace MyGame
     internal class Game
     {
 
-        //public static void IsTriggered(Triggers Trigger, Mob User, Person Opponent, int damage = 0)
-        //{
-        //    PassiveList List = new PassiveList();
-        //    Passives check = List.CheckPassive(User, Trigger);
-        //    if (check != null)
-        //        if (Trigger == Triggers.OnDeath)
-        //            OnDeathActivation(User, Opponent);
-        //        else if (Trigger == Triggers.OnHit)
-        //            OnHitActivation(User, Opponent, damage);
-        //        else OnDamageGain(User, Opponent, damage);
-        //    return;
-        //}
-
-        //static void OnDeathActivation(Mob mob, Person Hero)
-        //{
-        //    Random rand = new Random();
-        //    for (int i = 0; i < mob.Passive.Length; i++)
-        //    {
-        //        switch (mob.Passive[i])
-        //        {
-        //            case "Undead":
-        //                if (rand.Next(1, 21) >= 8 - mob.HP)
-        //                    mob.HP = 1;
-        //                break;
-        //            case "Explosive":
-        //                if (rand.Next(1, 21) >= Hero.armorClass)
-        //                    Hero.HP -= 10;
-        //                else
-        //                    Hero.HP -= 5;
-        //                break;
-        //            case "Venomous":
-        //                Hero.HPmax--;
-        //                break;
-        //            case "Rich":
-        //                Hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
-        //                break;
-        //            case "Tasty":
-        //                Hero.HP += rand.Next(1, 9);
-        //                break;
-        //            default:
-        //                break;
-
-        //        }
-        //    }
-
-        //}
-        ////Активация пассивки при попадании
-        //static void OnHitActivation(Mob mob, Person hero, int damage)
-        //{
-        //    Random rand = new Random();
-        //    for (int i = 0; i < mob.Passive.Length; i++)
-        //    {
-        //        switch (mob.Passive[i])
-        //        {
-        //            case "Vampirism":
-        //                mob.HP += damage;
-        //                continue;
-        //            case "Thrust":
-        //                mob.HP++;
-        //                continue;
-        //            case "Stealer":
-        //                hero.EXP--;
-        //                mob.EXPmax++;
-        //                continue;
-        //            case "Double atack":
-        //                //Проверка КД
-        //                byte diceCheck = (byte)(rand.Next(1, 21));
-        //                if (diceCheck > hero.armorClass || diceCheck == 20)
-        //                {
-        //                    damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-        //                    //Проверка крита
-        //                    if (diceCheck == 20)
-        //                        hero.HP -= damage * 2;
-        //                    else
-        //                        //Непосредственно атака
-        //                        hero.HP -= damage;
-        //                    // Прроверка на пассивку при попадании
-
-        //                }
-        //                //После того как был найден враг не важнр успешная атака или нет завершает ход
-        //                continue;
-        //            default:
-        //                continue;
-        //        }
-        //    }
-
-        //}
-
-        //static void OnDamageGain(Mob mob, Person hero, int damage)
-        //{
-        //    Random rand = new Random();
-        //    for (int i = 0; i < mob.Passive.Length; i++)
-        //    {
-        //        switch (mob.Passive[i])
-        //        {
-        //            case "Dissolution":
-        //                if (rand.Next(1, 21) < 5)
-        //                    if (hero.armorClass != 10)
-        //                        hero.armorClass--;
-        //                if (rand.Next(1, 21) < 5)
-        //                    if (hero.highDamage != hero.lowDamage)
-        //                        hero.highDamage--;
-        //                break;
-        //            case "Thorns":
-        //                hero.HP--;
-        //                break;
-        //            case "Endurance":
-        //                damage = damage / 2;
-        //                break;
-        //            case "Fragile":
-        //                damage++;
-        //                break;
-        //            default:
-        //                break;
-
-        //        }
-        //    }
-
-        //}
+       
         static Person SearchHero(in char[,] room, ref Person hero)
         {
 
@@ -148,28 +30,7 @@ namespace MyGame
             }
             return null;
         }
-        //Сборка карты перед игрой. Можно отказатся в угоду меньшего размера игры и прописать массив в ручную
-        //Пробельчики добавил в кол-ве 4
-        //static void VidRoom(char[,] room)
-        //{
-        //    for (int i = 0; i < room.GetLength(1); i++)
-        //    {
-        //        room[0, i] = '#';
-        //    }
-        //    for (int i = 1; i < room.GetLength(0) - 1; i++)
-        //    {
-        //        room[i, 0] = '#';
-        //        for (int j = 1; j < room.GetLength(1) - 1; j++)
-        //        {
-        //            room[i, j] = '_';
-        //        }
-        //        room[i, room.GetLength(1) - 1] = '#';
-        //    }
-        //    for (int i = 0; i < room.GetLength(1); i++)
-        //    {
-        //        room[room.GetLength(0) - 1, i] = '#';
-        //    }
-        //}
+      
         //Отрисовка карты в каждом кадре
         static void WriteArray(char[,] Array)
         {
@@ -195,7 +56,19 @@ namespace MyGame
                 hero.y = y;
             }
         }
-
+        static void Stealth (Person hero, char[,] Room)
+        {
+            Random rand = new Random();
+            if (hero.skin == 'H')
+            {
+                if (rand.Next (1,21) > hero.FailChance/2)
+                    hero.skin = '0';
+            }
+            else
+                hero.skin = 'H';
+            Room[hero.y, hero.x] = hero.skin;
+            return;
+        }
         //Алгоритм битв
         static void FightMob(Person hero, Mob mob, char[,] room, Stats gamestats, Cost cost)
         {
@@ -203,6 +76,9 @@ namespace MyGame
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
             int d20 = rand.Next(1, 21);
             gamestats.yourd20 = d20;
+            int HiddenCrit = 0;
+            if (hero.skin == '0')
+                HiddenCrit = 3;
             //Двойной цикл для сканирования территории атаки на предмет нахождения в ней врага
             for (int i = hero.y - hero.attackDistans; i <= hero.y + hero.attackDistans; i++)
             {
@@ -223,7 +99,7 @@ namespace MyGame
                                 PassiveList.IsTriggeredHero(Triggers.OnHitHero, mob, hero, damage);
                                 gamestats.yourdamage = damage;
                                 PassiveList.IsTriggered(Triggers.OnDamageGain, mob, hero, room, cost, gamestats, damage);
-                                if (d20 >= 20 - hero.CritChance)
+                                if (d20 >= 20 - hero.CritChance - HiddenCrit)
                                 {
                                     mob.HP -= damage * 2;
                                 }
@@ -279,7 +155,7 @@ namespace MyGame
 
         public static void GameRun(bool debugingMode,Stats stats, out Stats gameStats)
         {
-
+            Random rand = new Random();
             PersonList list = new PersonList();
 
             char[,] Room = new char[7, 12] {
@@ -348,24 +224,65 @@ namespace MyGame
                 {
                     case ConsoleKey.W:
                         HeroMove(Room, hero, hero.x, hero.y - 1);
+                        if (hero.skin != 'H')
+                        {
+                            if (rand.Next(1, 21) < hero.FailChance)
+                            {
+                            hero.skin = 'H';
+                                Room[hero.y, hero.x] = hero.skin;
+                            }
+                        }
                         break;
                     case ConsoleKey.S:
                         HeroMove(Room, hero, hero.x, hero.y + 1);
+                        if (hero.skin != 'H')
+                        {
+                            if (rand.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                Room[hero.y, hero.x] = hero.skin;
+                            }
+                        }
                         break;
                     case ConsoleKey.D:
                         HeroMove(Room, hero, hero.x + 1, hero.y);
+                        if (hero.skin != 'H')
+                        {
+                            if (rand.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                Room[hero.y, hero.x] = hero.skin;
+                            }
+                        }
                         break;
                     case ConsoleKey.A:
                         HeroMove(Room, hero, hero.x - 1, hero.y);
+                        if (hero.skin != 'H')
+                        {
+                            if (rand.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                Room[hero.y, hero.x] = hero.skin;
+                            }
+                        }
                         break;
                     case ConsoleKey.E:
                         FightMob(hero, mob, Room, gameStats, cost);
+                        if (hero.skin != 'H')
+                        {
+                            hero.skin = 'H';
+                            Room[hero.y, hero.x] = hero.skin;
+                        }
+                        break;
+                    case ConsoleKey.Q:
+                        Stealth (hero, Room);
                         break;
                     case ConsoleKey.Escape:
                         GameMenu.Menu(hero, gameStats, cost);
                         break;
 
                 }
+
             }
             bool victory = gameStats.win;  // Запоминаем, победили или нет
 

@@ -53,7 +53,7 @@ namespace MyGame
                         HP = 10,
                         armorClass = 10,
                         lowDamage = 1,
-                        highDamage = 3,
+                        highDamage = 2,
                         skin = 'S',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -156,7 +156,7 @@ namespace MyGame
                         armorClass = 10,
                         lowDamage = 1,
                         highDamage = 3,
-                        skin = 'l',
+                        skin = 'b',
                         moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 1,
@@ -306,16 +306,16 @@ namespace MyGame
                     {
                         Name = "L .E. X.",
                         HP = 100,
-                        armorClass = 13,
-                        lowDamage = 8,
-                        highDamage = 15,
+                        armorClass = 15,
+                        lowDamage = 1,
+                        highDamage = 25,
                         skin = 'L',
                         moveDistans = 1,
                         attackDistans = 3,
                         EXPmin = 999,
                         EXPmax = 999,
                         tier = 0,
-                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX" }
+                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX", "Mirror" }
                     };
                     return Lex;
                 default:
@@ -347,7 +347,10 @@ namespace MyGame
             //Сбор статистики
             gameStats.killMob++;
             if (mob.tier == 3)
+            {
                 gameStats.killBoss++;
+                mob.tier = 0;
+            }
             switch (skin)
             {
                 case 'S': // Skelet
@@ -380,7 +383,7 @@ namespace MyGame
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
-                case 'l': // Lootbug 
+                case 'b': // Lootbug 
                     gameStats.killLootbug++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
@@ -611,6 +614,8 @@ namespace MyGame
 
         public bool HasLineOfSight(in Person hero,in char[,] room)
         {
+            if (hero.skin == '0')
+                return false;
             if (x == hero.x)
             {
                 int stepX = Math.Sign(hero.x - x) ;

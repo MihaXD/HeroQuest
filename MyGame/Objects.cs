@@ -69,7 +69,7 @@ namespace MyGame
             HP = 15,
             HPmax = 15,
             skin = 'H',
-            EXP = 25,
+            EXP = 500,
             moveDistans = 1,
             attackDistans = 1,
             Trophy = new bool[] { false, false, false, false },
