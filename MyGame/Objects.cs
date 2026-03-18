@@ -104,10 +104,6 @@ namespace MyGame
         public static int killDragon;
         public static int killMage;
         public static int killBoss;
-        public static int yourd20;
-        public static int enemyd20;
-        public static int yourdamage;
-        public static int enemydamage;
         public static bool win = false;
 
     }
