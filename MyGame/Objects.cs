@@ -29,33 +29,89 @@ namespace MyGame
     }
 
 
-    internal class Stats
+    internal class GameStats
     {
-        public int killMob;
-        public int death;
-        public int killSkelet;
-        public int killZombie;
-        public int killArcher;
-        public int killVampyr;
-        public int killThief;
-        public int killCreeper;
-        public int killLootbug;
-        public int killGhoul;
-        public int killSlime;
-        public int killRottedCorpse;
-        public int killBat;
-        public int killFighter;
-        public int killHunter;
-        public int killDragon;
-        public int killMage;
-        public int killBoss;
-        public int yourd20;
-        public int enemyd20;
-        public int yourdamage;
-        public int enemydamage;
-        public bool win;
+        public static int killMob;
+        public static int death;
+        public static int killSkelet;
+        public static int killZombie;
+        public static int killArcher;
+        public static int killVampyr;
+        public static int killThief;
+        public static int killCreeper;
+        public static int killLootbug;
+        public static int killGhoul;
+        public static int killSlime;
+        public static int killRottedCorpse;
+        public static int killBat;
+        public static int killFighter;
+        public static int killHunter;
+        public static int killDragon;
+        public static int killMage;
+        public static int killBoss;
+        public static int yourd20;
+        public static int enemyd20;
+        public static int yourdamage;
+        public static int enemydamage;
+        public static bool win;
+
+        public static void ResetGameStats()
+        {
+            killMob = 0;
+            death = 0;
+            killSkelet = 0;
+            killZombie = 0;
+            killArcher = 0;
+            killVampyr = 0;
+            killThief = 0;
+            killCreeper = 0;
+            killLootbug = 0;
+            killGhoul = 0;
+            killSlime = 0;
+            killRottedCorpse = 0;
+            killBat = 0;
+            killFighter = 0;
+            killHunter = 0;
+            killDragon = 0;
+            killMage = 0;
+            killBoss = 0;
+            yourd20 = 0;
+            enemyd20 = 0;
+            yourdamage = 0;
+            enemydamage = 0;
+            win = false;
+    }
 
     }
+
+    internal class Stats
+    {
+        public static int killMob;
+        public static int death;
+        public static int killSkelet;
+        public static int killZombie;
+        public static int killArcher;
+        public static int killVampyr;
+        public static int killThief;
+        public static int killCreeper;
+        public static int killLootbug;
+        public static int killGhoul;
+        public static int killSlime;
+        public static int killRottedCorpse;
+        public static int killBat;
+        public static int killFighter;
+        public static int killHunter;
+        public static int killDragon;
+        public static int killMage;
+        public static int killBoss;
+        public static int yourd20;
+        public static int enemyd20;
+        public static int yourdamage;
+        public static int enemydamage;
+        public static bool win = false;
+
+    }
+
     internal class PersonList
     {
         public Person hero = new Person()
@@ -83,13 +139,26 @@ namespace MyGame
 
     internal class Cost
     {
-        public int costUpgradeDamage = 2;
-        public int costUpgradeArmorClass = 4;
-        public int costHealPotion = 2;
-        public int costUpgradeHPmax = 2;
-        public int costUpgradeCritChance = 2;
-        public int costUpgradeBreakthroughArmor = 2;
-        public int costUpgradeBadLuck = 5;
-        public int costUpgradeFailChance = 5;
+        
+        public static int costUpgradeDamage = 2;
+        public static int costUpgradeArmorClass = 4;
+        public static int costHealPotion = 2;
+        public static int costUpgradeHPmax = 2;
+        public static int costUpgradeCritChance = 2;
+        public static int costUpgradeBreakthroughArmor = 2;
+        public static int costUpgradeBadLuck = 5;
+        public static int costUpgradeFailChance = 5;
+
+        public static void ResetCost()
+        {
+            costUpgradeDamage = 2;
+            costUpgradeArmorClass = 4;
+            costHealPotion = 2;
+            costUpgradeHPmax = 2;
+            costUpgradeCritChance = 2;
+            costUpgradeBreakthroughArmor = 2;
+            costUpgradeBadLuck = 5;
+            costUpgradeFailChance = 5;
+        }
     }
 }

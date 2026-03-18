@@ -40,7 +40,7 @@ namespace MyGame
         public string[] Passive;
         private int destinationX;
         private int destinationY;
-        public static char[] listSkin = new char[] { 'S','Z','A','V'};
+        public static char[] listSkin = new char[] { 'S','Z','A','V','r','T','b','s','C','G','B','F','h','D','M','L'};
 
 
         private Mob List(MobID ID)
@@ -341,91 +341,91 @@ namespace MyGame
             return result.ToArray();
         }
 
-        private void Death(Person hero, Stats gameStats, char[,] room)
+        private void Death(Person hero, char[,] room)
         {
             Random rand = new Random();
 
             //Сбор статистики
-            gameStats.killMob++;
+            GameStats.killMob++;
             if (tier == 3)
             {
-                gameStats.killBoss++;
+                GameStats.killBoss++;
                 tier = 0;
             }
             switch (skin)
             {
                 case 'S': // Skelet
-                    gameStats.killSkelet++;
+                    GameStats.killSkelet++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'Z': // Zombie
-                    gameStats.killZombie++;
+                    GameStats.killZombie++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'A': // Archer
-                    gameStats.killArcher++;
+                    GameStats.killArcher++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'V': // Vampyr
-                    gameStats.killVampyr++;
+                    GameStats.killVampyr++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'T': // Thief
-                    gameStats.killThief++;
+                    GameStats.killThief++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'C': // Creeper
-                    gameStats.killCreeper++;
+                    GameStats.killCreeper++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'b': // Lootbug 
-                    gameStats.killLootbug++;
+                    GameStats.killLootbug++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'G': // Ghoul
-                    gameStats.killGhoul++;
+                    GameStats.killGhoul++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 's': // Slime 
-                    gameStats.killSlime++;
+                    GameStats.killSlime++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'r': // Rotted Corpse
-                    gameStats.killRottedCorpse++;
+                    GameStats.killRottedCorpse++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'B': // Bat
-                    gameStats.killBat++;
+                    GameStats.killBat++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'F': // Fighter
-                    gameStats.killFighter++;
+                    GameStats.killFighter++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'H': // Hunter
-                    gameStats.killHunter++;
+                    GameStats.killHunter++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'D': // Dragon
-                    gameStats.killDragon++;
+                    GameStats.killDragon++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'M': // Mage
-                    gameStats.killMage++;
+                    GameStats.killMage++;
                     hero.EXP += rand.Next(EXPmin, EXPmax + 1);
                     break;
             }
@@ -445,33 +445,33 @@ namespace MyGame
             {*/
             //if (hero.Trophy[0] == true && hero.Trophy[1] == true && hero.Trophy[2] == true && hero.Trophy[3] == true)
             //    mob = new Mob().List(MobID.Lex);
-            //else if (gamestats.killMob % 25 == 0 && gamestats.killMob >= 50)
-            //{
-            //    Mob[] moblist = GetMobsByTier(3);
-            //    byte spawn = (byte)rand.Next(0, moblist.Length);
-            //    mob = moblist[spawn];
-            //}
-            //else if (gamestats.killMob <= 35)
-            //{
-            //    Mob[] moblist = GetMobsByTier(1);
-            //    byte spawn = (byte)rand.Next(0, moblist.Length);
-            //    mob = moblist[spawn];
-            //}
-            //else
-            //{
-            //    Mob[] moblist = GetMobsByTier(2);
-            //    byte spawn = (byte)rand.Next(0, moblist.Length);
-            //    mob = moblist[spawn];
-            //}
-
-            if (spawn >= 40 && spawn < 70)
-                mob = List(MobID.archer);
-            else if (spawn >= 70 && spawn < 100)
-                mob = List(MobID.zombie);
-            else if (spawn == 100)
-                mob = List(MobID.vampyr);
+            if (GameStats.killMob % 25 == 0 && GameStats.killMob >= 50)
+            {
+                Mob[] moblist = GetMobsByTier(3);
+                byte spawn = (byte)rand.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
+            else if (GameStats.killMob <= 35)
+            {
+                Mob[] moblist = GetMobsByTier(1);
+                byte spawn = (byte)rand.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
             else
-                mob = List(MobID.skelet);
+            {
+                Mob[] moblist = GetMobsByTier(2);
+                byte spawn = (byte)rand.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
+
+            //if (spawn >= 40 && spawn < 70)
+            //    mob = List(MobID.archer);
+            //else if (spawn >= 70 && spawn < 100)
+            //    mob = List(MobID.zombie);
+            //else if (spawn == 100)
+            //    mob = List(MobID.vampyr);
+            //else
+            //    mob = List(MobID.skelet);
             //}
             //Респавн моба
             while (true)
@@ -491,7 +491,7 @@ namespace MyGame
             
         }
 
-        private bool Attack(Person hero, char[,] room, Mob mob, Stats gamestats, Cost cost)
+        private bool Attack(Person hero, char[,] room, Mob mob)
         {
             Random rand = new Random();
             //Проверка области атаки 2 ным циклом
@@ -508,18 +508,18 @@ namespace MyGame
                             {
                                 //Проверка КД
                                 int diceCheck = (rand.Next(1, 21));
-                                gamestats.enemyd20 = diceCheck;
+                                GameStats.enemyd20 = diceCheck;
                                 if (diceCheck <= hero.BadLuck)
                                 {
                                     int damage = rand.Next(lowDamage, highDamage + 1);
-                                    gamestats.enemydamage = damage;
+                                    GameStats.enemydamage = damage;
                                     mob.HP -= damage;
                                 }
                                 else if (diceCheck > hero.armorClass || diceCheck == 20)
                                 {
                                     int damage = rand.Next(lowDamage, highDamage + 1);
-                                    gamestats.enemydamage = damage;
-                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, cost, gamestats, damage);
+                                    GameStats.enemydamage = damage;
+                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, damage);
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                     //Проверка крита
                                     if (diceCheck == 20)
@@ -533,8 +533,8 @@ namespace MyGame
                                 return true;
                                 //После того как был найден враг не важнр успешная атака или нет завершает ход
                             }
-                            gamestats.enemydamage = 0;
-                            gamestats.enemyd20 = 0;
+                            GameStats.enemydamage = 0;
+                            GameStats.enemyd20 = 0;
                         }
                     }
                     //if (room[i, j] == hero.skin && HasLineOfSight (hero, room))
@@ -636,22 +636,22 @@ namespace MyGame
             return false; // не на одной линии – нет прямой видимости
         }
 
-        public void AI(ref Mob mob, Person hero, Stats gameStats, char[,] room, Cost cost)
+        public void AI(Mob mob, Person hero, char[,] room)
         {
             Random random = new Random();
             
             //Проверка на смерть моба
             if (HP <= 0)
             {
-                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero, room, cost, gameStats);
+                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero, room);
                 if (HP <= 0)
                 {
-                    Death(hero, gameStats, room);
+                    Death(hero, room);
                     //Spawn(out mob, room);
                     return;
                 }
             }
-            bool Checkhit = Attack(hero, room, mob, gameStats, cost);
+            bool Checkhit = Attack(hero, room, mob);
             if (!Checkhit && HasLineOfSight(hero, room))
             {
                 mob.destinationX = hero.x;

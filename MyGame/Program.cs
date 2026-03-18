@@ -4,14 +4,14 @@ namespace MyGame
 {
     internal class Program
     {
-        static bool GameOver(in Stats stats)
+        static bool GameOver()
         {
             byte choice = 0;
             while (true)
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Game Over \v");
-                Console.WriteLine($"\t Total kills: {stats.killMob} \v");
+                Console.WriteLine($"\t Total kills: {Stats.killMob} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
@@ -63,14 +63,14 @@ namespace MyGame
             }
         }
 
-        static bool Win (in Stats stats)
+        static bool Win ()
         {
             byte choice = 0;
             while (true)
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t You WON !!! \v");
-                Console.WriteLine($"\t Total kills: {stats.killMob} \v");
+                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
@@ -122,30 +122,30 @@ namespace MyGame
             }
         }
 
-        static void Statistics(in Stats stats)
+        static void Statistics()
         {
             Console.Clear();
             Console.WriteLine("\v\v\t\t Statistics \v");
 
-            Console.WriteLine($"\t Total kills: {stats.killMob} \v");
-            Console.WriteLine($"\t Total deaths: {stats.death} \v");
+            Console.WriteLine($"\t Total kills: {Stats.killMob} \v");
+            Console.WriteLine($"\t Total deaths: {Stats.death} \v");
 
-            Console.WriteLine($"\t Skeletons: {stats.killSkelet}");
-            Console.WriteLine($"\t Zombies: {stats.killZombie}");
-            Console.WriteLine($"\t Archers: {stats.killArcher}");
-            Console.WriteLine($"\t Vampyrs: {stats.killVampyr}");
-            Console.WriteLine($"\t Thieves: {stats.killThief}");
-            Console.WriteLine($"\t Creepers: {stats.killCreeper}");
-            Console.WriteLine($"\t Lootbugs: {stats.killLootbug}");
-            Console.WriteLine($"\t Ghouls: {stats.killGhoul}");
-            Console.WriteLine($"\t Slimes: {stats.killSlime}");
-            Console.WriteLine($"\t Rotted Corpses: {stats.killRottedCorpse}");
-            Console.WriteLine($"\t Bats: {stats.killBat}");
-            Console.WriteLine($"\t Fighters: {stats.killFighter}");
-            Console.WriteLine($"\t Hunters: {stats.killHunter}");
-            Console.WriteLine($"\t Dragons: {stats.killDragon}");
-            Console.WriteLine($"\t Mages: {stats.killMage}");
-            Console.WriteLine($"\t Bosses: {stats.killBoss} \v");
+            Console.WriteLine($"\t Skeletons: {Stats.killSkelet}");
+            Console.WriteLine($"\t Zombies: {Stats.killZombie}");
+            Console.WriteLine($"\t Archers: {Stats.killArcher}");
+            Console.WriteLine($"\t Vampyrs: {Stats.killVampyr}");
+            Console.WriteLine($"\t Thieves: {Stats.killThief}");
+            Console.WriteLine($"\t Creepers: {Stats.killCreeper}");
+            Console.WriteLine($"\t Lootbugs: {Stats.killLootbug}");
+            Console.WriteLine($"\t Ghouls: {Stats.killGhoul}");
+            Console.WriteLine($"\t Slimes: {Stats.killSlime}");
+            Console.WriteLine($"\t Rotted Corpses: {Stats.killRottedCorpse}");
+            Console.WriteLine($"\t Bats: {Stats.killBat}");
+            Console.WriteLine($"\t Fighters: {Stats.killFighter}");
+            Console.WriteLine($"\t Hunters: {Stats.killHunter}");
+            Console.WriteLine($"\t Dragons: {Stats.killDragon}");
+            Console.WriteLine($"\t Mages: {Stats.killMage}");
+            Console.WriteLine($"\t Bosses: {Stats.killBoss} \v");
 
             Console.BackgroundColor = ConsoleColor.White;
             Console.ForegroundColor = ConsoleColor.Black;
@@ -222,13 +222,7 @@ namespace MyGame
             byte choice = 0;
             bool debugingMode = false;
             bool work = true;
-            Stats gameStats;
-            Stats stats = new Stats()
-            {
-                killMob = 0,
-                death = 0,
-                killSkelet = 0
-            };
+   
             while (work)
             {
                 Console.Clear();
@@ -298,19 +292,19 @@ namespace MyGame
                             case 0:
                                 do
                                 {
-                                    Game.GameRun(debugingMode, stats, out gameStats);
+                                    Game.GameRun(debugingMode);
 
-                                    if (gameStats.win)
+                                    if (GameStats.win)
                                     {
                                         // Если победили — показываем экран победы
-                                        if (!Win(gameStats))  // Если выбрали "Back"
+                                        if (!Win())  // Если выбрали "Back"
                                             break;  // Выходим в меню
                                                     // Если выбрали "Restart" — продолжаем цикл
                                     }
                                     else
                                     {
                                         // Если проиграли — показываем Game Over
-                                        if (!GameOver(gameStats))  // Если выбрали "Back"
+                                        if (!GameOver())  // Если выбрали "Back"
                                             break;  // Выходим в меню
                                                     // Если выбрали "Restart" — продолжаем цикл
                                     }
@@ -321,7 +315,7 @@ namespace MyGame
                                 Settings(ref debugingMode);
                                 break;
                             case 2:
-                                Statistics(stats);
+                                Statistics();
                                 break;
                             case 3:
                                 work = false;

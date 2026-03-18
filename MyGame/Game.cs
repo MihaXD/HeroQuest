@@ -31,7 +31,91 @@ namespace MyGame
             }
             return null;
         }
-      
+
+        static void VidRoom(char[,] room)
+        {
+            for (int y = 0; y < room.GetLength(0); y++)
+            {
+                if (y < 4)
+                {
+                    for (int x = 0; x < room.GetLength(1); x++)
+                    {
+                        room[y, x] = ' ';
+                    }
+                }
+                if (y == 4)
+                {
+                    for (int x = 0; x < room.GetLength(1); x++)
+                    {
+                        if (x < 4)
+                        {
+                            room[y, x] = ' ';
+                        }
+                        if (x >= 4 && x <= room.GetLength(1) - 5)
+                        {
+                            room[y, x] = '#';
+                        }
+                        if (x > room.GetLength(1) - 5)
+                        {
+                            room[y, x] = ' ';
+                        }
+                    }
+                }
+                if (y > 4 && y < room.GetLength(0) - 4)
+                {
+                    for (int x = 0; x < room.GetLength(1); x++)
+                    {
+                        if (x < 4)
+                        {
+                            room[y, x] = ' ';
+                        }
+                        if (x == 4)
+                        {
+                            room[y, x] = '#';
+                        }
+                        if (x > 4 && x < room.GetLength(1) - 5)
+                        {
+                            room[y, x] = '_';
+                        }
+                        if (x == room.GetLength(1) - 5)
+                        {
+                            room[y, x] = '#';
+                        }
+                        if (x > room.GetLength(1) - 5)
+                        {
+                            room[y, x] = ' ';
+                        }
+                    }
+                }
+                if (y == room.GetLength(0) - 5)
+                {
+                    for (int x = 0; x < room.GetLength(1); x++)
+                    {
+                        if (x < 4)
+                        {
+                            room[y, x] = ' ';
+                        }
+                        if (x >= 4 && x <= room.GetLength(1) - 5)
+                        {
+                            room[y, x] = '#';
+                        }
+                        if (x > room.GetLength(1) - 5)
+                        {
+                            room[y, x] = ' ';
+                        }
+                    }
+                }
+                if (y > room.GetLength(0) - 5)
+                {
+                    for (int x = 0; x < room.GetLength(1); x++)
+                    {
+                        room[y, x] = ' ';
+                    }
+                }
+            }
+
+        }
+
         //Отрисовка карты в каждом кадре
         static void WriteArray(char[,] Array, int x, int y)
         {
@@ -85,12 +169,12 @@ namespace MyGame
             return;
         }
         //Алгоритм битв
-        static void FightMob(Person hero, List<Mob> mobs, char[,] room, Stats gamestats, Cost cost)
+        static void FightMob(Person hero, List<Mob> mobs, char[,] room)
         {
             Random rand = new Random();
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
             int d20 = rand.Next(1, 21);
-            gamestats.yourd20 = d20;
+            GameStats.yourd20 = d20;
             int HiddenCrit = 0;
             if (hero.skin == '0')
                 HiddenCrit = 3;
@@ -120,14 +204,14 @@ namespace MyGame
                             int damage = rand.Next(hero.lowDamage, hero.highDamage);
                             if (rand.Next(1, 101) <= hero.FailChance)
                             {
-                                gamestats.yourdamage = damage;
+                                GameStats.yourdamage = damage;
                                 hero.HP -= damage / 2;
                             }
-                            else if ((d20 + hero.BreakthroughArmor) >= mob.armorClass)
+                            else if ((d20 + hero.BreakthroughArmor) >= mobs[index].armorClass)
                             {
                                 PassiveList.IsTriggeredHero(Triggers.OnHitHero, mobs[index], hero, damage);
-                                gamestats.yourdamage = damage;
-                                PassiveList.IsTriggered(Triggers.OnDamageGain, mobs[index], hero, room, cost, gamestats, damage);
+                                GameStats.yourdamage = damage;
+                                PassiveList.IsTriggered(Triggers.OnDamageGain, mobs[index], hero, room, damage);
                                 if (d20 >= 20 - hero.CritChance - HiddenCrit)
                                 {
                                 mobs[index].HP -= damage * 2;
@@ -144,7 +228,7 @@ namespace MyGame
             }
         }
         //Отрисовка HUD
-        static void HUD(in Person hero,in Mob mob,in Stats gameStats,in ConsoleKey key,in bool debugingMode = false)
+        static void HUD(in Person hero,in Mob mob,in ConsoleKey key,in bool debugingMode = false)
         {
             //Отрисовка HUD с включенным дебаг модом
             if (debugingMode)
@@ -157,11 +241,11 @@ namespace MyGame
                 Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {mob.skin}");
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {mob.y} X: {mob.y} \v");
                 Console.WriteLine($" Coin: {hero.EXP}");
-                Console.WriteLine($" Kills: {gameStats.killMob}");
+                Console.WriteLine($" Kills: {GameStats.killMob}");
                 Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
                 Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
-                Console.WriteLine($" Your d20: {gameStats.yourd20} \t\t\t Enemy d20: {gameStats.enemyd20}");
-                Console.WriteLine($" Your damage: {gameStats.yourdamage} \t\t Enemy damage: {gameStats.enemydamage}");
+                Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
+                Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
                 Console.Write("Trophies: ");
                 Console.Write(hero.Trophy[0] ? "V " : "_ ");
                 Console.Write(hero.Trophy[1] ? "H " : "_ ");
@@ -178,11 +262,11 @@ namespace MyGame
                 Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage}");
                 Console.WriteLine($" Armor class: {hero.armorClass}");
                 Console.WriteLine($" Coin: {hero.EXP}");
-                Console.WriteLine($" Kills: {gameStats.killMob}");
+                Console.WriteLine($" Kills: {GameStats.killMob}");
             }
         }
 
-        static void RoundMob(List<Mob> mobs, Person hero, Stats gameStats, char[,] room)
+        static void RoundMob(List<Mob> mobs, Person hero, char[,] room)
         {
             List<int> MobInVisible = new List<int>();
             for (int i = hero.y - 5; i <= hero.y + 5; i++)
@@ -209,7 +293,7 @@ namespace MyGame
 
             for (int i = 0; i < MobInVisible.Count; i++)
             {
-                mobs[MobInVisible[i]].AI(mobs[MobInVisible[i]], hero, gameStats, room);
+                mobs[MobInVisible[i]].AI(mobs[MobInVisible[i]], hero, room);
 
             }
             for (int i = 0; i < MobInVisible.Count; i++)
@@ -223,37 +307,16 @@ namespace MyGame
             }
         }
 
-        public static void GameRun(bool debugingMode,Stats stats, out Stats gameStats)
+        public static void GameRun(bool debugingMode)
         {
             Random rand = new Random();
             PersonList list = new PersonList();
 
             char[,] Room = new char[38, 58];
 
-            gameStats = new Stats()
-            {
-                killSkelet = 0,
-                killZombie = 0,
-                killArcher = 0,
-                killVampyr = 0,
-                killThief = 0,
-                killCreeper = 0,
-                killLootbug = 0,
-                killGhoul = 0,
-                killSlime = 0,
-                killRottedCorpse = 0,
-                killBat = 0,
-                killFighter = 0,
-                killHunter = 0,
-                killDragon = 0,
-                killMage = 0,
-                yourd20 = 0,
-                yourdamage = 0,
-                enemydamage = 0,
-                win = false,
-            };
+            GameStats.ResetGameStats();
 
-            Cost cost = new Cost();
+            Cost.ResetCost();
 
             VidRoom(Room);
             List<Mob> mobs = new List<Mob>();
@@ -265,25 +328,25 @@ namespace MyGame
             hero = SearchHero(Room, ref hero);
 
 
-            StartShop.CreatePerson(hero, cost);
+            StartShop.CreatePerson(hero);
 
             ConsoleKey key = ConsoleKey.Enter;
 
             while (true)
             {
-                RoundMob(mobs, hero, gameStats, Room);
+                RoundMob(mobs, hero, Room);
 
                 if (mobs.Count == 0)
                     break;
                 if (hero.HP <= 0)
                     break;
-                if (gameStats.win)
+                if (GameStats.win)
                     break;
                 
                 Console.Clear();
                 WriteArray(Room, hero.x,hero.y);
                 Console.WriteLine();
-                HUD(hero, mobs[0], gameStats, key, debugingMode);
+                HUD(hero, mobs[0], key, debugingMode);
                 key = Console.ReadKey().Key;
                 switch (key)
                 {
@@ -332,7 +395,7 @@ namespace MyGame
                         }
                         break;
                     case ConsoleKey.E:
-                        FightMob(hero, mobs, Room, gameStats, cost);
+                        FightMob(hero, mobs, Room);
                         if (hero.skin != 'H')
                         {
                             hero.skin = 'H';
@@ -343,37 +406,37 @@ namespace MyGame
                         Stealth (hero, Room);
                         break;
                     case ConsoleKey.Escape:
-                        GameMenu.Menu(hero, gameStats, cost);
+                        GameMenu.Menu(hero);
                         break;
 
                 }
 
             }
-            bool victory = gameStats.win;  // Запоминаем, победили или нет
+            bool victory = GameStats.win;  // Запоминаем, победили или нет
 
             if (!victory)  // Если не победили, значит умерли
             {
-                stats.death++;
+                Stats.death++;
             }
 
             // Сбор статистики убийств
-            stats.killMob += gameStats.killMob;
-            stats.killSkelet += gameStats.killSkelet;
-            stats.killZombie += gameStats.killZombie;
-            stats.killArcher += gameStats.killArcher;
-            stats.killVampyr += gameStats.killVampyr;
-            stats.killThief += gameStats.killThief;
-            stats.killCreeper += gameStats.killCreeper;
-            stats.killLootbug += gameStats.killLootbug;
-            stats.killGhoul += gameStats.killGhoul;
-            stats.killSlime += gameStats.killSlime;
-            stats.killRottedCorpse += gameStats.killRottedCorpse;
-            stats.killBat += gameStats.killBat;
-            stats.killFighter += gameStats.killFighter;
-            stats.killHunter += gameStats.killHunter;
-            stats.killDragon += gameStats.killDragon;
-            stats.killMage += gameStats.killMage;
-            stats.killBoss += gameStats.killBoss;
+            Stats.killMob += GameStats.killMob;
+            Stats.killSkelet += GameStats.killSkelet;
+            Stats.killZombie += GameStats.killZombie;
+            Stats.killArcher += GameStats.killArcher;
+            Stats.killVampyr += GameStats.killVampyr;
+            Stats.killThief += GameStats.killThief;
+            Stats.killCreeper += GameStats.killCreeper;
+            Stats.killLootbug += GameStats.killLootbug;
+            Stats.killGhoul += GameStats.killGhoul;
+            Stats.killSlime += GameStats.killSlime;
+            Stats.killRottedCorpse += GameStats.killRottedCorpse;
+            Stats.killBat += GameStats.killBat;
+            Stats.killFighter += GameStats.killFighter;
+            Stats.killHunter += GameStats.killHunter;
+            Stats.killDragon += GameStats.killDragon;
+            Stats.killMage += GameStats.killMage;
+            Stats.killBoss += GameStats.killBoss;
         }
     }
     }

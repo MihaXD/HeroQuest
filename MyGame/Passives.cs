@@ -223,7 +223,7 @@ namespace MyGame
                 }
             }
 
-        public static void IsTriggered(Triggers Trigger, Mob mob, Person hero, in char[,] room, Cost cost, Stats gamestats, int damage = 0)
+        public static void IsTriggered(Triggers Trigger, Mob mob, Person hero, in char[,] room, int damage = 0)
         {
                 if (mob?.Passive == null)
                     return;
@@ -240,14 +240,14 @@ namespace MyGame
                         case Triggers.OnDeath:
                         if (OnDeathActivated == false)
                         {
-                            OnDeathActivation(mob, hero, room, cost, gamestats);
+                            OnDeathActivation(mob, hero, room);
                             OnDeathActivated = true;
                         }
                             break;
                         case Triggers.OnHit:
                         if (OnHitActivated == false)
                         {
-                            OnHitActivation(mob, hero,gamestats, ref damage);
+                            OnHitActivation(mob, hero, ref damage);
                             OnHitActivated = true;
                         }
                             break;
@@ -264,7 +264,7 @@ namespace MyGame
 
         }
 
-        static void OnDeathActivation(Mob mob, Person Hero, in char[,] room, Cost cost, Stats gamestats)
+        static void OnDeathActivation(Mob mob, Person Hero, in char[,] room)
         {
             bool near = mob.HasLineOfSight(Hero, room);
             Random rand = new Random();
@@ -277,7 +277,7 @@ namespace MyGame
                             mob.HP = 1;
                         break;
                     case "LEX":
-                        gamestats.win = true;
+                        GameStats.win = true;
                         break;
                     case "Explosive":
                         if (near) {
@@ -306,10 +306,10 @@ namespace MyGame
                             Hero.HP = Hero.HPmax;
                         break;
                     case "Hunter":
-                        cost.costUpgradeCritChance /= 2;
-                        cost.costUpgradeBreakthroughArmor /= 2;
-                        cost.costUpgradeHPmax /= 2;
-                        cost.costUpgradeDamage /= 2;
+                        Cost.costUpgradeCritChance /= 2;
+                        Cost.costUpgradeBreakthroughArmor /= 2;
+                        Cost.costUpgradeHPmax /= 2;
+                        Cost.costUpgradeDamage /= 2;
                         Hero.Passive = AddPassive(Hero, "Greed");
                         Hero.Trophy[1] = true;
                         break;
@@ -329,7 +329,7 @@ namespace MyGame
 
         }
         //Активация пассивки при попадании
-        static void OnHitActivation(Mob mob, Person hero, Stats gamestats, ref int damage)
+        static void OnHitActivation(Mob mob, Person hero, ref int damage)
         {
             Random rand = new Random();
             bool stop = false;
@@ -355,17 +355,17 @@ namespace MyGame
                             stop = true;
                             // Проверка КД
                             int diceCheck = (rand.Next(1, 21));
-                            gamestats.enemyd20 = diceCheck;
+                            GameStats.enemyd20 = diceCheck;
                             if (diceCheck <= hero.BadLuck)
                             {
                                 damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-                                gamestats.enemydamage = damage;
+                                GameStats.enemydamage = damage;
                                 mob.HP -= damage;
                             }
                             else if (diceCheck > hero.armorClass || diceCheck == 20)
                             {
                                 damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-                                gamestats.enemydamage = damage;
+                                GameStats.enemydamage = damage;
                                 PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                 //Проверка крита
                                 if (diceCheck == 20)
