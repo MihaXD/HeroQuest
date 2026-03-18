@@ -306,10 +306,10 @@ namespace MyGame
                             Hero.HP = Hero.HPmax;
                         break;
                     case "Hunter":
-                        Cost.costUpgradeCritChance /= 2;
-                        Cost.costUpgradeBreakthroughArmor /= 2;
-                        Cost.costUpgradeHPmax /= 2;
-                        Cost.costUpgradeDamage /= 2;
+                        Cost.UpgradeCritChance /= 2;
+                        Cost.UpgradeBreakthroughArmor /= 2;
+                        Cost.UpgradeHPmax /= 2;
+                        Cost.UpgradeDamage /= 2;
                         Hero.Passive = AddPassive(Hero, "Greed");
                         Hero.Trophy[1] = true;
                         break;
@@ -428,7 +428,7 @@ namespace MyGame
         }
         static void OnDamageGainHeroActivation(Mob mob, Person hero, ref int damage)
         {
-            Random rand = new Random();
+            
             for (int i = 0; i < hero.Passive.Length; i++)
             {
                 switch (hero.Passive[i])
@@ -445,7 +445,7 @@ namespace MyGame
         }
         static void OnHitHeroActivation(Mob mob, Person hero, ref int damage)
         {
-            Random rand = new Random();
+            
             for (int i = 0; i < hero.Passive.Length; i++)
             {
                 switch (hero.Passive[i])

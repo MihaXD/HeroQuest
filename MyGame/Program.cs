@@ -5,6 +5,7 @@ namespace MyGame
 {
     internal class Program
     {
+        public static bool debugingMode;
         static bool GameOver()
         {
             byte choice = 0;
@@ -157,7 +158,7 @@ namespace MyGame
             return;
         }
 
-        static void Settings(ref bool debugingMode)
+        static void Settings()
         {
             bool work = true;
             byte choiceY = 0;
@@ -242,7 +243,6 @@ namespace MyGame
         {
 
             byte choice = 0;
-            bool debugingMode = false;
             bool work = true;
    
             while (work)
@@ -319,7 +319,7 @@ namespace MyGame
                         case 0:
                             do
                             {
-                                Game.GameRun(debugingMode);
+                                Game.GameRun();
 
                                 if (GameStats.win)
                                 {
@@ -340,7 +340,7 @@ namespace MyGame
                             break;
 
                         case 1:
-                            Settings(ref debugingMode);
+                            Settings();
                             break;
 
                         case 2:

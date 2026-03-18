@@ -6,7 +6,7 @@ namespace MyGame
     internal class Game
     {
 
-
+        static Random Random = new Random();
         static Person SearchHero(in char[,] room, ref Person hero)
         {
 
@@ -151,10 +151,10 @@ namespace MyGame
         }
         static void Stealth(Person hero, char[,] Room)
         {
-            Random rand = new Random();
+            
             if (hero.skin == 'H')
             {
-                if (rand.Next(1, 21) > hero.FailChance / 2)
+                if (Random.Next(1, 21) > hero.FailChance / 2)
                     hero.skin = '0';
             }
             else
@@ -165,9 +165,9 @@ namespace MyGame
         //Алгоритм битв
         static void FightMob(Person hero, List<Mob> mobs, char[,] room)
         {
-            Random rand = new Random();
+            
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
-            int d20 = rand.Next(1, 21);
+            int d20 = Random.Next(1, 21);
             GameStats.yourd20 = d20;
             int HiddenCrit = 0;
             if (hero.skin == '0')
@@ -195,8 +195,8 @@ namespace MyGame
 
                     if (isMob)
                     {
-                        int damage = rand.Next(hero.lowDamage, hero.highDamage);
-                        if (rand.Next(1, 101) <= hero.FailChance)
+                        int damage = Random.Next(hero.lowDamage, hero.highDamage);
+                        if (Random.Next(1, 101) <= hero.FailChance)
                         {
                             GameStats.yourdamage = damage;
                             hero.HP -= damage / 2;
@@ -222,10 +222,10 @@ namespace MyGame
             }
         }
         //Отрисовка HUD
-        static void HUD(in Person hero, in Mob mob, in ConsoleKey key, in bool debugingMode = false)
+        static void HUD(in Person hero, in Mob mob, in ConsoleKey key)
         {
             //Отрисовка HUD с включенным дебаг модом
-            if (debugingMode)
+            if (Program.debugingMode)
             {
                 Console.WriteLine($"  Hero \t\t\t\t  {mob.Name} \v");
                 Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {mob.HP}");
@@ -301,9 +301,9 @@ namespace MyGame
             }
         }
 
-        public static void GameRun(bool debugingMode)
+        public static void GameRun()
         {
-            Random rand = new Random();
+            
             PersonList list = new PersonList();
 
             char[,] Room = new char[38, 58];
@@ -340,7 +340,7 @@ namespace MyGame
                 Console.Clear();
                 WriteArray(Room, hero.x, hero.y);
                 Console.WriteLine();
-                HUD(hero, mobs[0], key, debugingMode);
+                HUD(hero, mobs[0], key);
                 key = Console.ReadKey().Key;
 
 
@@ -349,7 +349,7 @@ namespace MyGame
                     HeroMove(Room, hero, hero.x, hero.y - 1);
                     if (hero.skin != 'H')
                     {
-                        if (rand.Next(1, 21) < hero.FailChance)
+                        if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
                             Room[hero.y, hero.x] = hero.skin;
@@ -361,7 +361,7 @@ namespace MyGame
                     HeroMove(Room, hero, hero.x, hero.y + 1);
                     if (hero.skin != 'H')
                     {
-                        if (rand.Next(1, 21) < hero.FailChance)
+                        if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
                             Room[hero.y, hero.x] = hero.skin;
@@ -373,7 +373,7 @@ namespace MyGame
                     HeroMove(Room, hero, hero.x - 1, hero.y);
                     if (hero.skin != 'H')
                     {
-                        if (rand.Next(1, 21) < hero.FailChance)
+                        if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
                             Room[hero.y, hero.x] = hero.skin;
@@ -385,7 +385,7 @@ namespace MyGame
                     HeroMove(Room, hero, hero.x + 1, hero.y);
                     if (hero.skin != 'H')
                     {
-                        if (rand.Next(1, 21) < hero.FailChance)
+                        if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
                             Room[hero.y, hero.x] = hero.skin;
@@ -421,23 +421,7 @@ namespace MyGame
             }
 
             // Сбор статистики убийств
-            Stats.killMob += GameStats.killMob;
-            Stats.killSkelet += GameStats.killSkelet;
-            Stats.killZombie += GameStats.killZombie;
-            Stats.killArcher += GameStats.killArcher;
-            Stats.killVampyr += GameStats.killVampyr;
-            Stats.killThief += GameStats.killThief;
-            Stats.killCreeper += GameStats.killCreeper;
-            Stats.killLootbug += GameStats.killLootbug;
-            Stats.killGhoul += GameStats.killGhoul;
-            Stats.killSlime += GameStats.killSlime;
-            Stats.killRottedCorpse += GameStats.killRottedCorpse;
-            Stats.killBat += GameStats.killBat;
-            Stats.killFighter += GameStats.killFighter;
-            Stats.killHunter += GameStats.killHunter;
-            Stats.killDragon += GameStats.killDragon;
-            Stats.killMage += GameStats.killMage;
-            Stats.killBoss += GameStats.killBoss;
+            Stats.GetStats();
         }
     }
 }

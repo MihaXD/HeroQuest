@@ -22,12 +22,12 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{Cost.costUpgradeDamage} \v");
+                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{Cost.UpgradeDamage} \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{Cost.costUpgradeDamage} \v");
+                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{Cost.UpgradeDamage} \v");
                 }
 
                 // Crit Chance upgrade (1)
@@ -51,12 +51,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{Cost.costUpgradeCritChance} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{Cost.UpgradeCritChance} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{Cost.costUpgradeCritChance} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{Cost.UpgradeCritChance} \v");
                     }
                 }
 
@@ -81,12 +81,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{Cost.costUpgradeBreakthroughArmor} \v");
+                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{Cost.costUpgradeBreakthroughArmor} \v");
+                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor} \v");
                     }
                 }
 
@@ -111,12 +111,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{Cost.costUpgradeArmorClass} \v");
+                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{Cost.costUpgradeArmorClass} \v");
+                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass} \v");
                     }
                 }
 
@@ -141,12 +141,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade HP max: {hero.HPmax + 5} Coin: -{Cost.costUpgradeHPmax} \v");
+                        Console.WriteLine($"\t Upgrade HP max: {hero.HPmax + 5} Coin: -{Cost.UpgradeHPmax} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade HP max: {hero.HPmax + 5} Coin: -{Cost.costUpgradeHPmax} \v");
+                        Console.WriteLine($"\t Upgrade HP max: {hero.HPmax + 5} Coin: -{Cost.UpgradeHPmax} \v");
                     }
                 }
 
@@ -171,12 +171,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{Cost.costUpgradeBadLuck} \v");
+                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{Cost.UpgradeBadLuck} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{Cost.costUpgradeBadLuck} \v");
+                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{Cost.UpgradeBadLuck} \v");
                     }
                 }
 
@@ -201,12 +201,12 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{Cost.costUpgradeFailChance} \v");
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{Cost.UpgradeFailChance} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{Cost.costUpgradeFailChance} \v");
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{Cost.UpgradeFailChance} \v");
                     }
                 }
 
@@ -243,60 +243,60 @@ namespace MyGame
                     switch (choice)
                     {
                         case 0:
-                            if (hero.EXP >= Cost.costUpgradeDamage)
+                            if (hero.EXP >= Cost.UpgradeDamage)
                             {
-                                hero.EXP -= Cost.costUpgradeDamage;
+                                hero.EXP -= Cost.UpgradeDamage;
                                 hero.highDamage++;
-                                Cost.costUpgradeDamage += 2;
+                                Cost.UpgradeDamage += 2;
                             }
                             break;
                         case 1:
-                            if (hero.EXP >= Cost.costUpgradeCritChance && hero.CritChance != 7)
+                            if (hero.EXP >= Cost.UpgradeCritChance && hero.CritChance != 7)
                             {
-                                hero.EXP -= Cost.costUpgradeCritChance;
+                                hero.EXP -= Cost.UpgradeCritChance;
                                 hero.CritChance += 1;
-                                Cost.costUpgradeCritChance += 3;
+                                Cost.UpgradeCritChance += 3;
                             }
                             break;
                         case 2:
-                            if (hero.EXP >= Cost.costUpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
+                            if (hero.EXP >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
                             {
-                                hero.EXP -= Cost.costUpgradeBreakthroughArmor;
+                                hero.EXP -= Cost.UpgradeBreakthroughArmor;
                                 hero.BreakthroughArmor++;
-                                Cost.costUpgradeBreakthroughArmor += 2;
+                                Cost.UpgradeBreakthroughArmor += 2;
                             }
                             break;
                         case 3:
-                            if (hero.EXP >= Cost.costUpgradeArmorClass && hero.armorClass != 15)
+                            if (hero.EXP >= Cost.UpgradeArmorClass && hero.armorClass != 15)
                             {
-                                hero.EXP -= Cost.costUpgradeArmorClass;
+                                hero.EXP -= Cost.UpgradeArmorClass;
                                 hero.armorClass++;
-                                Cost.costUpgradeArmorClass += 2;
+                                Cost.UpgradeArmorClass += 2;
                             }
                             break;
                         case 4:
-                            if (hero.EXP >= Cost.costUpgradeHPmax && hero.HPmax != 50)
+                            if (hero.EXP >= Cost.UpgradeHPmax && hero.HPmax != 50)
                             {
-                                hero.EXP -= Cost.costUpgradeHPmax;
+                                hero.EXP -= Cost.UpgradeHPmax;
                                 hero.HPmax += 5;
                                 hero.HP = hero.HPmax;
-                                Cost.costUpgradeHPmax += 2;
+                                Cost.UpgradeHPmax += 2;
                             }
                             break;
                         case 5: // Bad Luck upgrade
-                            if (hero.EXP >= Cost.costUpgradeBadLuck && hero.BadLuck != 5)
+                            if (hero.EXP >= Cost.UpgradeBadLuck && hero.BadLuck != 5)
                             {
-                                hero.EXP -= Cost.costUpgradeBadLuck;
+                                hero.EXP -= Cost.UpgradeBadLuck;
                                 hero.BadLuck += 1;
-                                Cost.costUpgradeBadLuck += 5;
+                                Cost.UpgradeBadLuck += 5;
                             }
                             break;
                         case 6: // Fail Chance upgrade
-                            if (hero.EXP >= Cost.costUpgradeFailChance && hero.FailChance != 0)
+                            if (hero.EXP >= Cost.UpgradeFailChance && hero.FailChance != 0)
                             {
-                                hero.EXP -= Cost.costUpgradeFailChance;
+                                hero.EXP -= Cost.UpgradeFailChance;
                                 hero.FailChance -= 2;
-                                Cost.costUpgradeFailChance += 5;
+                                Cost.UpgradeFailChance += 5;
                             }
                             break;
                         case 7: // Start

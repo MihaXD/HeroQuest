@@ -106,6 +106,26 @@ namespace MyGame
         public static int killBoss;
         public static bool win = false;
 
+        public static void GetStats()
+        {
+            killMob += GameStats.killMob;
+            killSkelet += GameStats.killSkelet;
+            killZombie += GameStats.killZombie;
+            killArcher += GameStats.killArcher;
+            killVampyr += GameStats.killVampyr;
+            killThief += GameStats.killThief;
+            killCreeper += GameStats.killCreeper;
+            killLootbug += GameStats.killLootbug;
+            killGhoul += GameStats.killGhoul;
+            killSlime += GameStats.killSlime;
+            killRottedCorpse += GameStats.killRottedCorpse;
+            killBat += GameStats.killBat;
+            killFighter += GameStats.killFighter;
+            killHunter += GameStats.killHunter;
+            killDragon += GameStats.killDragon;
+            killMage += GameStats.killMage;
+            killBoss += GameStats.killBoss;
+        }
     }
 
     internal class PersonList
@@ -121,7 +141,7 @@ namespace MyGame
             HP = 15,
             HPmax = 15,
             skin = 'H',
-            EXP = 500,
+            EXP = 25,
             moveDistans = 1,
             attackDistans = 1,
             Trophy = new bool[] { false, false, false, false },
@@ -136,25 +156,25 @@ namespace MyGame
     internal class Cost
     {
         
-        public static int costUpgradeDamage = 2;
-        public static int costUpgradeArmorClass = 4;
-        public static int costHealPotion = 2;
-        public static int costUpgradeHPmax = 2;
-        public static int costUpgradeCritChance = 2;
-        public static int costUpgradeBreakthroughArmor = 2;
-        public static int costUpgradeBadLuck = 5;
-        public static int costUpgradeFailChance = 5;
+        public static int UpgradeDamage = 2;
+        public static int UpgradeArmorClass = 4;
+        public static int HealPotion = 2;
+        public static int UpgradeHPmax = 2;
+        public static int UpgradeCritChance = 2;
+        public static int UpgradeBreakthroughArmor = 2;
+        public static int UpgradeBadLuck = 5;
+        public static int UpgradeFailChance = 5;
 
         public static void ResetCost()
         {
-            costUpgradeDamage = 2;
-            costUpgradeArmorClass = 4;
-            costHealPotion = 2;
-            costUpgradeHPmax = 2;
-            costUpgradeCritChance = 2;
-            costUpgradeBreakthroughArmor = 2;
-            costUpgradeBadLuck = 5;
-            costUpgradeFailChance = 5;
+            UpgradeDamage = 2;
+            UpgradeArmorClass = 4;
+            HealPotion = 2;
+            UpgradeHPmax = 2;
+            UpgradeCritChance = 2;
+            UpgradeBreakthroughArmor = 2;
+            UpgradeBadLuck = 5;
+            UpgradeFailChance = 5;
         }
     }
 }
