@@ -15,6 +15,7 @@ namespace MyGame
         public static ConsoleKey Attack = ConsoleKey.E;
         public static ConsoleKey Pause = ConsoleKey.Escape;
         public static ConsoleKey Ok = ConsoleKey.Enter;
+        public static ConsoleKey Stels = ConsoleKey.Q;
 
         public static void SetupBinds()
         {
@@ -101,6 +102,18 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
+                    Console.WriteLine($"\t Stels: {Stels} \v");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine($"\t Stels: {Stels} \v");
+                }
+
+                if (choiceY == 7)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
                     Console.WriteLine($"\t Pause: {Pause} \v");
                     Console.ResetColor();
                 }
@@ -109,7 +122,7 @@ namespace MyGame
                     Console.WriteLine($"\t Pause: {Pause} \v");
                 }
 
-                if (choiceY == 7)
+                if (choiceY == 8)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
@@ -130,7 +143,7 @@ namespace MyGame
                 }
                 else if (key == Down)
                 {
-                    if (choiceY < 7)
+                    if (choiceY < 8)
                         choiceY++;
                 }
                 else if (key == Ok)
@@ -156,9 +169,12 @@ namespace MyGame
                             Attack = Console.ReadKey().Key;
                             break;
                         case 6:
-                            Pause = Console.ReadKey().Key;
+                            Stels = Console.ReadKey().Key;
                             break;
                         case 7:
+                            Pause = Console.ReadKey().Key;
+                            break;
+                        case 8:
 
                             return;
 

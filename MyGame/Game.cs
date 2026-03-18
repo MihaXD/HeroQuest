@@ -1,18 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace MyGame
 {
     internal class Game
     {
 
-       
+
         static Person SearchHero(in char[,] room, ref Person hero)
         {
 
@@ -155,12 +149,12 @@ namespace MyGame
                 hero.y = y;
             }
         }
-        static void Stealth (Person hero, char[,] Room)
+        static void Stealth(Person hero, char[,] Room)
         {
             Random rand = new Random();
             if (hero.skin == 'H')
             {
-                if (rand.Next (1,21) > hero.FailChance/2)
+                if (rand.Next(1, 21) > hero.FailChance / 2)
                     hero.skin = '0';
             }
             else
@@ -185,10 +179,10 @@ namespace MyGame
             {
                 for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
                 {
-                    for (int k =  0; k < Mob.listSkin.Length; k++)
+                    for (int k = 0; k < Mob.listSkin.Length; k++)
                     {
-                        if (room[i,j] == Mob.listSkin[k])
-                            for (int l = 0; l< mobs.Count; l++)
+                        if (room[i, j] == Mob.listSkin[k])
+                            for (int l = 0; l < mobs.Count; l++)
                             {
                                 if (mobs[l].y == i && mobs[l].x == j)
                                 {
@@ -198,37 +192,37 @@ namespace MyGame
                             }
                     }
                     //Проверка на наличие в территоррии врага и сразу на пробитие
-                    
-                        if (isMob)
+
+                    if (isMob)
+                    {
+                        int damage = rand.Next(hero.lowDamage, hero.highDamage);
+                        if (rand.Next(1, 101) <= hero.FailChance)
                         {
-                            int damage = rand.Next(hero.lowDamage, hero.highDamage);
-                            if (rand.Next(1, 101) <= hero.FailChance)
-                            {
-                                GameStats.yourdamage = damage;
-                                hero.HP -= damage / 2;
-                            }
-                            else if ((d20 + hero.BreakthroughArmor) >= mobs[index].armorClass)
-                            {
-                                PassiveList.IsTriggeredHero(Triggers.OnHitHero, mobs[index], hero, damage);
-                                GameStats.yourdamage = damage;
-                                PassiveList.IsTriggered(Triggers.OnDamageGain, mobs[index], hero, room, damage);
-                                if (d20 >= 20 - hero.CritChance - HiddenCrit)
-                                {
-                                mobs[index].HP -= damage * 2;
-                                }
-                                else
-                                {
-                                mobs[index].HP -= damage;
-                                }
-                            }
-                        return;
+                            GameStats.yourdamage = damage;
+                            hero.HP -= damage / 2;
                         }
-                
+                        else if ((d20 + hero.BreakthroughArmor) >= mobs[index].armorClass)
+                        {
+                            PassiveList.IsTriggeredHero(Triggers.OnHitHero, mobs[index], hero, damage);
+                            GameStats.yourdamage = damage;
+                            PassiveList.IsTriggered(Triggers.OnDamageGain, mobs[index], hero, room, damage);
+                            if (d20 >= 20 - hero.CritChance - HiddenCrit)
+                            {
+                                mobs[index].HP -= damage * 2;
+                            }
+                            else
+                            {
+                                mobs[index].HP -= damage;
+                            }
+                        }
+                        return;
+                    }
+
                 }
             }
         }
         //Отрисовка HUD
-        static void HUD(in Person hero,in Mob mob,in ConsoleKey key,in bool debugingMode = false)
+        static void HUD(in Person hero, in Mob mob, in ConsoleKey key, in bool debugingMode = false)
         {
             //Отрисовка HUD с включенным дебаг модом
             if (debugingMode)
@@ -342,9 +336,9 @@ namespace MyGame
                     break;
                 if (GameStats.win)
                     break;
-                
+
                 Console.Clear();
-                WriteArray(Room, hero.x,hero.y);
+                WriteArray(Room, hero.x, hero.y);
                 Console.WriteLine();
                 HUD(hero, mobs[0], key, debugingMode);
                 key = Console.ReadKey().Key;
@@ -400,25 +394,25 @@ namespace MyGame
                 }
                 else if (key == KeyBinds.Attack)
                 {
-                    FightMob(hero, mob, Room);
+                    FightMob(hero,mobs, Room);
                     if (hero.skin != 'H')
                     {
                         hero.skin = 'H';
                         Room[hero.y, hero.x] = hero.skin;
                     }
                 }
-                else if(key = KeyBinds.Stels)
+                else if (key == KeyBinds.Stels)
                 {
                     Stealth(hero, Room);
                 }
                 else if (key == KeyBinds.Pause)
                 {
-                    GameMenu.Menu(hero, gameStats, cost);
-                }
-
+                    GameMenu.Menu(hero);
                 }
 
             }
+
+
             bool victory = GameStats.win;  // Запоминаем, победили или нет
 
             if (!victory)  // Если не победили, значит умерли
@@ -446,4 +440,4 @@ namespace MyGame
             Stats.killBoss += GameStats.killBoss;
         }
     }
-    }
+}

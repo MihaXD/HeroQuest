@@ -344,7 +344,7 @@ namespace MyGame
                             break;
 
                         case 2:
-                            Statistics(stats);
+                            Statistics();
                             break;
 
                         case 3:
