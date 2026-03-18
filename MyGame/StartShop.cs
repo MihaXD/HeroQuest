@@ -16,6 +16,8 @@ namespace MyGame
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Create your person \v");
                 Console.WriteLine($"\v\t Coin = {hero.EXP} \v");
+
+                // Damage upgrade (0)
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
@@ -28,18 +30,19 @@ namespace MyGame
                     Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 1} Coin: -{cost.costUpgradeDamage} \v");
                 }
 
-                if (hero.CritDamage == 1.5)
+                // Crit Chance upgrade (1)
+                if (hero.CritChance == 7)
                 {
                     if (choice == 1)
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Damage: MAX \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: MAX \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Crit. Damage: MAX \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: MAX \v");
                     }
                 }
                 else
@@ -48,15 +51,16 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Damage: {100 * (hero.CritDamage - 1 + 0.1)}% Coin: -{cost.costUpgradeCritDamage} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{cost.costUpgradeCritChance} \v");
                         Console.ResetColor();
                     }
                     else
                     {
-                        Console.WriteLine($"\t Upgrade Crit. Damage: {100 * (hero.CritDamage - 1 + 0.1)}% Coin: -{cost.costUpgradeCritDamage} \v");
+                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{cost.costUpgradeCritChance} \v");
                     }
                 }
 
+                // Breakthrough Armor upgrade (2)
                 if (hero.BreakthroughArmor == 5)
                 {
                     if (choice == 2)
@@ -86,6 +90,7 @@ namespace MyGame
                     }
                 }
 
+                // Armor Class upgrade (3)
                 if (hero.armorClass == 15)
                 {
                     if (choice == 3)
@@ -115,7 +120,8 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HPmax == 40)
+                // HP max upgrade (4)
+                if (hero.HPmax == 50)
                 {
                     if (choice == 4)
                     {
@@ -144,8 +150,68 @@ namespace MyGame
                     }
                 }
 
+                // Bad Luck upgrade (5)
+                if (hero.BadLuck == 5)
+                {
+                    if (choice == 5)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Bad Luck: MAX \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Bad Luck: MAX \v");
+                    }
+                }
+                else
+                {
+                    if (choice == 5)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{cost.costUpgradeBadLuck} \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{cost.costUpgradeBadLuck} \v");
+                    }
+                }
 
-                if (choice == 5)
+                // ✅ NEW: Fail Chance upgrade (6)
+                if (hero.FailChance == 0)
+                {
+                    if (choice == 6)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Fail Chance: MAX \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Fail Chance: MAX \v");
+                    }
+                }
+                else
+                {
+                    if (choice == 6)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{cost.costUpgradeFailChance} \v");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{cost.costUpgradeFailChance} \v");
+                    }
+                }
+
+                // Start button (7)
+                if (choice == 7)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
@@ -156,6 +222,7 @@ namespace MyGame
                 {
                     Console.WriteLine("\t Start \v");
                 }
+
                 var key = Console.ReadKey().Key;
                 switch (key)
                 {
@@ -164,7 +231,7 @@ namespace MyGame
                             choice--;
                         break;
                     case ConsoleKey.S:
-                        if (choice < 5)
+                        if (choice < 7)  // теперь максимум 7 (0–7)
                             choice++;
                         break;
                     case ConsoleKey.Enter:
@@ -179,11 +246,11 @@ namespace MyGame
                                 }
                                 break;
                             case 1:
-                                if (hero.EXP >= cost.costUpgradeCritDamage && hero.CritDamage != 1.5)
+                                if (hero.EXP >= cost.costUpgradeCritChance && hero.CritChance != 7)
                                 {
-                                    hero.EXP -= cost.costUpgradeCritDamage;
-                                    hero.CritDamage += 0.1;
-                                    cost.costUpgradeCritDamage += 2;
+                                    hero.EXP -= cost.costUpgradeCritChance;
+                                    hero.CritChance += 1;
+                                    cost.costUpgradeCritChance += 3;
                                 }
                                 break;
                             case 2:
@@ -203,7 +270,7 @@ namespace MyGame
                                 }
                                 break;
                             case 4:
-                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 40)
+                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 50)
                                 {
                                     hero.EXP -= cost.costUpgradeHPmax;
                                     hero.HPmax += 5;
@@ -211,14 +278,27 @@ namespace MyGame
                                     cost.costUpgradeHPmax += 2;
                                 }
                                 break;
-                            case 5:
+                            case 5: // Bad Luck upgrade
+                                if (hero.EXP >= cost.costUpgradeBadLuck && hero.BadLuck != 5)
+                                {
+                                    hero.EXP -= cost.costUpgradeBadLuck;
+                                    hero.BadLuck += 1;
+                                    cost.costUpgradeBadLuck += 5;
+                                }
+                                break;
+                            case 6: // Fail Chance upgrade
+                                if (hero.EXP >= cost.costUpgradeFailChance && hero.FailChance != 0)
+                                {
+                                    hero.EXP -= cost.costUpgradeFailChance;
+                                    hero.FailChance -= 2;
+                                    cost.costUpgradeFailChance += 5;
+                                }
+                                break;
+                            case 7: // Start
                                 return;
-
                         }
                         break;
-
                 }
-
             }
         }
     }
