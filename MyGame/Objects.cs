@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Xml.Linq;
+﻿using System;
 
 namespace MyGame
 {
@@ -22,7 +21,7 @@ namespace MyGame
         public int attackDistans;
 
     }
-    
+
 
     internal class Stats
     {
@@ -123,64 +122,55 @@ namespace MyGame
     //        },
 
     //    };
-        //public Passives CheckPassive(Mob mob, Triggers Condition)
-        //{
-        //    for (int i = 0; i < mob.Passive.Length; i++)
-        //    {
-        //        string name = mob.Passive[i];
-        //        foreach (Passives Passive in Ability)
-        //        {
-        //            if (Passive.Name == name)
-        //                if (Condition == Passive.Conditions)
-        //                    return Passive;
-        //        }
-        //    }
-        //    return null;
-        //}
-    }
-    
-        /*public Passives FindPassive(string name)
-        {
-            if (Undead.Name == name) return Undead;
-            if (Vampirism.Name == name) return Vampirism;
-            if (Explosive.Name == name) return Explosive;
-
-            return null;
-        }
-
-        public Passives Undead = new Passives()
-        { /// Нормально работает
-            Name = "Undead",
-            Conditions = Triggers.OnDeath
-        };
-        public Passives Explosive = new Passives()
-        {/// Не работает
-            Name = "Explosive",
-            Conditions = Triggers.OnDeath
-        };
-        public Passives Vampirism = new Passives()
-        {/// Не работает
-            Name = "Vampirism",
-            Conditions = Triggers.OnHit
-        };
-    } */
-
-    internal class Cost
-    {
-        public int costUpgradeDamage = 2;
-        public int costUpgradeArmorClass = 4;
-        public int costHealPotion = 2;
-        public int costUpgradeHPmax = 2;
-        public int costUpgradeCritDamage = 2;
-        public int costUpgradeBreakthroughArmor = 2;
-    }
-    //internal class KeyBinds
+    //public Passives CheckPassive(Mob mob, Triggers Condition)
     //{
-    //    public ConsoleKey Up = ConsoleKey.W;
-    //    public ConsoleKey Down = ConsoleKey.S;
-    //    public ConsoleKey Left = ConsoleKey.A;
-    //    public ConsoleKey Right = ConsoleKey.D;
-    //    public ConsoleKey Attack = ConsoleKey.E;
-    //    public ConsoleKey Pause = ConsoleKey.Escape;
-    //    public ConsoleKey Ok = ConsoleKey.Enter;
+    //    for (int i = 0; i < mob.Passive.Length; i++)
+    //    {
+    //        string name = mob.Passive[i];
+    //        foreach (Passives Passive in Ability)
+    //        {
+    //            if (Passive.Name == name)
+    //                if (Condition == Passive.Conditions)
+    //                    return Passive;
+    //        }
+    //    }
+    //    return null;
     //}
+}
+
+/*public Passives FindPassive(string name)
+{
+    if (Undead.Name == name) return Undead;
+    if (Vampirism.Name == name) return Vampirism;
+    if (Explosive.Name == name) return Explosive;
+
+    return null;
+}
+
+public Passives Undead = new Passives()
+{ /// Нормально работает
+    Name = "Undead",
+    Conditions = Triggers.OnDeath
+};
+public Passives Explosive = new Passives()
+{/// Не работает
+    Name = "Explosive",
+    Conditions = Triggers.OnDeath
+};
+public Passives Vampirism = new Passives()
+{/// Не работает
+    Name = "Vampirism",
+    Conditions = Triggers.OnHit
+};
+} */
+
+internal class Cost
+{
+    public int costUpgradeDamage = 2;
+    public int costUpgradeArmorClass = 4;
+    public int costHealPotion = 2;
+    public int costUpgradeHPmax = 2;
+    public int costUpgradeCritDamage = 2;
+    public int costUpgradeBreakthroughArmor = 2;
+}
+

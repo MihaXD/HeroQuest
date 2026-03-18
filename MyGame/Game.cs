@@ -306,28 +306,33 @@ namespace MyGame
                 Console.WriteLine();
                 HUD(hero, mob, gameStats, key, debugingMode);
                 key = Console.ReadKey().Key;
-                switch (key)
-                {
-                    case ConsoleKey.W:
-                        HeroMove(Room, hero, hero.x, hero.y - 1);
-                        break;
-                    case ConsoleKey.S:
-                        HeroMove(Room, hero, hero.x, hero.y + 1);
-                        break;
-                    case ConsoleKey.D:
-                        HeroMove(Room, hero, hero.x + 1, hero.y);
-                        break;
-                    case ConsoleKey.A:
-                        HeroMove(Room, hero, hero.x - 1, hero.y);
-                        break;
-                    case ConsoleKey.E:
-                        FightMob(hero, mob, Room);
-                        break;
-                    case ConsoleKey.Escape:
-                        GameMenu.Menu(hero, gameStats, cost);
-                        break;
 
+
+                if (key == KeyBinds.Up)
+                {
+                    HeroMove(Room, hero, hero.x, hero.y - 1);
                 }
+                else if (key == KeyBinds.Down)
+                {
+                    HeroMove(Room, hero, hero.x, hero.y + 1);
+                }
+                else if (key == KeyBinds.Left)
+                {
+                    HeroMove(Room, hero, hero.x - 1, hero.y);
+                }
+                else if (key == KeyBinds.Right)
+                {
+                    HeroMove(Room, hero, hero.x + 1, hero.y);
+                }
+                else if (key == KeyBinds.Attack)
+                {
+                    FightMob(hero, mob, Room);
+                }
+                else if (key == KeyBinds.Pause)
+                {
+                    GameMenu.Menu(hero, gameStats, cost);
+                }
+
             }
             stats.death++;
             stats.killMob += gameStats.killMob;

@@ -40,31 +40,32 @@ namespace MyGame
                     Console.WriteLine("\t Back \v");
                 }
                 var key = Console.ReadKey().Key;
-                switch (key)
+ 
+                if (key == KeyBinds.Up)
                 {
-                    case ConsoleKey.W:
-                        if (choice > 0)
-                            choice--;
-                        break;
-                    case ConsoleKey.S:
-                        if (choice < 1)
-                            choice++;
-                        break;
-                    case ConsoleKey.Enter:
-                        switch (choice)
-                        {
-                            case 0:
-                                Upgrade(hero, cost);
-                                break;
-                            case 1:
-
-                                return;
-
-                        }
-                        break;
-
+                    if (choice > 0)
+                        choice--;
                 }
 
+                else if (key == KeyBinds.Down)
+                {
+                    if (choice < 1)
+                        choice++;
+                }
+
+                else if (key == KeyBinds.Ok)
+                {
+                    switch (choice)
+                    {
+                        case 0:
+                            Upgrade(hero, cost);
+                            break;
+                        case 1:
+
+                            return;
+
+                    }
+                }
             }
         }
 
@@ -245,82 +246,86 @@ namespace MyGame
                 {
                     Console.WriteLine("\t Back \v");
                 }
+
                 var key = Console.ReadKey().Key;
-                switch (key)
+
+                if (key == KeyBinds.Up)
                 {
-                    case ConsoleKey.W:
-                        if (choice > 0)
-                            choice--;
-                        break;
-                    case ConsoleKey.S:
-                        if (choice < 6)
-                            choice++;
-                        break;
-                    case ConsoleKey.Enter:
-                        switch (choice)
-                        {
-                            case 0:
-                                if (hero.EXP >= cost.costUpgradeDamage)
-                                {
-                                    hero.EXP -= cost.costUpgradeDamage;
-                                    hero.highDamage += 2;
-                                    cost.costUpgradeDamage += 2;
-                                }
-                                break;
-                            case 1:
-                                if (hero.EXP >= cost.costUpgradeCritDamage && hero.CritDamage != 1.5)
-                                {
-                                    hero.EXP -= cost.costUpgradeCritDamage;
-                                    hero.CritDamage += 0.1;
-                                    cost.costUpgradeCritDamage += 2;
-                                }
-                                break;
-                            case 2:
-                                if (hero.EXP >= cost.costUpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
-                                {
-                                    hero.EXP -= cost.costUpgradeBreakthroughArmor;
-                                    hero.BreakthroughArmor++;
-                                    cost.costUpgradeBreakthroughArmor += 2;
-                                }
-                                break;
-                            case 3:
-                                if (hero.EXP >= cost.costUpgradeArmorClass && hero.armorClass != 15)
-                                {
-                                    hero.EXP -= cost.costUpgradeArmorClass;
-                                    hero.armorClass++;
-                                    cost.costUpgradeArmorClass += 2; 
-                                }
-                                break;
-                            case 4:
-                                if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 40)
-                                {
-                                    hero.EXP -= cost.costUpgradeHPmax;
-                                    hero.HPmax += 5;
-                                    hero.HP = hero.HPmax;
-                                    cost.costUpgradeHPmax += 2;
-                                }
-                                break;
-                            case 5:
-                                int heal = Random.Next(2, 9);
-                                if (hero.EXP >= cost.costHealPotion && hero.HP <= (hero.HPmax - heal))
-                                {
-                                    hero.EXP -= cost.costHealPotion;
-                                    hero.HP += heal;
-                                }
-                                else if (hero.EXP >= cost.costHealPotion && hero.HP != hero.HPmax)
-                                {
-                                    int remainder = hero.HPmax - hero.HP;
-                                    hero.EXP -= cost.costHealPotion; 
-                                    hero.HP += remainder;
-                                }
-                                break;
-                            case 6:
-                                return;
-
-                        }
-                        break;
-
+                    if (choice > 0)
+                        choice--;
                 }
+
+                else if (key == KeyBinds.Down)
+                {
+                    if (choice < 6)
+                        choice++;
+                }
+
+                else if (key == KeyBinds.Ok)
+                {
+                    switch (choice)
+                    {
+                        case 0:
+                            if (hero.EXP >= cost.costUpgradeDamage)
+                            {
+                                hero.EXP -= cost.costUpgradeDamage;
+                                hero.highDamage += 2;
+                                cost.costUpgradeDamage += 2;
+                            }
+                            break;
+                        case 1:
+                            if (hero.EXP >= cost.costUpgradeCritDamage && hero.CritDamage != 1.5)
+                            {
+                                hero.EXP -= cost.costUpgradeCritDamage;
+                                hero.CritDamage += 0.1;
+                                cost.costUpgradeCritDamage += 2;
+                            }
+                            break;
+                        case 2:
+                            if (hero.EXP >= cost.costUpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
+                            {
+                                hero.EXP -= cost.costUpgradeBreakthroughArmor;
+                                hero.BreakthroughArmor++;
+                                cost.costUpgradeBreakthroughArmor += 2;
+                            }
+                            break;
+                        case 3:
+                            if (hero.EXP >= cost.costUpgradeArmorClass && hero.armorClass != 15)
+                            {
+                                hero.EXP -= cost.costUpgradeArmorClass;
+                                hero.armorClass++;
+                                cost.costUpgradeArmorClass += 2;
+                            }
+                            break;
+                        case 4:
+                            if (hero.EXP >= cost.costUpgradeHPmax && hero.HPmax != 40)
+                            {
+                                hero.EXP -= cost.costUpgradeHPmax;
+                                hero.HPmax += 5;
+                                hero.HP = hero.HPmax;
+                                cost.costUpgradeHPmax += 2;
+                            }
+                            break;
+                        case 5:
+                            int heal = Random.Next(2, 9);
+                            if (hero.EXP >= cost.costHealPotion && hero.HP <= (hero.HPmax - heal))
+                            {
+                                hero.EXP -= cost.costHealPotion;
+                                hero.HP += heal;
+                            }
+                            else if (hero.EXP >= cost.costHealPotion && hero.HP != hero.HPmax)
+                            {
+                                int remainder = hero.HPmax - hero.HP;
+                                hero.EXP -= cost.costHealPotion;
+                                hero.HP += remainder;
+                            }
+                            break;
+                        case 6:
+                            return;
+
+                    }
+                }
+
 
             }
         }

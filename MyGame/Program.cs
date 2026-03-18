@@ -1,4 +1,5 @@
 ﻿using System;
+using static System.Diagnostics.DebuggableAttribute;
 
 namespace MyGame
 {
@@ -36,30 +37,31 @@ namespace MyGame
                     Console.WriteLine("\t Back \v");
                 }
                 var key = Console.ReadKey().Key;
-                switch (key)
+
+                if (key == KeyBinds.Up)
                 {
-                    case ConsoleKey.W:
-                        if (choice > 0)
-                            choice--;
-                        break;
-                    case ConsoleKey.S:
-                        if (choice < 1)
-                            choice++;
-                        break;
-                    case ConsoleKey.Enter:
-                        switch (choice)
-                        {
-                            case 0:
-
-                                return true;
-                            case 1:
-
-                                return false;
-
-                        }
-                        break;
-
+                    if (choice > 0)
+                        choice--;
                 }
+
+                else if (key == KeyBinds.Down)
+                {
+                    if (choice < 1)
+                        choice++;
+                }
+
+                else if (key == KeyBinds.Ok)
+                {
+                    switch (choice)
+                    {
+                        case 0:
+                            return true;
+
+                        case 1:
+                            return false;
+                    }
+                }
+
             }
         }
 
@@ -105,6 +107,18 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
+                    Console.WriteLine($"\t Setup imput keybord \v");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine($"\t Setup imput keybord \v");
+                }
+
+                if (choiceY == 2)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
                     Console.WriteLine("\t Back \v");
                     Console.ResetColor();
                 }
@@ -113,36 +127,45 @@ namespace MyGame
                     Console.WriteLine("\t Back \v");
                 }
                 var key = Console.ReadKey().Key;
-                switch (key)
-                {
-                    case ConsoleKey.W:
-                        if (choiceY > 0)
-                            choiceY--;
-                        break;
-                    case ConsoleKey.S:
-                        if (choiceY < 1)
-                            choiceY++;
-                        break;
-                    case ConsoleKey.Enter:
-                        switch (choiceY)
-                        {
-                            case 0:
-                                if (debugingMode == false)
-                                    debugingMode = true;
-                                else if (debugingMode == true)
-                                    debugingMode = false;
-                                break;
-                            case 1:
-                                return;
 
-                        }
-                        break;
+                if (key == KeyBinds.Up)
+                {
+                    if (choiceY > 0)
+                        choiceY--;
+                }
+                else if (key == KeyBinds.Down)
+                {
+                    if (choiceY < 2)
+                        choiceY++;
+                }
+                else if (key == KeyBinds.Ok)
+                {
+                    switch (choiceY)
+                    {
+                        case 0:
+                            if (debugingMode == false)
+                                debugingMode = true;
+                            else if (debugingMode == true)
+                                debugingMode = false;
+                            break;
+                        case 1:
+                            KeyBinds.SetupBinds();
+                            break;
+                        
+                        case 2:
+
+                            return;
+
+                    }
                 }
             }
         }
 
+        
+
         static void Main(string[] agrs)
         {
+
             byte choice = 0;
             bool debugingMode = false;
             bool work = true;
@@ -206,39 +229,45 @@ namespace MyGame
                     Console.WriteLine("\t Exit \v");
                 }
                 var key = Console.ReadKey().Key;
-                switch (key)
+
+
+                if (key == KeyBinds.Up)
                 {
-                    case ConsoleKey.W:
-                        if (choice > 0)
-                            choice--;
-                        break;
-                    case ConsoleKey.S:
-                        if (choice < 3)
-                            choice++;
-                        break;
-                    case ConsoleKey.Enter:
-                        switch (choice)
-                        {
-                            case 0:
-                                do
-                                {
-                                    Game.GameRun(debugingMode, stats, out gameStats);
-                                }
-                                while (GameOver(gameStats));
-                                break;
-                            case 1:
-                                Settings(ref debugingMode);
-                                break;
-                            case 2:
-                                Statistics(stats);
-                                break;
-                            case 3:
-                                work = false;
-                                break;
-                        }
-                        break;
+                    if (choice > 0)
+                        choice--;
                 }
 
+                else if (key == KeyBinds.Down)
+                {
+                    if (choice < 3)
+                        choice++;
+                }
+
+                else if (key == KeyBinds.Ok)
+                {
+                    switch (choice)
+                    {
+                        case 0:
+                            do
+                            {
+                                Game.GameRun(debugingMode, stats, out gameStats);
+                            }
+                            while (GameOver(gameStats));
+                            break;
+
+                        case 1:
+                            Settings(ref debugingMode);
+                            break;
+
+                        case 2:
+                            Statistics(stats);
+                            break;
+
+                        case 3:
+                            work = false;
+                            break;
+                    }
+                }
             }
 
         }
