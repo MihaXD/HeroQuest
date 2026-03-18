@@ -80,9 +80,11 @@
     <Compile Include="KeyBinds.cs" />
     <Compile Include="Mob.cs" />
     <Compile Include="Objects.cs" />
+    <Compile Include="Obstacles.cs" />
     <Compile Include="Passives.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoomSample.cs" />
     <Compile Include="StartShop.cs" />
   </ItemGroup>
   <ItemGroup>

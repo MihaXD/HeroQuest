@@ -5,14 +5,72 @@ namespace MyGame
 {
     internal class Program
     {
-        static bool GameOver(in Stats stats)
+        static bool GameOver()
         {
             byte choice = 0;
             while (true)
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Game Over \v");
-                Console.WriteLine($"\t Total kills: {stats.killMob} \v");
+                Console.WriteLine($"\t Total kills: {Stats.killMob} \v");
+                if (choice == 0)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
+                    Console.WriteLine("\t Restart \v");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine("\t Restart \v");
+                }
+
+                if (choice == 1)
+                {
+                    Console.BackgroundColor = ConsoleColor.White;
+                    Console.ForegroundColor = ConsoleColor.Black;
+                    Console.WriteLine("\t Back \v");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine("\t Back \v");
+                }
+                var key = Console.ReadKey().Key;
+                if (key == KeyBinds.Up)
+                {
+                    if (choice > 0)
+                        choice--;
+                }
+
+                else if (key == KeyBinds.Down)
+                {
+                    if (choice < 1)
+                        choice++;
+                }
+
+                else if (key == KeyBinds.Ok)
+                {
+                    switch (choice)
+                    {
+                        case 0:
+                            return true;
+
+                        case 1:
+                            return false;
+                    }
+                }
+            }
+        }
+
+        static bool Win ()
+        {
+            byte choice = 0;
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("\v\v\t\t You WON !!! \v");
+                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
@@ -65,19 +123,36 @@ namespace MyGame
             }
         }
 
-        static void Statistics(in Stats stats)
+        static void Statistics()
         {
             Console.Clear();
             Console.WriteLine("\v\v\t\t Statistics \v");
-            Console.WriteLine($"\t Total kills: {stats.killMob} \v");
-            Console.WriteLine($"\t Kills Skelets: {stats.killSkelet} \v");
-            Console.WriteLine($"\t Kills Zombie: {stats.killZombie} \v");
-            Console.WriteLine($"\t Kills Archers: {stats.killArcher} \v");
-            Console.WriteLine($"\t Total death: {stats.death} \v");
+
+            Console.WriteLine($"\t Total kills: {Stats.killMob} \v");
+            Console.WriteLine($"\t Total deaths: {Stats.death} \v");
+
+            Console.WriteLine($"\t Skeletons: {Stats.killSkelet}");
+            Console.WriteLine($"\t Zombies: {Stats.killZombie}");
+            Console.WriteLine($"\t Archers: {Stats.killArcher}");
+            Console.WriteLine($"\t Vampyrs: {Stats.killVampyr}");
+            Console.WriteLine($"\t Thieves: {Stats.killThief}");
+            Console.WriteLine($"\t Creepers: {Stats.killCreeper}");
+            Console.WriteLine($"\t Lootbugs: {Stats.killLootbug}");
+            Console.WriteLine($"\t Ghouls: {Stats.killGhoul}");
+            Console.WriteLine($"\t Slimes: {Stats.killSlime}");
+            Console.WriteLine($"\t Rotted Corpses: {Stats.killRottedCorpse}");
+            Console.WriteLine($"\t Bats: {Stats.killBat}");
+            Console.WriteLine($"\t Fighters: {Stats.killFighter}");
+            Console.WriteLine($"\t Hunters: {Stats.killHunter}");
+            Console.WriteLine($"\t Dragons: {Stats.killDragon}");
+            Console.WriteLine($"\t Mages: {Stats.killMage}");
+            Console.WriteLine($"\t Bosses: {Stats.killBoss} \v");
+
             Console.BackgroundColor = ConsoleColor.White;
             Console.ForegroundColor = ConsoleColor.Black;
             Console.WriteLine("\t Back \v");
             Console.ResetColor();
+
             Console.ReadKey();
             return;
         }
@@ -169,13 +244,7 @@ namespace MyGame
             byte choice = 0;
             bool debugingMode = false;
             bool work = true;
-            Stats gameStats;
-            Stats stats = new Stats()
-            {
-                killMob = 0,
-                death = 0,
-                killSkelet = 0
-            };
+   
             while (work)
             {
                 Console.Clear();
@@ -250,9 +319,24 @@ namespace MyGame
                         case 0:
                             do
                             {
-                                Game.GameRun(debugingMode, stats, out gameStats);
+                                Game.GameRun(debugingMode);
+
+                                if (GameStats.win)
+                                {
+                                    // Если победили — показываем экран победы
+                                    if (!Win())  // Если выбрали "Back"
+                                        break;  // Выходим в меню
+                                                // Если выбрали "Restart" — продолжаем цикл
+                                }
+                                else
+                                {
+                                    // Если проиграли — показываем Game Over
+                                    if (!GameOver())  // Если выбрали "Back"
+                                        break;  // Выходим в меню
+                                                // Если выбрали "Restart" — продолжаем цикл
+                                }
                             }
-                            while (GameOver(gameStats));
+                            while (true);  // Бесконечный цикл, выход через break
                             break;
 
                         case 1:
