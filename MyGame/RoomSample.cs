@@ -539,7 +539,7 @@ namespace MyGame
                         {
                             for (int k = 0; k < list.Length; k++)
                             {
-                                if (list[k].leftDoor == true && list[k].downDoor == false)
+                                if (list[k].leftDoor == true && list[k].downDoor == false && list[k].upDoor == false)
                                 {
                                     variat.Add(list[k]);
                                     iter++;

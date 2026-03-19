@@ -12,7 +12,7 @@ namespace MyGame
         static List<int> GetMobIsVisibleList(Hero hero)
         {
             List<int> MobIsVisible = new List<int>();
-            
+
             for (int i = hero.y - 5; i <= hero.y + 5; i++)
             {
 
@@ -81,7 +81,7 @@ namespace MyGame
 
         public static void GameRun()
         {
-            
+
             PersonList list = new PersonList();
 
             GameStats.ResetGameStats();
@@ -91,103 +91,111 @@ namespace MyGame
             Hero hero = list.hero;
 
             MapTool.WorldBase(hero);
-            
+
             StartShop.CreatePerson(hero);
 
             ConsoleKey key = ConsoleKey.Enter;
-
             while (true)
             {
-                
-
-                if (Mob.list.Count == 0)
-                    break;
-                if (hero.HP <= 0)
+                while (true)
                 {
-                    Mob.list.Clear();
-                    break;
+
+
+                    if (Mob.list.Count == 0)
+                        break;
+                    if (hero.HP <= 0)
+                    {
+                        Mob.list.Clear();
+                        break;
+                    }
+                    if (GameStats.win)
+                        break;
+
+                    Console.Clear();
+                    MapTool.PrintWorld(hero.x, hero.y);
+                    //MapTool.WriteArray();
+                    Console.WriteLine();
+                    HUD(hero, key);
+                    key = Console.ReadKey().Key;
+
+
+                    if (key == KeyBinds.Up)
+                    {
+                        hero.Move(hero.x, hero.y - 1);
+                        if (hero.skin != 'H')
+                        {
+                            if (Random.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                MapTool.World[hero.y, hero.x] = hero.skin;
+                            }
+                        }
+                    }
+                    else if (key == KeyBinds.Down)
+                    {
+                        hero.Move(hero.x, hero.y + 1);
+                        if (hero.skin != 'H')
+                        {
+                            if (Random.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                MapTool.World[hero.y, hero.x] = hero.skin;
+                            }
+                        }
+                    }
+                    else if (key == KeyBinds.Left)
+                    {
+                        hero.Move(hero.x - 1, hero.y);
+                        if (hero.skin != 'H')
+                        {
+                            if (Random.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                MapTool.World[hero.y, hero.x] = hero.skin;
+                            }
+                        }
+                    }
+                    else if (key == KeyBinds.Right)
+                    {
+                        hero.Move(hero.x + 1, hero.y);
+                        if (hero.skin != 'H')
+                        {
+                            if (Random.Next(1, 21) < hero.FailChance)
+                            {
+                                hero.skin = 'H';
+                                MapTool.World[hero.y, hero.x] = hero.skin;
+                            }
+                        }
+                    }
+                    else if (key == KeyBinds.Attack)
+                    {
+                        Hero.FightMob(hero);
+                        if (hero.skin != 'H')
+                        {
+                            hero.skin = 'H';
+                            MapTool.World[hero.y, hero.x] = hero.skin;
+                        }
+                    }
+                    else if (key == KeyBinds.Stels)
+                    {
+                        hero.Stealth();
+                    }
+                    else if (key == KeyBinds.Pause)
+                    {
+                        GameMenu.Menu(hero);
+                    }
+
+                    Mob.RoundMob(hero);
                 }
+                if (hero.HP <= 0)
+                    break;
+                
                 if (GameStats.win)
                     break;
 
-                Console.Clear();
-                //MapTool.PrintWorld(hero.x,hero.y);
-                MapTool.WriteArray();
-                Console.WriteLine();
-                HUD(hero, key);
-                key = Console.ReadKey().Key;
-
-
-                if (key == KeyBinds.Up)
-                {
-                    hero.Move(hero.x, hero.y - 1);
-                    if (hero.skin != 'H')
-                    {
-                        if (Random.Next(1, 21) < hero.FailChance)
-                        {
-                            hero.skin = 'H';
-                            MapTool.World[hero.y, hero.x] = hero.skin;
-                        }
-                    }
-                }
-                else if (key == KeyBinds.Down)
-                {
-                    hero.Move(hero.x, hero.y + 1);
-                    if (hero.skin != 'H')
-                    {
-                        if (Random.Next(1, 21) < hero.FailChance)
-                        {
-                            hero.skin = 'H';
-                            MapTool.World[hero.y, hero.x] = hero.skin;
-                        }
-                    }
-                }
-                else if (key == KeyBinds.Left)
-                {
-                    hero.Move(hero.x - 1, hero.y);
-                    if (hero.skin != 'H')
-                    {
-                        if (Random.Next(1, 21) < hero.FailChance)
-                        {
-                            hero.skin = 'H';
-                            MapTool.World[hero.y, hero.x] = hero.skin;
-                        }
-                    }
-                }
-                else if (key == KeyBinds.Right)
-                {
-                    hero.Move(hero.x + 1, hero.y);
-                    if (hero.skin != 'H')
-                    {
-                        if (Random.Next(1, 21) < hero.FailChance)
-                        {
-                            hero.skin = 'H';
-                            MapTool.World[hero.y, hero.x] = hero.skin;
-                        }
-                    }
-                }
-                else if (key == KeyBinds.Attack)
-                {
-                    Hero.FightMob(hero);
-                    if (hero.skin != 'H')
-                    {
-                        hero.skin = 'H';
-                        MapTool.World[hero.y, hero.x] = hero.skin;
-                    }
-                }
-                else if (key == KeyBinds.Stels)
-                {
-                    hero.Stealth();
-                }
-                else if (key == KeyBinds.Pause)
-                {
-                    GameMenu.Menu(hero);
-                }
-
-                Mob.RoundMob(hero);
+                MapTool.WorldBase(hero);
             }
 
-            
 
             bool victory = GameStats.win;  // Запоминаем, победили или нет
 
