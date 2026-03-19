@@ -24,6 +24,7 @@ namespace MyGame
     }
     internal class Mob
     {
+
         public string Name;
         public int HP;
         public int x;
@@ -40,9 +41,11 @@ namespace MyGame
         public string[] Passive;
         private int destinationX;
         private int destinationY;
-        public static char[] listSkin = new char[] { 'S','Z','A','V','r','T','b','s','C','G','B','F','h','D','M','L'};
+        public static char[] listSkin = new char[] { 'S', 'Z', 'A', 'V', 'r', 'T', 'b', 's', 'C', 'G', 'B', 'F', 'h', 'D', 'M', 'L' };
 
         public static List<Mob> list = new List<Mob>();
+
+        private static Random random = new Random();
 
         private Mob List(MobID ID)
         {
@@ -283,7 +286,7 @@ namespace MyGame
                         EXPmin = 25,
                         EXPmax = 40,
                         tier = 3,
-                        Passive = new string[] { "Double strike", "Two heads", "Dragon", "Dissolution"}
+                        Passive = new string[] { "Double strike", "Two heads", "Dragon", "Dissolution" }
                     };
                     return Dragon;
                 case 14:
@@ -300,7 +303,7 @@ namespace MyGame
                         EXPmin = 20,
                         EXPmax = 45,
                         tier = 3,
-                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage"}
+                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
                     };
                     return Mage;
                 case 15:
@@ -431,37 +434,34 @@ namespace MyGame
                     break;
             }
             //Убираем моба с карты
-            if (y != 0 && x != 0 )
-            room[y, x] = '_';
+            if (y != 0 && x != 0)
+                room[y, x] = '_';
         }
 
         public void Spawn(out Mob mob, int x1, int x2, int y1, int y2)
         {
-            Random rand = new Random();
+
             //Рандомим моба
             //Проверка на босса
-            /* if (gameStats.killMob % 45 == 0 && gameStats.killMob > 30)
-                mob.List.vampyr;
-            else
-            {*/
-            //if (hero.Trophy[0] == true && hero.Trophy[1] == true && hero.Trophy[2] == true && hero.Trophy[3] == true)
-            //    mob = new Mob().List(MobID.Lex);
-            if (GameStats.killMob % 25 == 0 && GameStats.killMob >= 50)
+
+            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true)
+                mob = new Mob().List(MobID.Lex);
+            else if (GameStats.killMob % 25 == 0 && GameStats.killMob >= 50)
             {
                 Mob[] moblist = GetMobsByTier(3);
-                byte spawn = (byte)rand.Next(0, moblist.Length);
+                byte spawn = (byte)random.Next(0, moblist.Length);
                 mob = moblist[spawn];
             }
             else if (GameStats.killMob <= 35)
             {
                 Mob[] moblist = GetMobsByTier(1);
-                byte spawn = (byte)rand.Next(0, moblist.Length);
+                byte spawn = (byte)random.Next(0, moblist.Length);
                 mob = moblist[spawn];
             }
             else
             {
                 Mob[] moblist = GetMobsByTier(2);
-                byte spawn = (byte)rand.Next(0, moblist.Length);
+                byte spawn = (byte)random.Next(0, moblist.Length);
                 mob = moblist[spawn];
             }
 
@@ -477,9 +477,9 @@ namespace MyGame
             //Респавн моба
             while (true)
             {
-                mob.y = rand.Next(y1, y2);
-                mob.x = rand.Next(x1, x2);
-                
+                mob.y = random.Next(y1, y2);
+                mob.x = random.Next(x1, x2);
+
                 //Проверка на то свободно ли место
                 if (MapTool.World[mob.y, mob.x] == '_')
                 {
@@ -489,12 +489,12 @@ namespace MyGame
                     return;
                 }
             }
-            
+
         }
 
         private bool Attack(Hero hero, Mob mob)
         {
-            Random rand = new Random();
+
             //Проверка области атаки 2 ным циклом
             for (int i = y - attackDistans; i <= y + attackDistans; i++)
             {
@@ -508,17 +508,17 @@ namespace MyGame
                             if (MapTool.World[i, j] == hero.skin && HasLineOfSight(hero))
                             {
                                 //Проверка КД
-                                int diceCheck = (rand.Next(1, 21));
+                                int diceCheck = (random.Next(1, 21));
                                 GameStats.enemyd20 = diceCheck;
                                 if (diceCheck <= hero.BadLuck)
                                 {
-                                    int damage = rand.Next(lowDamage, highDamage + 1);
+                                    int damage = random.Next(lowDamage, highDamage + 1);
                                     GameStats.enemydamage = damage;
                                     mob.HP -= damage;
                                 }
                                 else if (diceCheck > hero.armorClass || diceCheck == 20)
                                 {
-                                    int damage = rand.Next(lowDamage, highDamage + 1);
+                                    int damage = random.Next(lowDamage, highDamage + 1);
                                     GameStats.enemydamage = damage;
                                     PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
@@ -562,11 +562,11 @@ namespace MyGame
             return false;
         }
 
-        
-        
-            
+
+
+
         // Мобы со скоростью выше 1 могут тупить из-за точки назначения
-        private void Move( int destinationX,int destinationY)
+        private void Move(int destinationX, int destinationY)
         {
             int[] dx = { 0, 0, -1, 1 };
             int[] dy = { -1, 1, 0, 0 };
@@ -620,7 +620,7 @@ namespace MyGame
                 return false;
             if (x == hero.x)
             {
-                int stepX = Math.Sign(hero.x - x) ;
+                int stepX = Math.Sign(hero.x - x);
                 for (int _x = x + stepX; _x != hero.x; _x += stepX)
                     if (MapTool.World[y, _x] != '_')
                         return false;
@@ -639,8 +639,8 @@ namespace MyGame
 
         public void AI(Mob mob, Hero hero, char[,] room)
         {
-            Random random = new Random();
-            
+
+
             //Проверка на смерть моба
             if (HP <= 0)
             {
@@ -688,7 +688,7 @@ namespace MyGame
 
         public static void RoundMob(Hero hero)
         {
-            List<int> MobInVisible = new List<int>();
+            List<int> MobIsVisible = new List<int>();
             for (int i = hero.y - 5; i <= hero.y + 5; i++)
             {
 
@@ -701,7 +701,7 @@ namespace MyGame
                             {
                                 if (list[l].y == i && list[l].x == j)
                                 {
-                                    MobInVisible.Add(l);
+                                    MobIsVisible.Add(l);
 
                                 }
                             }
@@ -711,16 +711,16 @@ namespace MyGame
 
             }
 
-            for (int i = 0; i < MobInVisible.Count; i++)
+            for (int i = 0; i < MobIsVisible.Count; i++)
             {
-                list[MobInVisible[i]].AI(list[MobInVisible[i]], hero, MapTool.World);
+                list[MobIsVisible[i]].AI(list[MobIsVisible[i]], hero, MapTool.World);
 
             }
-            for (int i = 0; i < MobInVisible.Count; i++)
+            for (int i = 0; i < MobIsVisible.Count; i++)
             {
-                if (list[MobInVisible[i]].HP <= 0)
+                if (list[MobIsVisible[i]].HP <= 0)
                 {
-                    list.RemoveAt(MobInVisible[i]);
+                    list.RemoveAt(MobIsVisible[i]);
                     break;
                 }
 

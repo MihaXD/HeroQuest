@@ -24,7 +24,6 @@ namespace MyGame
         public char skin;
         public int moveDistans;
         public int attackDistans;
-        public bool[] Trophy;
         public string[] Passive;
         public int BadLuck;
         public int FailChance;

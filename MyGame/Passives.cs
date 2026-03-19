@@ -300,7 +300,7 @@ namespace MyGame
                         Hero.HP += rand.Next(mob.EXPmin, mob.EXPmax);
                         break;
                     case "Vampyr":
-                        Hero.Trophy[0] = true;
+                        GameStats.Trophy[0] = true;
                         Hero.Passive = AddPassive(Hero, "ThrustHero");
                         if (Hero.HP < Hero.HPmax)
                             Hero.HP = Hero.HPmax;
@@ -311,14 +311,14 @@ namespace MyGame
                         Cost.UpgradeHPmax /= 2;
                         Cost.UpgradeDamage /= 2;
                         Hero.Passive = AddPassive(Hero, "Greed");
-                        Hero.Trophy[1] = true;
+                        GameStats.Trophy[1] = true;
                         break;
                     case "Dragon":
                         Hero.lowDamage = Hero.highDamage / 2;
-                        Hero.Trophy[2] = true;
+                        GameStats.Trophy[2] = true;
                         break;
                     case "Mage":
-                        Hero.Trophy[3] = true;
+                        GameStats.Trophy[3] = true;
                         Hero.Passive = AddPassive(Hero, "ThornsHero");
                         break;
                     default:

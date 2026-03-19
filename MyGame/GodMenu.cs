@@ -134,7 +134,7 @@ namespace MyGame
                             break;
 
                         case 1:
-                            switch (endlessMoney)
+                            switch (GodMode)
                             {
                                 case false:
                                     LastHP = hero.HP;

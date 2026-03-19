@@ -647,7 +647,8 @@ namespace MyGame
                         }
                         
                     }
-                    if (worldGen[i, j].spawn)
+
+                    if (worldGen[i, j].spawn == true && !(i == 0 && j == 0))
                     {
                         Mob mob = new Mob();
                         mob.Spawn(out mob, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);

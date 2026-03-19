@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace MyGame
@@ -8,20 +9,50 @@ namespace MyGame
 
         static Random Random = new Random();
 
+        static List<int> GetMobIsVisibleList(Hero hero)
+        {
+            List<int> MobIsVisible = new List<int>();
+            
+            for (int i = hero.y - 5; i <= hero.y + 5; i++)
+            {
+
+                for (int j = hero.x - 5; j <= hero.x + 5; j++)
+                {
+                    for (int k = 0; k < Mob.listSkin.Length; k++)
+                    {
+                        if (MapTool.World[i, j] == Mob.listSkin[k])
+                            for (int l = 0; l < Mob.list.Count; l++)
+                            {
+                                if (Mob.list[l].y == i && Mob.list[l].x == j)
+                                {
+                                    MobIsVisible.Add(l);
+
+                                }
+                            }
+                    }
+
+                }
+
+            }
+            return MobIsVisible;
+        }
 
         //Отрисовка HUD
-        static void HUD(in Hero hero, in Mob mob, in ConsoleKey key)
+        static void HUD(in Hero hero, in ConsoleKey key)
         {
+            List<int> mobIsVisible = GetMobIsVisibleList(hero);
+            if (mobIsVisible.Count == 0)
+                mobIsVisible.Add(0);
             //Отрисовка HUD с включенным дебаг модом
             if (Program.debugingMode)
             {
-                Console.WriteLine($"  Hero \t\t\t\t  {mob.Name} \v");
-                Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {mob.HP}");
+                Console.WriteLine($"  Hero \t\t\t\t  {Mob.list[mobIsVisible[0]].Name} \v");
+                Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {Mob.list[mobIsVisible[0]].HP}");
                 Console.WriteLine($" MAX HP: {hero.HPmax}");
-                Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage} \t\t\t Damage: {mob.lowDamage}-{mob.highDamage} ");
-                Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {mob.armorClass}");
-                Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {mob.skin}");
-                Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {mob.y} X: {mob.y} \v");
+                Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage} \t\t\t Damage: {Mob.list[mobIsVisible[0]].lowDamage}-{Mob.list[mobIsVisible[0]].highDamage} ");
+                Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.list[mobIsVisible[0]].armorClass}");
+                Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.list[mobIsVisible[0]].skin}");
+                Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.list[mobIsVisible[0]].y} X: {Mob.list[mobIsVisible[0]].x} \v");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {GameStats.killMob}");
                 Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
@@ -29,18 +60,18 @@ namespace MyGame
                 Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
                 Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
                 Console.Write("Trophies: ");
-                Console.Write(hero.Trophy[0] ? "V " : "_ ");
-                Console.Write(hero.Trophy[1] ? "H " : "_ ");
-                Console.Write(hero.Trophy[2] ? "D " : "_ ");
-                Console.Write(hero.Trophy[3] ? "M" : "_");
+                Console.Write(GameStats.Trophy[0] ? "V " : "_ ");
+                Console.Write(GameStats.Trophy[1] ? "H " : "_ ");
+                Console.Write(GameStats.Trophy[2] ? "D " : "_ ");
+                Console.Write(GameStats.Trophy[3] ? "M" : "_");
                 Console.WriteLine();
                 Console.WriteLine($" Last key: {key}");
             }
             //Отрисовка HUD с выключенным дебаг модом
             else
             {
-                Console.WriteLine($"  Hero\t\t  {mob.Name} \v");
-                Console.WriteLine($" HP: {hero.HP}\t\t HP: {mob.HP}");
+                Console.WriteLine($"  Hero\t\t  {Mob.list[mobIsVisible[0]].Name} \v");
+                Console.WriteLine($" HP: {hero.HP}\t\t HP: {Mob.list[mobIsVisible[0]].HP}");
                 Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage}");
                 Console.WriteLine($" Armor class: {hero.armorClass}");
                 Console.WriteLine($" Coin: {hero.EXP}");
@@ -72,14 +103,18 @@ namespace MyGame
                 if (Mob.list.Count == 0)
                     break;
                 if (hero.HP <= 0)
+                {
+                    Mob.list.Clear();
                     break;
+                }
                 if (GameStats.win)
                     break;
 
                 Console.Clear();
-                MapTool.PrintWorld(hero.x,hero.y);
+                //MapTool.PrintWorld(hero.x,hero.y);
+                MapTool.WriteArray();
                 Console.WriteLine();
-                HUD(hero, Mob.list[0], key);
+                HUD(hero, key);
                 key = Console.ReadKey().Key;
 
 

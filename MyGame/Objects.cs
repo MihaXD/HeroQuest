@@ -33,6 +33,7 @@ namespace MyGame
         public static int yourdamage;
         public static int enemydamage;
         public static bool win;
+        public static bool[] Trophy;
 
         public static void ResetGameStats()
         {
@@ -59,6 +60,7 @@ namespace MyGame
             yourdamage = 0;
             enemydamage = 0;
             win = false;
+            Trophy = new bool[] { false, false, false, false };
     }
 
     }
@@ -123,7 +125,7 @@ namespace MyGame
             EXP = 25,
             moveDistans = 1,
             attackDistans = 1,
-            Trophy = new bool[] { false, false, false, false },
+            
             Passive = new string[] { "" },
             BadLuck = 1,
             FailChance = 10

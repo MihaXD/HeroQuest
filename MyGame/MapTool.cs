@@ -26,6 +26,19 @@ namespace MyGame
             }
         }
 
+        public static void WriteArray()
+        {
+            for (int i = 0; i < World.GetLength(0); i++)
+            {
+                Console.Write("\t\t");
+                for (int j = 0; j < World.GetLength(1); j++)
+                {
+                    Console.Write(World[i, j]);
+                }
+                Console.WriteLine();
+            }
+        }
+
         public static void WorldBase(Hero hero)
         {
             for (int y = 0; y < World.GetLength(0); y++)

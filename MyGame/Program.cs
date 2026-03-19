@@ -13,7 +13,7 @@ namespace MyGame
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Game Over \v");
-                Console.WriteLine($"\t Total kills: {Stats.killMob} \v");
+                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
