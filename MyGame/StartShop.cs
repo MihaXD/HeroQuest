@@ -8,7 +8,7 @@ namespace MyGame
 {
     internal class StartShop
     {
-        public static void CreatePerson(Person hero)
+        public static void CreatePerson(Hero hero)
         {
             byte choice = 0;
             while (true)

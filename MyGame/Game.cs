@@ -7,222 +7,10 @@ namespace MyGame
     {
 
         static Random Random = new Random();
-        static Person SearchHero(in char[,] room, ref Person hero)
-        {
 
-            for (int i = 0; i < room.GetLength(0); i++)
-            {
-                for (int j = 0; j < room.GetLength(1); j++)
-                {
-                    if (room[i, j] == hero.skin)
-                    {
-                        hero.y = i;
-                        hero.x = j;
-                        return hero;
-                    }
-                }
 
-            }
-            return null;
-        }
-
-        static void VidRoom(char[,] room)
-        {
-            for (int y = 0; y < room.GetLength(0); y++)
-            {
-                if (y < 4)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        room[y, x] = ' ';
-                    }
-                }
-                if (y == 4)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        if (x < 4)
-                        {
-                            room[y, x] = ' ';
-                        }
-                        if (x >= 4 && x <= room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > room.GetLength(1) - 5)
-                        {
-                            room[y, x] = ' ';
-                        }
-                    }
-                }
-                if (y > 4 && y < room.GetLength(0) - 4)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        if (x < 4)
-                        {
-                            room[y, x] = ' ';
-                        }
-                        if (x == 4)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > 4 && x < room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '_';
-                        }
-                        if (x == room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > room.GetLength(1) - 5)
-                        {
-                            room[y, x] = ' ';
-                        }
-                    }
-                }
-                if (y == room.GetLength(0) - 5)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        if (x < 4)
-                        {
-                            room[y, x] = ' ';
-                        }
-                        if (x >= 4 && x <= room.GetLength(1) - 5)
-                        {
-                            room[y, x] = '#';
-                        }
-                        if (x > room.GetLength(1) - 5)
-                        {
-                            room[y, x] = ' ';
-                        }
-                    }
-                }
-                if (y > room.GetLength(0) - 5)
-                {
-                    for (int x = 0; x < room.GetLength(1); x++)
-                    {
-                        room[y, x] = ' ';
-                    }
-                }
-            }
-
-        }
-
-        //Отрисовка карты в каждом кадре
-        static void WriteArray(char[,] Array, int x, int y)
-        {
-            for (int i = y - 4; i <= y + 4; i++)
-            {
-                Console.Write("\t\t");
-                for (int j = x - 4; j <= x + 4; j++)
-                {
-                    Console.Write(Array[i, j]);
-                    Console.Write(" ");
-
-                }
-                Console.WriteLine();
-            }
-        }
-        static void WriteArray(char[,] Array)
-        {
-            for (int i = 0; i < Array.GetLength(0); i++)
-            {
-                Console.Write("\t\t");
-                for (int j = 0; j < Array.GetLength(1); j++)
-                {
-                    Console.Write(Array[i, j]);
-                }
-                Console.WriteLine();
-            }
-        }
-
-        //Метод для того чтобы двигать модельку героя. Работает так же как у ИИ
-        static void HeroMove(char[,] room, Person hero, int x, int y)
-        {
-            if (room[y, x] == '_')
-            {
-                room[y, x] = hero.skin;
-                room[hero.y, hero.x] = '_';
-                hero.x = x;
-                hero.y = y;
-            }
-        }
-        static void Stealth(Person hero, char[,] Room)
-        {
-            
-            if (hero.skin == 'H')
-            {
-                if (Random.Next(1, 21) > hero.FailChance / 2)
-                    hero.skin = '0';
-            }
-            else
-                hero.skin = 'H';
-            Room[hero.y, hero.x] = hero.skin;
-            return;
-        }
-        //Алгоритм битв
-        static void FightMob(Person hero, List<Mob> mobs, char[,] room)
-        {
-            
-            //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
-            int d20 = Random.Next(1, 21);
-            GameStats.yourd20 = d20;
-            int HiddenCrit = 0;
-            if (hero.skin == '0')
-                HiddenCrit = 3;
-            //Двойной цикл для сканирования территории атаки на предмет нахождения в ней врага
-            int index = 0;
-            bool isMob = false;
-            for (int i = hero.y - hero.attackDistans; i <= hero.y + hero.attackDistans; i++)
-            {
-                for (int j = hero.x - hero.attackDistans; j <= hero.x + hero.attackDistans; j++)
-                {
-                    for (int k = 0; k < Mob.listSkin.Length; k++)
-                    {
-                        if (room[i, j] == Mob.listSkin[k])
-                            for (int l = 0; l < mobs.Count; l++)
-                            {
-                                if (mobs[l].y == i && mobs[l].x == j)
-                                {
-                                    index = l;
-                                    isMob = true;
-                                }
-                            }
-                    }
-                    //Проверка на наличие в территоррии врага и сразу на пробитие
-
-                    if (isMob)
-                    {
-                        int damage = Random.Next(hero.lowDamage, hero.highDamage);
-                        if (Random.Next(1, 101) <= hero.FailChance)
-                        {
-                            GameStats.yourdamage = damage;
-                            hero.HP -= damage / 2;
-                        }
-                        else if ((d20 + hero.BreakthroughArmor) >= mobs[index].armorClass)
-                        {
-                            PassiveList.IsTriggeredHero(Triggers.OnHitHero, mobs[index], hero, damage);
-                            GameStats.yourdamage = damage;
-                            PassiveList.IsTriggered(Triggers.OnDamageGain, mobs[index], hero, room, damage);
-                            if (d20 >= 20 - hero.CritChance - HiddenCrit)
-                            {
-                                mobs[index].HP -= damage * 2;
-                            }
-                            else
-                            {
-                                mobs[index].HP -= damage;
-                            }
-                        }
-                        return;
-                    }
-
-                }
-            }
-        }
         //Отрисовка HUD
-        static void HUD(in Person hero, in Mob mob, in ConsoleKey key)
+        static void HUD(in Hero hero, in Mob mob, in ConsoleKey key)
         {
             //Отрисовка HUD с включенным дебаг модом
             if (Program.debugingMode)
@@ -260,77 +48,28 @@ namespace MyGame
             }
         }
 
-        static void RoundMob(List<Mob> mobs, Person hero, char[,] room)
-        {
-            List<int> MobInVisible = new List<int>();
-            for (int i = hero.y - 5; i <= hero.y + 5; i++)
-            {
-
-                for (int j = hero.x - 5; j <= hero.x + 5; j++)
-                {
-                    for (int k = 0; k < Mob.listSkin.Length; k++)
-                    {
-                        if (room[i, j] == Mob.listSkin[k])
-                            for (int l = 0; l < mobs.Count; l++)
-                            {
-                                if (mobs[l].y == i && mobs[l].x == j)
-                                {
-                                    MobInVisible.Add(l);
-
-                                }
-                            }
-                    }
-
-                }
-
-            }
-
-            for (int i = 0; i < MobInVisible.Count; i++)
-            {
-                mobs[MobInVisible[i]].AI(mobs[MobInVisible[i]], hero, room);
-
-            }
-            for (int i = 0; i < MobInVisible.Count; i++)
-            {
-                if (mobs[MobInVisible[i]].HP <= 0)
-                {
-                    mobs.RemoveAt(MobInVisible[i]);
-                    break;
-                }
-
-            }
-        }
-
         public static void GameRun()
         {
             
             PersonList list = new PersonList();
 
-            char[,] Room = new char[38, 58];
-
             GameStats.ResetGameStats();
 
             Cost.ResetCost();
 
-            VidRoom(Room);
-            List<Mob> mobs = new List<Mob>();
-            RoomSample.ProcedurGen(ref Room, ref mobs);
-            Room[6, 8] = 'H';
+            Hero hero = list.hero;
 
-            Person hero = list.hero;
-
-            hero = SearchHero(Room, ref hero);
-
-
+            MapTool.WorldBase(hero);
+            
             StartShop.CreatePerson(hero);
 
             ConsoleKey key = ConsoleKey.Enter;
 
             while (true)
             {
-                RoundMob(mobs, hero, Room);
+                
 
-                if (mobs.Count == 0)
+                if (Mob.list.Count == 0)
                     break;
                 if (hero.HP <= 0)
                     break;
@@ -338,80 +77,82 @@ namespace MyGame
                     break;
 
                 Console.Clear();
-                WriteArray(Room, hero.x, hero.y);
+                MapTool.PrintWorld(hero.x,hero.y);
                 Console.WriteLine();
-                HUD(hero, mobs[0], key);
+                HUD(hero, Mob.list[0], key);
                 key = Console.ReadKey().Key;
 
 
                 if (key == KeyBinds.Up)
                 {
-                    HeroMove(Room, hero, hero.x, hero.y - 1);
+                    hero.Move(hero.x, hero.y - 1);
                     if (hero.skin != 'H')
                     {
                         if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
-                            Room[hero.y, hero.x] = hero.skin;
+                            MapTool.World[hero.y, hero.x] = hero.skin;
                         }
                     }
                 }
                 else if (key == KeyBinds.Down)
                 {
-                    HeroMove(Room, hero, hero.x, hero.y + 1);
+                    hero.Move(hero.x, hero.y + 1);
                     if (hero.skin != 'H')
                     {
                         if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
-                            Room[hero.y, hero.x] = hero.skin;
+                            MapTool.World[hero.y, hero.x] = hero.skin;
                         }
                     }
                 }
                 else if (key == KeyBinds.Left)
                 {
-                    HeroMove(Room, hero, hero.x - 1, hero.y);
+                    hero.Move(hero.x - 1, hero.y);
                     if (hero.skin != 'H')
                     {
                         if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
-                            Room[hero.y, hero.x] = hero.skin;
+                            MapTool.World[hero.y, hero.x] = hero.skin;
                         }
                     }
                 }
                 else if (key == KeyBinds.Right)
                 {
-                    HeroMove(Room, hero, hero.x + 1, hero.y);
+                    hero.Move(hero.x + 1, hero.y);
                     if (hero.skin != 'H')
                     {
                         if (Random.Next(1, 21) < hero.FailChance)
                         {
                             hero.skin = 'H';
-                            Room[hero.y, hero.x] = hero.skin;
+                            MapTool.World[hero.y, hero.x] = hero.skin;
                         }
                     }
                 }
                 else if (key == KeyBinds.Attack)
                 {
-                    FightMob(hero,mobs, Room);
+                    Hero.FightMob(hero);
                     if (hero.skin != 'H')
                     {
                         hero.skin = 'H';
-                        Room[hero.y, hero.x] = hero.skin;
+                        MapTool.World[hero.y, hero.x] = hero.skin;
                     }
                 }
                 else if (key == KeyBinds.Stels)
                 {
-                    Stealth(hero, Room);
+                    hero.Stealth();
                 }
                 else if (key == KeyBinds.Pause)
                 {
                     GameMenu.Menu(hero);
                 }
 
+                Mob.RoundMob(hero);
             }
 
+            
 
             bool victory = GameStats.win;  // Запоминаем, победили или нет
 

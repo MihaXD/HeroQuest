@@ -78,7 +78,9 @@
     <Compile Include="Game.cs" />
     <Compile Include="GameMenu.cs" />
     <Compile Include="GodMenu.cs" />
+    <Compile Include="Hero.cs" />
     <Compile Include="KeyBinds.cs" />
+    <Compile Include="MapTool.cs" />
     <Compile Include="Mob.cs" />
     <Compile Include="Objects.cs" />
     <Compile Include="Obstacles.cs" />

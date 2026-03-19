@@ -4,7 +4,7 @@ namespace MyGame
 {
     internal class GameMenu
     {
-        public static void Menu(Person hero)
+        public static void Menu(Hero hero)
         {
             byte choice = 0;
             while (true)
@@ -94,7 +94,7 @@ namespace MyGame
             }
         }
 
-        static void Upgrade(Person hero)
+        static void Upgrade(Hero hero)
         {
             byte choice = 0;
             Random Random = new Random();

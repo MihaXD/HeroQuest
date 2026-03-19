@@ -8,7 +8,7 @@ namespace MyGame
         private static bool GodMode = false;
         private static int LastBalans;
         private static int LastHP;
-        public static void Menu(Person hero)
+        public static void Menu(Hero hero)
         {
 
             byte choice = 0;

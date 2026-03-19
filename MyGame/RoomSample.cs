@@ -314,7 +314,7 @@ namespace MyGame
 
 
 
-        public static void ProcedurGen(ref char[,] world, ref List<Mob> mobs)
+        public static void ProcedurGen()
         {
             Random random = new Random();
             RoomSample[] list = List();
@@ -643,16 +643,17 @@ namespace MyGame
                     {
                         for (int x = nextX1[j], _x = 0; x <= nextX2[j]; x++, _x++)
                         {
-                            world[y, x] = worldGen[i, j].room[_y, _x];
+                            MapTool.World[y, x] = worldGen[i, j].room[_y, _x];
                         }
                         
                     }
                     if (worldGen[i, j].spawn)
                     {
                         Mob mob = new Mob();
-                        mob.Spawn(out mob, world, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);
-                        mobs.Add(mob);
+                        mob.Spawn(out mob, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);
+                        Mob.list.Add(mob);
                     }
+      
                 }
             }
         }

@@ -42,6 +42,7 @@ namespace MyGame
         private int destinationY;
         public static char[] listSkin = new char[] { 'S','Z','A','V','r','T','b','s','C','G','B','F','h','D','M','L'};
 
+        public static List<Mob> list = new List<Mob>();
 
         private Mob List(MobID ID)
         {
@@ -341,7 +342,7 @@ namespace MyGame
             return result.ToArray();
         }
 
-        private void Death(Person hero, char[,] room)
+        private void Death(Hero hero, char[,] room)
         {
             Random rand = new Random();
 
@@ -434,7 +435,7 @@ namespace MyGame
             room[y, x] = '_';
         }
 
-        public void Spawn(out Mob mob, char[,] room, int x1, int x2, int y1, int y2)
+        public void Spawn(out Mob mob, int x1, int x2, int y1, int y2)
         {
             Random rand = new Random();
             //Рандомим моба
@@ -480,9 +481,9 @@ namespace MyGame
                 mob.x = rand.Next(x1, x2);
                 
                 //Проверка на то свободно ли место
-                if (room[mob.y, mob.x] == '_')
+                if (MapTool.World[mob.y, mob.x] == '_')
                 {
-                    room[mob.y, mob.x] = mob.skin;
+                    MapTool.World[mob.y, mob.x] = mob.skin;
                     mob.destinationX = mob.x;
                     mob.destinationY = mob.y;
                     return;
@@ -491,7 +492,7 @@ namespace MyGame
             
         }
 
-        private bool Attack(Person hero, char[,] room, Mob mob)
+        private bool Attack(Hero hero, Mob mob)
         {
             Random rand = new Random();
             //Проверка области атаки 2 ным циклом
@@ -500,11 +501,11 @@ namespace MyGame
                 for (int j = x - attackDistans; j <= x + attackDistans; j++)
                 {
                     //Проверка обьекта на скин героя
-                    if (i > 0 && i < room.GetLength(0))
+                    if (i > 0 && i < MapTool.World.GetLength(0))
                     {
-                        if (j > 0 && j < room.GetLength(1))
+                        if (j > 0 && j < MapTool.World.GetLength(1))
                         {
-                            if (room[i, j] == hero.skin && HasLineOfSight(hero, room))
+                            if (MapTool.World[i, j] == hero.skin && HasLineOfSight(hero))
                             {
                                 //Проверка КД
                                 int diceCheck = (rand.Next(1, 21));
@@ -519,7 +520,7 @@ namespace MyGame
                                 {
                                     int damage = rand.Next(lowDamage, highDamage + 1);
                                     GameStats.enemydamage = damage;
-                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, room, damage);
+                                    PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                     //Проверка крита
                                     if (diceCheck == 20)
@@ -565,7 +566,7 @@ namespace MyGame
         
             
         // Мобы со скоростью выше 1 могут тупить из-за точки назначения
-        private void Move(char[,] room, int destinationX,int destinationY)
+        private void Move( int destinationX,int destinationY)
         {
             int[] dx = { 0, 0, -1, 1 };
             int[] dy = { -1, 1, 0, 0 };
@@ -577,7 +578,7 @@ namespace MyGame
             {
                 int nx = x + dx[i];
                 int ny = y + dy[i];
-                if (room[ny, nx] == 'H')
+                if (MapTool.World[ny, nx] == 'H')
                 {
                     // Игрок прямо рядом - стоим на месте
                     return;
@@ -590,7 +591,7 @@ namespace MyGame
                 int ny = y + dy[i];
 
                 // Проверяем, что клетка в пределах карты и свободна
-                if (nx >= 0 && nx < room.GetLength(1) - 1 && ny >= 0 && ny < room.GetLength(0) - 1 && room[ny, nx] == '_')
+                if (nx >= 0 && nx < MapTool.World.GetLength(1) - 1 && ny >= 0 && ny < MapTool.World.GetLength(0) - 1 && MapTool.World[ny, nx] == '_')
                 {
                     int dist = Math.Abs(destinationX - nx) + Math.Abs(destinationY - ny);
                     if (dist < bestDist)
@@ -606,14 +607,14 @@ namespace MyGame
                 // Перемещаем моба в bestDir
                 int newX = x + dx[bestDir];
                 int newY = y + dy[bestDir];
-                room[newY, newX] = skin;
-                room[y, x] = '_';
+                MapTool.World[newY, newX] = skin;
+                MapTool.World[y, x] = '_';
                 x = newX;
                 y = newY;
             }
         }
 
-        public bool HasLineOfSight(in Person hero,in char[,] room)
+        public bool HasLineOfSight(in Hero hero)
         {
             if (hero.skin == '0')
                 return false;
@@ -621,7 +622,7 @@ namespace MyGame
             {
                 int stepX = Math.Sign(hero.x - x) ;
                 for (int _x = x + stepX; _x != hero.x; _x += stepX)
-                    if (room[y, _x] != '_')
+                    if (MapTool.World[y, _x] != '_')
                         return false;
                 return true;
             }
@@ -629,21 +630,21 @@ namespace MyGame
             {
                 int stepY = Math.Sign(hero.y - y);
                 for (int _y = y + stepY; _y != hero.y; _y += stepY)
-                    if (room[_y, x] != '_')
+                    if (MapTool.World[_y, x] != '_')
                         return false;
                 return true;
             }
             return false; // не на одной линии – нет прямой видимости
         }
 
-        public void AI(Mob mob, Person hero, char[,] room)
+        public void AI(Mob mob, Hero hero, char[,] room)
         {
             Random random = new Random();
             
             //Проверка на смерть моба
             if (HP <= 0)
             {
-                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero, room);
+                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
                 if (HP <= 0)
                 {
                     Death(hero, room);
@@ -651,14 +652,14 @@ namespace MyGame
                     return;
                 }
             }
-            bool Checkhit = Attack(hero, room, mob);
-            if (!Checkhit && HasLineOfSight(hero, room))
+            bool Checkhit = Attack(hero, mob);
+            if (!Checkhit && HasLineOfSight(hero))
             {
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
                 for (int step = 0; step < mob.moveDistans; step++)
                 {
-                    Move(room, mob.destinationX, mob.destinationY);
+                    Move(mob.destinationX, mob.destinationY);
                 }
                 return;
             }
@@ -679,10 +680,51 @@ namespace MyGame
                 //}
                 for (int step = 0; step < mob.moveDistans; step++)
                 {
-                    Move(room, mob.destinationX, mob.destinationY);
+                    Move(mob.destinationX, mob.destinationY);
                 }
             }
 
+        }
+
+        public static void RoundMob(Hero hero)
+        {
+            List<int> MobInVisible = new List<int>();
+            for (int i = hero.y - 5; i <= hero.y + 5; i++)
+            {
+
+                for (int j = hero.x - 5; j <= hero.x + 5; j++)
+                {
+                    for (int k = 0; k < listSkin.Length; k++)
+                    {
+                        if (MapTool.World[i, j] == listSkin[k])
+                            for (int l = 0; l < list.Count; l++)
+                            {
+                                if (list[l].y == i && list[l].x == j)
+                                {
+                                    MobInVisible.Add(l);
+
+                                }
+                            }
+                    }
+
+                }
+
+            }
+
+            for (int i = 0; i < MobInVisible.Count; i++)
+            {
+                list[MobInVisible[i]].AI(list[MobInVisible[i]], hero, MapTool.World);
+
+            }
+            for (int i = 0; i < MobInVisible.Count; i++)
+            {
+                if (list[MobInVisible[i]].HP <= 0)
+                {
+                    list.RemoveAt(MobInVisible[i]);
+                    break;
+                }
+
+            }
         }
 
     }

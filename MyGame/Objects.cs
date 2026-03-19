@@ -5,28 +5,7 @@ using System.Xml.Linq;
 namespace MyGame
 {
 
-    internal class Person
-    {
-
-        public string Name;
-        public int HP;
-        public int HPmax;
-        public int x;
-        public int y;
-        public int lowDamage;
-        public int BreakthroughArmor;
-        public int CritChance;
-        public int highDamage;
-        public int armorClass;
-        public int EXP;
-        public char skin;
-        public int moveDistans;
-        public int attackDistans;
-        public bool[] Trophy;
-        public string[] Passive;
-        public int BadLuck;
-        public int FailChance;
-    }
+    
 
 
     internal class GameStats
@@ -130,7 +109,7 @@ namespace MyGame
 
     internal class PersonList
     {
-        public Person hero = new Person()
+        public Hero hero = new Hero()
         {
             Name = "Hero",
             lowDamage = 2,
@@ -149,6 +128,7 @@ namespace MyGame
             BadLuck = 1,
             FailChance = 10
         };
+
     }
 
 

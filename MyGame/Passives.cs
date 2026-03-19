@@ -137,7 +137,7 @@ namespace MyGame
             },
 
         };
-        static string[] AddPassive(Person hero, string newPassive)
+        static string[] AddPassive(Hero hero, string newPassive)
         {
             // Проверяем, есть ли уже такая пассивка
             for (int i = 0; i < hero.Passive.Length; i++)
@@ -176,7 +176,7 @@ namespace MyGame
                 return Checked;
         }
 
-        public List<Passives> CheckPassive(Person hero, Triggers Condition)
+        public List<Passives> CheckPassive(Hero hero, Triggers Condition)
         {
             List<Passives> Checked = new List<Passives>();
             for (int i = 0; i < hero.Passive.Length; i++)
@@ -192,7 +192,7 @@ namespace MyGame
             return Checked;
         }
 
-        public static void IsTriggeredHero(Triggers Trigger, Mob mob, Person hero, int damage = 0)
+        public static void IsTriggeredHero(Triggers Trigger, Mob mob, Hero hero, int damage = 0)
         {
                 if (hero?.Passive == null)
                     return;
@@ -223,7 +223,7 @@ namespace MyGame
                 }
             }
 
-        public static void IsTriggered(Triggers Trigger, Mob mob, Person hero, in char[,] room, int damage = 0)
+        public static void IsTriggered(Triggers Trigger, Mob mob, Hero hero, int damage = 0)
         {
                 if (mob?.Passive == null)
                     return;
@@ -240,7 +240,7 @@ namespace MyGame
                         case Triggers.OnDeath:
                         if (OnDeathActivated == false)
                         {
-                            OnDeathActivation(mob, hero, room);
+                            OnDeathActivation(mob, hero);
                             OnDeathActivated = true;
                         }
                             break;
@@ -264,9 +264,9 @@ namespace MyGame
 
         }
 
-        static void OnDeathActivation(Mob mob, Person Hero, in char[,] room)
+        static void OnDeathActivation(Mob mob, Hero Hero)
         {
-            bool near = mob.HasLineOfSight(Hero, room);
+            bool near = mob.HasLineOfSight(Hero);
             Random rand = new Random();
             for (int i = 0; i < mob.Passive.Length; i++)
             {
@@ -329,7 +329,7 @@ namespace MyGame
 
         }
         //Активация пассивки при попадании
-        static void OnHitActivation(Mob mob, Person hero, ref int damage)
+        static void OnHitActivation(Mob mob, Hero hero, ref int damage)
         {
             Random rand = new Random();
             bool stop = false;
@@ -388,7 +388,7 @@ namespace MyGame
 
         }
 
-        static void OnDamageGainActivation(Mob mob, Person hero, ref int damage)
+        static void OnDamageGainActivation(Mob mob, Hero hero, ref int damage)
         {
             Random rand = new Random();
             for (int i = 0; i < mob.Passive.Length; i++)
@@ -426,7 +426,7 @@ namespace MyGame
             }
 
         }
-        static void OnDamageGainHeroActivation(Mob mob, Person hero, ref int damage)
+        static void OnDamageGainHeroActivation(Mob mob, Hero hero, ref int damage)
         {
             
             for (int i = 0; i < hero.Passive.Length; i++)
@@ -443,7 +443,7 @@ namespace MyGame
             }
 
         }
-        static void OnHitHeroActivation(Mob mob, Person hero, ref int damage)
+        static void OnHitHeroActivation(Mob mob, Hero hero, ref int damage)
         {
             
             for (int i = 0; i < hero.Passive.Length; i++)
