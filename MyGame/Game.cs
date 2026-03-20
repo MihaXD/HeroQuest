@@ -82,13 +82,11 @@ namespace MyGame
         public static void GameRun()
         {
 
-            PersonList list = new PersonList();
-
             GameStats.ResetGameStats();
 
             Cost.ResetCost();
 
-            Hero hero = list.hero;
+            Hero hero = Hero.list[0];
 
             MapTool.WorldBase(hero);
 
@@ -122,50 +120,18 @@ namespace MyGame
                     if (key == KeyBinds.Up)
                     {
                         hero.Move(hero.x, hero.y - 1);
-                        if (hero.skin != 'H')
-                        {
-                            if (Random.Next(1, 21) < hero.FailChance)
-                            {
-                                hero.skin = 'H';
-                                MapTool.World[hero.y, hero.x] = hero.skin;
-                            }
-                        }
                     }
                     else if (key == KeyBinds.Down)
                     {
                         hero.Move(hero.x, hero.y + 1);
-                        if (hero.skin != 'H')
-                        {
-                            if (Random.Next(1, 21) < hero.FailChance)
-                            {
-                                hero.skin = 'H';
-                                MapTool.World[hero.y, hero.x] = hero.skin;
-                            }
-                        }
                     }
                     else if (key == KeyBinds.Left)
                     {
                         hero.Move(hero.x - 1, hero.y);
-                        if (hero.skin != 'H')
-                        {
-                            if (Random.Next(1, 21) < hero.FailChance)
-                            {
-                                hero.skin = 'H';
-                                MapTool.World[hero.y, hero.x] = hero.skin;
-                            }
-                        }
                     }
                     else if (key == KeyBinds.Right)
                     {
                         hero.Move(hero.x + 1, hero.y);
-                        if (hero.skin != 'H')
-                        {
-                            if (Random.Next(1, 21) < hero.FailChance)
-                            {
-                                hero.skin = 'H';
-                                MapTool.World[hero.y, hero.x] = hero.skin;
-                            }
-                        }
                     }
                     else if (key == KeyBinds.Attack)
                     {
@@ -176,7 +142,7 @@ namespace MyGame
                             MapTool.World[hero.y, hero.x] = hero.skin;
                         }
                     }
-                    else if (key == KeyBinds.Stels)
+                    else if (key == KeyBinds.Stealth)
                     {
                         hero.Stealth();
                     }

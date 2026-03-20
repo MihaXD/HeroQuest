@@ -1,32 +1,40 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MyGame
 {
-    internal class Hero
+    internal class Hero : Person
     {
         static Random Random = new Random();
 
-        public string Name;
-        public int HP;
         public int HPmax;
-        public int x;
-        public int y;
-        public int lowDamage;
-        public int BreakthroughArmor;
-        public int CritChance;
-        public int highDamage;
-        public int armorClass;
         public int EXP;
-        public char skin;
-        public int moveDistans;
-        public int attackDistans;
-        public string[] Passive;
         public int BadLuck;
         public int FailChance;
+        public int BreakthroughArmor;
+        public int CritChance;
+
+        public static List<Hero> list = new List<Hero>()
+        {
+            new Hero()
+            {
+                Name = "Hero",
+                lowDamage = 2,
+                highDamage = 4,
+                armorClass = 7,
+                CritChance = -1,
+                BreakthroughArmor = -1,
+                HP = 15,
+                HPmax = 15,
+                skin = 'H',
+                EXP = 25,
+                moveDistans = 1,
+                attackDistans = 1,
+                Passive = new string[] { "" },
+                BadLuck = 1,
+                FailChance = 10
+            }
+        };
 
         public void Move(int x, int y)
         {
@@ -37,6 +45,7 @@ namespace MyGame
                 this.x = x;
                 this.y = y;
             }
+            FailStealth();
         }
         public void Stealth()
         {
@@ -51,6 +60,19 @@ namespace MyGame
             MapTool.World[y, x] = skin;
             return;
         }
+
+        private void FailStealth()
+        {
+            if (skin != 'H')
+            {
+                if (Random.Next(1, 21) < FailChance)
+                {
+                    skin = 'H';
+                    MapTool.World[y, x] = skin;
+                }
+            }
+        }
+
         //Алгоритм битв
         public static void FightMob(Hero hero)
         {

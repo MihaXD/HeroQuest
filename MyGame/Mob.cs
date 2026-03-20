@@ -22,23 +22,12 @@ namespace MyGame
         Mage = 14,
         Lex = 15,
     }
-    internal class Mob
+    internal class Mob : Person
     {
 
-        public string Name;
-        public int HP;
-        public int x;
-        public int y;
-        public int lowDamage;
-        public int highDamage;
-        public int armorClass;
-        public char skin;
-        private int moveDistans;
-        private int attackDistans;
         public int EXPmin;
         public int EXPmax;
         private int tier;
-        public string[] Passive;
         private int destinationX;
         private int destinationY;
         public static char[] listSkin = new char[] { 'S', 'Z', 'A', 'V', 'r', 'T', 'b', 's', 'C', 'G', 'B', 'F', 'h', 'D', 'M', 'L' };

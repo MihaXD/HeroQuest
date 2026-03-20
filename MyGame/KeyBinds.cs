@@ -15,7 +15,7 @@ namespace MyGame
         public static ConsoleKey Attack = ConsoleKey.E;
         public static ConsoleKey Pause = ConsoleKey.Escape;
         public static ConsoleKey Ok = ConsoleKey.Enter;
-        public static ConsoleKey Stels = ConsoleKey.Q;
+        public static ConsoleKey Stealth = ConsoleKey.Q;
 
         public static void SetupBinds()
         {
@@ -102,12 +102,12 @@ namespace MyGame
                 {
                     Console.BackgroundColor = ConsoleColor.White;
                     Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine($"\t Stels: {Stels} \v");
+                    Console.WriteLine($"\t Stealth: {Stealth} \v");
                     Console.ResetColor();
                 }
                 else
                 {
-                    Console.WriteLine($"\t Stels: {Stels} \v");
+                    Console.WriteLine($"\t Stealth: {Stealth} \v");
                 }
 
                 if (choiceY == 7)
@@ -169,7 +169,7 @@ namespace MyGame
                             Attack = Console.ReadKey().Key;
                             break;
                         case 6:
-                            Stels = Console.ReadKey().Key;
+                            Stealth = Console.ReadKey().Key;
                             break;
                         case 7:
                             Pause = Console.ReadKey().Key;
