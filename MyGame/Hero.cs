@@ -5,7 +5,7 @@ namespace MyGame
 {
     internal class Hero : Person
     {
-        static Random Random = new Random();
+        readonly static Random Random = new Random();
 
         public int HPmax;
         public int EXP;
@@ -22,8 +22,8 @@ namespace MyGame
                 lowDamage = 2,
                 highDamage = 4,
                 armorClass = 7,
-                CritChance = -1,
-                BreakthroughArmor = -1,
+                CritChance = 0,
+                BreakthroughArmor = -2,
                 HP = 15,
                 HPmax = 15,
                 skin = 'H',
@@ -35,6 +35,24 @@ namespace MyGame
                 FailChance = 10
             }
         };
+
+        public void Reset()
+        {
+            lowDamage = 2;
+            highDamage = 4;
+            armorClass = 7;
+            CritChance = 0;
+            BreakthroughArmor = -2;
+            HP = 15;
+            HPmax = 15;
+            skin = 'H';
+            EXP = 25;
+            moveDistans = 1;
+            attackDistans = 1;
+            Passive = new string[] { "" };
+            BadLuck = 1;
+            FailChance = 10;
+        }
 
         public void Move(int x, int y)
         {
@@ -93,9 +111,9 @@ namespace MyGame
                     for (int k = 0; k < Mob.listSkin.Length; k++)
                     {
                         if (MapTool.World[i, j] == Mob.listSkin[k])
-                            for (int l = 0; l < Mob.list.Count; l++)
+                            for (int l = 0; l < Mob.listOfCurentMobs.Count; l++)
                             {
-                                if (Mob.list[l].y == i && Mob.list[l].x == j)
+                                if (Mob.listOfCurentMobs[l].y == i && Mob.listOfCurentMobs[l].x == j)
                                 {
                                     index = l;
                                     isMob = true;
@@ -112,18 +130,18 @@ namespace MyGame
                             GameStats.yourdamage = damage;
                             hero.HP -= damage / 2;
                         }
-                        else if ((d20 + hero.BreakthroughArmor) >= Mob.list[index].armorClass)
+                        else if ((d20 + hero.BreakthroughArmor) >= Mob.listOfCurentMobs[index].armorClass)
                         {
-                            PassiveList.IsTriggeredHero(Triggers.OnHitHero, Mob.list[index], hero, damage);
+                            PassiveList.IsTriggeredHero(Triggers.OnHitHero, Mob.listOfCurentMobs[index], hero, damage);
                             GameStats.yourdamage = damage;
-                            PassiveList.IsTriggered(Triggers.OnDamageGain, Mob.list[index], hero, damage);
+                            PassiveList.IsTriggered(Triggers.OnDamageGain, Mob.listOfCurentMobs[index], hero, damage);
                             if (d20 >= 20 - hero.CritChance - HiddenCrit)
                             {
-                                Mob.list[index].HP -= damage * 2;
+                                Mob.listOfCurentMobs[index].HP -= damage * 2;
                             }
                             else
                             {
-                                Mob.list[index].HP -= damage;
+                                Mob.listOfCurentMobs[index].HP -= damage;
                             }
                         }
                         return;

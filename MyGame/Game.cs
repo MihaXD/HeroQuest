@@ -7,7 +7,7 @@ namespace MyGame
     internal class Game
     {
 
-        static Random Random = new Random();
+        readonly static Random Random = new Random();
 
         static List<int> GetMobIsVisibleList(Hero hero)
         {
@@ -21,9 +21,9 @@ namespace MyGame
                     for (int k = 0; k < Mob.listSkin.Length; k++)
                     {
                         if (MapTool.World[i, j] == Mob.listSkin[k])
-                            for (int l = 0; l < Mob.list.Count; l++)
+                            for (int l = 0; l < Mob.listOfCurentMobs.Count; l++)
                             {
-                                if (Mob.list[l].y == i && Mob.list[l].x == j)
+                                if (Mob.listOfCurentMobs[l].y == i && Mob.listOfCurentMobs[l].x == j)
                                 {
                                     MobIsVisible.Add(l);
 
@@ -46,13 +46,13 @@ namespace MyGame
             //Отрисовка HUD с включенным дебаг модом
             if (Program.debugingMode)
             {
-                Console.WriteLine($"  Hero \t\t\t\t  {Mob.list[mobIsVisible[0]].Name} \v");
-                Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {Mob.list[mobIsVisible[0]].HP}");
+                Console.WriteLine($"  Hero \t\t\t\t  {Mob.listOfCurentMobs[mobIsVisible[0]].Name} \v");
+                Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {Mob.listOfCurentMobs[mobIsVisible[0]].HP}");
                 Console.WriteLine($" MAX HP: {hero.HPmax}");
-                Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage} \t\t\t Damage: {Mob.list[mobIsVisible[0]].lowDamage}-{Mob.list[mobIsVisible[0]].highDamage} ");
-                Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.list[mobIsVisible[0]].armorClass}");
-                Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.list[mobIsVisible[0]].skin}");
-                Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.list[mobIsVisible[0]].y} X: {Mob.list[mobIsVisible[0]].x} \v");
+                Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage} \t\t\t Damage: {Mob.listOfCurentMobs[mobIsVisible[0]].lowDamage}-{Mob.listOfCurentMobs[mobIsVisible[0]].highDamage} ");
+                Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.listOfCurentMobs[mobIsVisible[0]].armorClass}");
+                Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.listOfCurentMobs[mobIsVisible[0]].skin}");
+                Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.listOfCurentMobs[mobIsVisible[0]].y} X: {Mob.listOfCurentMobs[mobIsVisible[0]].x} \v");
                 Console.WriteLine($" Coin: {hero.EXP}");
                 Console.WriteLine($" Kills: {GameStats.killMob}");
                 Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
@@ -70,23 +70,22 @@ namespace MyGame
             //Отрисовка HUD с выключенным дебаг модом
             else
             {
-                Console.WriteLine($"  Hero\t\t  {Mob.list[mobIsVisible[0]].Name} \v");
-                Console.WriteLine($" HP: {hero.HP}\t\t HP: {Mob.list[mobIsVisible[0]].HP}");
-                Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage}");
-                Console.WriteLine($" Armor class: {hero.armorClass}");
-                Console.WriteLine($" Coin: {hero.EXP}");
-                Console.WriteLine($" Kills: {GameStats.killMob}");
+                Console.WriteLine($"  Hero");
+                Console.WriteLine($" HP: {hero.HP}");
+                Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
+                Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
             }
         }
 
         public static void GameRun()
         {
-
             GameStats.ResetGameStats();
 
             Cost.ResetCost();
 
             Hero hero = Hero.list[0];
+
+            hero.Reset();
 
             MapTool.WorldBase(hero);
 
@@ -99,11 +98,11 @@ namespace MyGame
                 {
 
 
-                    if (Mob.list.Count == 0)
+                    if (Mob.listOfCurentMobs.Count == 0)
                         break;
                     if (hero.HP <= 0)
                     {
-                        Mob.list.Clear();
+                        Mob.listOfCurentMobs.Clear();
                         break;
                     }
                     if (GameStats.win)

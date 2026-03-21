@@ -32,9 +32,9 @@ namespace MyGame
         private int destinationY;
         public static char[] listSkin = new char[] { 'S', 'Z', 'A', 'V', 'r', 'T', 'b', 's', 'C', 'G', 'B', 'F', 'h', 'D', 'M', 'L' };
 
-        public static List<Mob> list = new List<Mob>();
+        public static List<Mob> listOfCurentMobs = new List<Mob>();
 
-        private static Random random = new Random();
+        readonly static Random random = new Random();
 
         private Mob List(MobID ID)
         {
@@ -301,8 +301,8 @@ namespace MyGame
                         Name = "L .E. X.",
                         HP = 100,
                         armorClass = 15,
-                        lowDamage = 1,
-                        highDamage = 25,
+                        lowDamage = 10,
+                        highDamage = 50,
                         skin = 'L',
                         moveDistans = 1,
                         attackDistans = 3,
@@ -431,8 +431,6 @@ namespace MyGame
         {
 
             //Рандомим моба
-            //Проверка на босса
-
             if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true)
                 mob = new Mob().List(MobID.Lex);
             else if (GameStats.killMob % 25 == 0 && GameStats.killMob >= 50)
@@ -454,15 +452,6 @@ namespace MyGame
                 mob = moblist[spawn];
             }
 
-            //if (spawn >= 40 && spawn < 70)
-            //    mob = List(MobID.archer);
-            //else if (spawn >= 70 && spawn < 100)
-            //    mob = List(MobID.zombie);
-            //else if (spawn == 100)
-            //    mob = List(MobID.vampyr);
-            //else
-            //    mob = List(MobID.skelet);
-            //}
             //Респавн моба
             while (true)
             {
@@ -686,9 +675,9 @@ namespace MyGame
                     for (int k = 0; k < listSkin.Length; k++)
                     {
                         if (MapTool.World[i, j] == listSkin[k])
-                            for (int l = 0; l < list.Count; l++)
+                            for (int l = 0; l < listOfCurentMobs.Count; l++)
                             {
-                                if (list[l].y == i && list[l].x == j)
+                                if (listOfCurentMobs[l].y == i && listOfCurentMobs[l].x == j)
                                 {
                                     MobIsVisible.Add(l);
 
@@ -700,16 +689,16 @@ namespace MyGame
 
             }
 
-            for (int i = 0; i < MobIsVisible.Count; i++)
+            for (int i = 0; i < listOfCurentMobs.Count; i++)
             {
-                list[MobIsVisible[i]].AI(list[MobIsVisible[i]], hero, MapTool.World);
+                listOfCurentMobs[i].AI(listOfCurentMobs[i], hero, MapTool.World);
 
             }
             for (int i = 0; i < MobIsVisible.Count; i++)
             {
-                if (list[MobIsVisible[i]].HP <= 0)
+                if (listOfCurentMobs[MobIsVisible[i]].HP <= 0)
                 {
-                    list.RemoveAt(MobIsVisible[i]);
+                    listOfCurentMobs.RemoveAt(MobIsVisible[i]);
                     break;
                 }
 

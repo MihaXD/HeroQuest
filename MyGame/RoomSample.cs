@@ -652,7 +652,7 @@ namespace MyGame
                     {
                         Mob mob = new Mob();
                         mob.Spawn(out mob, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);
-                        Mob.list.Add(mob);
+                        Mob.listOfCurentMobs.Add(mob);
                     }
       
                 }
