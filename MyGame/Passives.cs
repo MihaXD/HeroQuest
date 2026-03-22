@@ -7,23 +7,24 @@ using System.Threading.Tasks;
 
 namespace MyGame
 {
-    public enum Triggers
+    public enum Triggers  //здесь все триггеры, определяющие, что будет вызывать срабатывание пассивок
+        //в будущем будут заменены ивентами
     {
-        OnHit,
-        OnDamageGain,
-        OnDeath,
-        OnHitHero,
-        OnDamageGainHero
+        OnHit, //при попадании моба по кому-нибудь
+        OnDamageGain, //при получении дамага мобом
+        OnDeath, // при смерти моба
+        OnHitHero, //при попадании гг
+        OnDamageGainHero //при получении дамага ггг
     }
 
-    public class Passives
+    public class Passives // в пассивках хранится название и триггер
     {
         public string Name;
         public Triggers Conditions;
     }
     internal class PassiveList
     {
-        public Passives[] Ability = new Passives[]
+        public Passives[] Ability = new Passives[] // просто список ВСЕХ пассивок
         {
              new Passives()
              {
@@ -137,7 +138,7 @@ namespace MyGame
             },
 
         };
-        static string[] AddPassive(Hero hero, string newPassive)
+        static string[] AddPassive(Hero hero, string newPassive) //метод для добавления пассивок герою
         {
             // Проверяем, есть ли уже такая пассивка
             for (int i = 0; i < hero.Passive.Length; i++)
@@ -160,23 +161,23 @@ namespace MyGame
 
             return result;
         }
-        public List<Passives> CheckPassive(Mob mob, Triggers Condition)
+        public List<Passives> CheckPassive(Mob mob, Triggers Condition) //чеккер пассивок у мобов
         {
             List <Passives> Checked = new List<Passives> (); 
             for (int i = 0; i < mob.Passive.Length; i++)
             {
-                string name = mob.Passive[i];
-                foreach (Passives Passive in Ability)
+                string name = mob.Passive[i]; //берет название пассивки
+                foreach (Passives Passive in Ability) //ищет по имени эту пассивку в базе данных
                 {
                     if (Passive.Name == name)
                         if (Condition == Passive.Conditions)
-                            Checked.Add (Passive);
+                            Checked.Add (Passive); //если она найдена и ее триггер соответсвует сработанному, он добавляется в список
                 }
             }
-                return Checked;
+                return Checked; // итоговый список
         }
 
-        public List<Passives> CheckPassive(Hero hero, Triggers Condition)
+        public List<Passives> CheckPassive(Hero hero, Triggers Condition) // то же самое, но для гг
         {
             List<Passives> Checked = new List<Passives>();
             for (int i = 0; i < hero.Passive.Length; i++)
@@ -192,7 +193,8 @@ namespace MyGame
             return Checked;
         }
 
-        public static void IsTriggeredHero(Triggers Trigger, Mob mob, Hero hero, int damage = 0)
+        public static void IsTriggeredHero(Triggers Trigger, Mob mob, Hero hero, int damage = 0) 
+            // этот алгоритм активирует все методы, соответвующие триггеру, которые и будут активировать пассивки
         {
                 if (hero?.Passive == null)
                     return;
@@ -201,6 +203,9 @@ namespace MyGame
                 bool OnHitActivated, OnDamageActivated;
                 OnHitActivated = false;
                 OnDamageActivated = false;
+            //мы должны добавить эти две булевые переменные, чтобы у нас не было бесконечной активации...
+            //...из-за того что и тут, и в методе активации у нас список пассивок прогоняется с нуля...
+            //говоря короче, этот метод сигнализирует методам, что их триггер сработал, делая это строго один раз за триггер одного типа
                 foreach (Passives p in passives)
                 {
                     switch (p.Conditions)
@@ -223,7 +228,7 @@ namespace MyGame
                 }
             }
 
-        public static void IsTriggered(Triggers Trigger, Mob mob, Hero hero, int damage = 0)
+        public static void IsTriggered(Triggers Trigger, Mob mob, Hero hero, int damage = 0) //тот же метод, но для мобов
         {
                 if (mob?.Passive == null)
                     return;
@@ -264,7 +269,7 @@ namespace MyGame
 
         }
 
-        static void OnDeathActivation(Mob mob, Hero Hero)
+        static void OnDeathActivation(Mob mob, Hero Hero) //активация при смерти моба
         {
             bool near = Mob.HasLineOfSight(mob, Hero);
             Random rand = new Random();
@@ -388,7 +393,7 @@ namespace MyGame
 
         }
 
-        static void OnDamageGainActivation(Mob mob, Hero hero, ref int damage)
+        static void OnDamageGainActivation(Mob mob, Hero hero, ref int damage) //при получении урона
         {
             Random rand = new Random();
             for (int i = 0; i < mob.Passive.Length; i++)
@@ -426,7 +431,7 @@ namespace MyGame
             }
 
         }
-        static void OnDamageGainHeroActivation(Mob mob, Hero hero, ref int damage)
+        static void OnDamageGainHeroActivation(Mob mob, Hero hero, ref int damage) //при получении урона гг
         {
             
             for (int i = 0; i < hero.Passive.Length; i++)
@@ -443,7 +448,7 @@ namespace MyGame
             }
 
         }
-        static void OnHitHeroActivation(Mob mob, Hero hero, ref int damage)
+        static void OnHitHeroActivation(Mob mob, Hero hero, ref int damage) //при попадании гг
         {
             
             for (int i = 0; i < hero.Passive.Length; i++)
