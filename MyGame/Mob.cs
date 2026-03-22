@@ -30,6 +30,12 @@ namespace MyGame
         private int tier;
         private int destinationX;
         private int destinationY;
+        // Структура для BFS
+        struct Point // буквально точка
+        {
+            public int X, Y;
+            public Point(int x, int y) { X = x; Y = y; } //входящие х и у, указанные в скобках, становятся х и у нашей точки
+        }
         public static char[] listSkin = new char[] { 'S', 'Z', 'A', 'V', 'r', 'T', 'b', 's', 'C', 'G', 'B', 'F', 'h', 'D', 'M', 'L' };
 
         public static List<Mob> listOfCurentMobs = new List<Mob>();
@@ -483,7 +489,7 @@ namespace MyGame
                     {
                         if (j > 0 && j < MapTool.World.GetLength(1))
                         {
-                            if (MapTool.World[i, j] == hero.skin && HasLineOfSight(hero))
+                            if (MapTool.World[i, j] == hero.skin && HasLineOfSight(mob, hero))
                             {
                                 //Проверка КД
                                 int diceCheck = (random.Next(1, 21));
@@ -540,82 +546,222 @@ namespace MyGame
             return false;
         }
 
+        // ============= НОВАЯ ЛОГИКА ДВИЖЕНИЯ С BFS =============
 
-
-
-        // Мобы со скоростью выше 1 могут тупить из-за точки назначения
-        private void Move(int destinationX, int destinationY)
+        /// <summary>
+        /// Волновой алгоритм поиска пути (BFS)
+        /// </summary>
+        static List<Point> FindPath( int startX, int startY, int targetX, int targetY)
         {
+            // Просто фиксируем  размерности нашей карты
+            int height = MapTool.World.GetLength(0);
+            int width = MapTool.World.GetLength(1);
+            // Хз че и зачем
+            int[,] dist = new int[height, width];
+            Point[,] prev = new Point[height, width];
+
+            // ВАЖНО: Инициализируем dist значением -1 Здесь короче весь массив заполняется -1, чтобы понимать, что мы эти клетки не посещали
+            for (int i = 0; i < height; i++)
+            {
+                for (int j = 0; j < width; j++)
+                {
+                    dist[i, j] = -1;
+                }
+            }
+            // Очередь - это как список, но в котором у нас первый извлеченный элемент - это первый добавленный. Как реальная очередь
+            Queue<Point> queue = new Queue<Point>();
+            queue.Enqueue(new Point(startX, startY));
+            // отмечаем точку, где моб сейчас, как 0 (т.е. нам нужно сделать 0 шагов, чтобы оказаться на ней, поэтому дистанция до нее 0)
+            dist[startY, startX] = 0;
+            // направления: вниз, вверх, влево, вправо
             int[] dx = { 0, 0, -1, 1 };
             int[] dy = { -1, 1, 0, 0 };
 
-            int bestDist = int.MaxValue;
-            int bestDir = -1;
-
-            for (int i = 0; i < 4; i++)
+            while (queue.Count > 0) // пока у нас еще остались точки для обработки, ибо 0 - это наш старт
             {
-                int nx = x + dx[i];
-                int ny = y + dy[i];
-                if (MapTool.World[ny, nx] == 'H')
+                /*Визуализация:
+
+    text
+    Шаг 1: Обрабатываем старт(0,0)
+    Очередь: [(0, 0)]
+                    Достаем(0, 0), добавляем его соседей: (0, 1), (1, 0)
+    Очередь: [(0, 1), (1, 0)]
+
+    Шаг 2: Обрабатываем(0, 1)
+    Достаем(0, 1), добавляем его соседей: (0, 2), (1, 1)
+    Очередь: [(1, 0), (0, 2), (1, 1)]
+
+    Шаг 3: Обрабатываем(1, 0)
+    Достаем(1, 0), добавляем его соседей: (2, 0), (1, 1)(но(1, 1) уже в очереди)
+    Очередь: [(0, 2), (1, 1), (2, 0)]
+
+    Шаг 4: Обрабатываем(0, 2)
+    Достаем(0, 2), добавляем(1, 2)
+    Очередь: [(1, 1), (2, 0), (1, 2)]
+    Мы обрабатываем не одну линию, а волну: сначала все точки на расстоянии 1, потом на расстоянии 2, и т.д. */
+                // достали точку из очереди, чтобы ее использовать
+                Point current = queue.Dequeue();
+                // проверка на то, достигли ли мы искомой точки
+                if (current.X == targetX && current.Y == targetY)
+                    break;
+
+                for (int i = 0; i < 4; i++)
                 {
-                    // Игрок прямо рядом - стоим на месте
-                    return;
+                    //здесь очередная проверка всех четырех соседних клеток
+                    int nx = current.X + dx[i];
+                    int ny = current.Y + dy[i];
+                    // проверка на границы массива
+                    if (nx >= 0 && nx < width && ny >= 0 && ny < height)
+                    {
+                        //проверка на то, что по клетке можно ходить. Если на какой-то клетке гг, то оно идет к нему или типо того. Без условия про Н...
+                        //... при нахождении на одной линии с ГГ оно будет тупо ломаться и стоять
+                        bool isWalkable = MapTool.World[ny, nx] == '_' || (MapTool.World[ny, nx] == 'H');
+                        //проверка на то, можно ли пройти на клетку и то, посещена ли она. Ходить можно только если она -1
+                        if (isWalkable && dist[ny, nx] == -1)  // -1 = не посещена
+                        {
+                            //в дистанции мы храним то, сколько вообще надо пройти, чтобы попасть на текущую проверяемую клетку. Поэтому переходя на следующую,...
+                            //...мы увеличиваем дистанцию на 1. Т.е. у нас есть в памяти массив, похожий на карту, и мы в его элементах храним цифры, обозначающие...
+                            //...дистанцию от стартовой точки до них
+                            dist[ny, nx] = dist[current.Y, current.X] + 1;
+                            //т.к. мы переходим на следующую клетку, текущая становится предыдущей
+                            prev[ny, nx] = current;
+                            //здесь мы добавляем соседей в очередь, чтобы продолжить волну от них, но позже (см объяснение выше)
+                            queue.Enqueue(new Point(nx, ny));
+                        }
+                    }
                 }
             }
+            // найдя финальную точку, мы заканчиваем цикл и начинаем строить путь от финала, до старта благодаря записыванию prev...
+            //... (для каждой точки указано, из какой мы в нее попали, чтобы вернуться к старту)
 
-            for (int i = 0; i < 4; i++)
+            // Восстанавливаем путь
+            // лист с координатами точек, по которым проложена дорога от финала до старта
+            List<Point> path = new List<Point>();
+            if (dist[targetY, targetX] != -1)  // Если цель достижима
             {
-                int nx = x + dx[i];
-                int ny = y + dy[i];
-
-                // Проверяем, что клетка в пределах карты и свободна
-                if (nx >= 0 && nx < MapTool.World.GetLength(1) - 1 && ny >= 0 && ny < MapTool.World.GetLength(0) - 1 && MapTool.World[ny, nx] == '_')
+                // начинаем с точки, где находится наша финалка
+                Point current = new Point(targetX, targetY);
+                // пока наша проверяемая точка не является стартовой, ибо мы идем обратно от финалки к старту
+                while (!(current.X == startX && current.Y == startY))
                 {
-                    int dist = Math.Abs(destinationX - nx) + Math.Abs(destinationY - ny);
-                    if (dist < bestDist)
+                    //добавляем точку в путь, логично
+                    path.Add(current);
+                    // т.к. мы идем в обратную сторону, то следуующая наша точка - эта та, из которой мы попали в эту
+                    current = prev[current.Y, current.X];
+                }
+                //реверсим потому что как раз таки у нас путь идет от финалки к старту, а не наоборот
+                path.Reverse();
+            }
+
+            return path;
+        }
+
+        /// <summary>
+        /// Получение следующего шага по BFS пути
+        /// </summary>
+        static Point GetNextStep(Mob mob, int targetX, int targetY)
+        {
+            // Проверяем, не рядом ли герой (диагональ тоже считается). Если ГГ гдето тут, то моб его атакует
+            int[] checkDx = { -1, -1, 0, 1, 1, 1, 0, -1 };
+            int[] checkDy = { 0, -1, -1, -1, 0, 1, 1, 1 };
+            //Провекра на ГГ вокруг моба
+            for (int i = 0; i < 8; i++)
+            {
+                int nx = mob.x + checkDx[i];
+                int ny = mob.y + checkDy[i];
+                if (ny >= 0 && ny < MapTool.World.GetLength(0) && nx >= 0 && nx < MapTool.World.GetLength(1))
+                {
+                    if (MapTool.World[ny, nx] == 'H')
                     {
-                        bestDist = dist;
-                        bestDir = i;
+                        return new Point(mob.x, mob.y); // Стоим на месте, герой рядом
                     }
                 }
             }
 
-            if (bestDir != -1)
+            // Ищем путь до цели
+            List<Point> path = FindPath(mob.x, mob.y, targetX, targetY);
+            // Че? А, ну типо если путь есть, то мы делаем первый шаг по нему
+            if (path.Count > 0)
             {
-                // Перемещаем моба в bestDir
-                int newX = x + dx[bestDir];
-                int newY = y + dy[bestDir];
-                MapTool.World[newY, newX] = skin;
-                MapTool.World[y, x] = '_';
-                x = newX;
-                y = newY;
+                return path[0]; // Возвращаем первый шаг
             }
+
+            return new Point(mob.x, mob.y); // Путь не найден, стоим на месте
         }
 
-        public bool HasLineOfSight(in Hero hero)
+
+        // Мобы со скоростью выше 1 могут тупить из-за точки назначения
+        /// <summary>
+        /// Обновленная логика движения моба с BFS
+        /// </summary>
+        private void Move(Mob mob, Person hero, int destinationX, int destinationY)
         {
-            if (hero.skin == '0')
-                return false;
-            if (x == hero.x)
+            // 1. Обновляем destination
+            mob.destinationX = destinationX;
+            mob.destinationY = destinationY;
+
+            // Двигаемся на moveDistans шагов
+            for (int step = 0; step < mob.moveDistans; step++)
             {
-                int stepX = Math.Sign(hero.x - x);
-                for (int _x = x + stepX; _x != hero.x; _x += stepX)
-                    if (MapTool.World[y, _x] != '_')
-                        return false;
-                return true;
+                // Получаем следующий шаг по BFS
+                Point nextStep = GetNextStep(mob, mob.destinationX, mob.destinationY);
+
+                // Если нужно двигаться
+                if (nextStep.X != mob.x || nextStep.Y != mob.y)
+                {
+                    // Проверяем, свободна ли клетка
+                    if (MapTool.World[nextStep.Y, nextStep.X] == '_')
+                    {
+                        // Перемещаем моба
+                        MapTool.World[nextStep.Y, nextStep.X] = mob.skin;
+                        MapTool.World[mob.y, mob.x] = '_';
+                        mob.x = nextStep.X;
+                        mob.y = nextStep.Y;
+                    }
+                }
+                else
+                {
+                    break; // Не можем двигаться дальше
+                }
             }
-            else if (y == hero.y)
-            {
-                int stepY = Math.Sign(hero.y - y);
-                for (int _y = y + stepY; _y != hero.y; _y += stepY)
-                    if (MapTool.World[_y, x] != '_')
-                        return false;
-                return true;
-            }
-            return false; // не на одной линии – нет прямой видимости
         }
 
-        public void AI(Mob mob, Hero hero, char[,] room)
+        // Проверка прямой видимости (упрощенная)
+        public static bool HasLineOfSight(Mob mob, Person hero)
+        {
+            // Проверка диагонали
+            if ((Math.Abs(hero.x - mob.x) <= 1 && Math.Abs(hero.y - mob.y) <= 1) && hero.skin == 'H')
+                return true;
+
+            // По горизонтали
+            if (mob.y == hero.y && hero.skin == 'H')
+            {
+                int stepX = Math.Sign(hero.x - mob.x);
+                for (int x = mob.x + stepX; x != hero.x; x += stepX)
+                {
+                    if (MapTool.World[mob.y, x] != '_' && MapTool.World[mob.y, x] != mob.skin)
+                        return false;
+                }
+                return true;
+            }
+
+            // По вертикали
+            if (mob.x == hero.x && hero.skin == 'H')
+            {
+                int stepY = Math.Sign(hero.y - mob.y);
+                for (int y = mob.y + stepY; y != hero.y; y += stepY)
+                {
+                    if (MapTool.World[y, mob.x] != '_' && MapTool.World[y, mob.x] != mob.skin)
+                        return false;
+                }
+                return true;
+            }
+
+            return false;
+        }
+
+
+        public void AI(Mob mob, Hero hero)
         {
 
 
@@ -625,43 +771,36 @@ namespace MyGame
                 PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
                 if (HP <= 0)
                 {
-                    Death(hero, room);
+                    Death(hero, MapTool.World);
                     //Spawn(out mob, room);
                     return;
                 }
             }
             bool Checkhit = Attack(hero, mob);
-            if (!Checkhit && HasLineOfSight(hero))
+            if (!Checkhit && HasLineOfSight(mob, hero))
             {
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
-                for (int step = 0; step < mob.moveDistans; step++)
-                {
-                    Move(mob.destinationX, mob.destinationY);
-                }
+                Move(mob, hero, mob.destinationX, mob.destinationY);
                 return;
             }
             else if (!Checkhit)
             {
-                if (x == mob.destinationX && mob.y == destinationY)
+                if (x == mob.destinationX && y == mob.destinationY)
                 {
                     do
                     {
-                        mob.destinationX = random.Next(1, room.GetLength(1) - 1);
-                        mob.destinationY = random.Next(1, room.GetLength(0) - 1);
+                        mob.destinationX = random.Next(1, MapTool.World.GetLength(1) - 1);
+                        mob.destinationY = random.Next(1, MapTool.World.GetLength(0) - 1);
                     }
-                    while (room[mob.destinationY, mob.destinationX] == '#');
+                    while (MapTool.World[mob.destinationY, mob.destinationX] != '_');
                 }
                 //    mob.destinationX = random.Next(1, room.GetLength(1) - 2);
                 //    mob.destinationY = random.Next(1, room.GetLength(0) - 2);
                 //    Move(room, mob.destinationX, mob.destinationY);
                 //}
-                for (int step = 0; step < mob.moveDistans; step++)
-                {
-                    Move(mob.destinationX, mob.destinationY);
-                }
+                Move(mob, hero, mob.destinationX, mob.destinationY);
             }
-
         }
 
         public static void RoundMob(Hero hero)
@@ -691,7 +830,7 @@ namespace MyGame
 
             for (int i = 0; i < listOfCurentMobs.Count; i++)
             {
-                listOfCurentMobs[i].AI(listOfCurentMobs[i], hero, MapTool.World);
+                listOfCurentMobs[i].AI(listOfCurentMobs[i], hero);
 
             }
             for (int i = 0; i < MobIsVisible.Count; i++)

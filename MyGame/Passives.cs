@@ -266,7 +266,7 @@ namespace MyGame
 
         static void OnDeathActivation(Mob mob, Hero Hero)
         {
-            bool near = mob.HasLineOfSight(Hero);
+            bool near = Mob.HasLineOfSight(mob, Hero);
             Random rand = new Random();
             for (int i = 0; i < mob.Passive.Length; i++)
             {
