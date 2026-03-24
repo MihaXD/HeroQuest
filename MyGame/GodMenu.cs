@@ -2,7 +2,7 @@
 
 namespace MyGame
 {
-    internal class GodMenu
+    internal class GodMenu : UI
     {
         private static bool endlessMoney = false;
         private static bool GodMode = false;
@@ -15,90 +15,17 @@ namespace MyGame
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("\v\v\t\t God Menu \v");
-                Console.WriteLine($"\t Total kills: {GameManager.killMob} \v");
-                if (!endlessMoney)
-                {
-                    if (choice == 0)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t Endless money: Off \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine("\t Endless money: Off \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 0)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t Endless money: On \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine("\t Endless money: On \v");
-                    }
-                }
+                Label("God Menu");
 
-                if (!GodMode)
-                {
-                    if (choice == 1)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t God Mode: Off \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine("\t God Mode: Off \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 1)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t God Mode: On \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine("\t God Mode: On \v");
-                    }
-                }
+                Print($"Total kills: {GameManager.killMob}");
 
-                if (choice == 2)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Suicide \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Suicide \v");
-                }
+                ButtonOnOff(0, choice, "Endless money", endlessMoney);
 
-                if (choice == 3)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Back \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Back \v");
-                }
+                ButtonOnOff(1, choice, "God Mode", GodMode);
 
+                Button(2, choice, "Suicide");
+
+                Button(3, choice, "Back")
 
                 var key = Console.ReadKey().Key;
 

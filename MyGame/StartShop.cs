@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MyGame
 {
-    internal class StartShop
+    internal class StartShop : UI
     {
         public static void CreatePerson(Hero hero)
         {
