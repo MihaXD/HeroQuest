@@ -2,7 +2,7 @@
 
 namespace MyGame
 {
-    internal class GameMenu
+    internal class GameMenu : UI
     {
         public static void Menu(Hero hero)
         {
@@ -10,46 +10,18 @@ namespace MyGame
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("\v\v\t\t Pause \v");
-                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
-                if (choice == 0)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Upgrade \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Upgrade \v");
-                }
 
-                if (choice == 1)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Back \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Back \v");
-                }
+                Label("Pause");
+
+                PrintStats("Total kills", GameManager.killMob);
+
+                Button(0, choice, "Upgrade");
+
+                Button(1, choice, "Back");
 
                 if (Program.debugingMode)
                 {
-
-                    if (choice == 2)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t God Menu \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine("\t God Menu \v");
-                    }
+                    Button(3, choice, "God Menu");
                 }
                 var key = Console.ReadKey().Key;
 
@@ -101,234 +73,28 @@ namespace MyGame
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("\v\v\t\t Upgrade \v");
-                Console.WriteLine($"\v\t Coin = {hero.Money} \v");
-                if (choice == 0)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 2} Coin: -{Cost.UpgradeDamage} \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine($"\t Upgrade damage: {hero.highDamage + 2} Coin: -{Cost.UpgradeDamage} \v");
-                }
 
-                if (hero.CritChance == 10)
-                {
-                    if (choice == 1)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Chance: MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Crit. Chance: MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 1)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{Cost.UpgradeCritChance} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Crit. Chance: {(hero.CritChance + 1)} Coin: -{Cost.UpgradeCritChance} \v");
-                    }
-                }
+                Label("Upgrade");
 
-                if (hero.BreakthroughArmor == 7)
-                {
-                    if (choice == 2)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Breakthrough Armor: MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Breakthrough Armor: MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 2)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Breakthrough Armor: {hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor} \v");
-                    }
-                }
+                PrintStats("Coin", hero.EXP);
 
-                if (hero.armorClass == 16)
-                {
-                    if (choice == 3)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Armor class: MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Armor class: MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 3)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Armor class: {hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass} \v");
-                    }
-                }
+                Button(0,choice, $"Upgrade damage: {hero.highDamage + 2} Coin: -{Cost.UpgradeDamage}");
 
-                if (hero.HPmax >= 80)
-                {
-                    if (choice == 4)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade HP max: MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade HP max: MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 4)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade HP max: {hero.HPmax + 5} Coin: -{Cost.UpgradeHPmax} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade HP max: {hero.HPmax + 5} Coin: -{Cost.UpgradeHPmax} \v");
-                    }
-                }
+                ButtonShopProductMAX(1, choice, "Upgrade Crit. Chance", $"{(hero.CritChance + 1)} Coin: -{Cost.UpgradeCritChance}", hero.CritChance == 10);
 
-                if (hero.HP >= hero.HPmax)
-                {
-                    if (choice == 5)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Heal potion: HP MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Heal potion: HP MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 5)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Heal potion: +2-8 + 2 HP Coin: -{Cost.HealPotion} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Heal potion: +2-8 + 2 HP Coin: -{Cost.HealPotion} \v");
-                    }
-                }
+                ButtonShopProductMAX(2, choice, "Upgrade Breakthrough Armor", $"{hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor}", hero.BreakthroughArmor == 5);
 
-                if (hero.BadLuck == 5)
-                {
-                    if (choice == 6)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Bad Luck: MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Bad Luck: MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 6)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{Cost.UpgradeBadLuck} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Bad Luck: {hero.BadLuck + 1} Coin: -{Cost.UpgradeBadLuck} \v");
-                    }
-                }
+                ButtonShopProductMAX(3, choice, "Upgrade Armor class", $"{hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass}", hero.armorClass == 15);
 
-                if (hero.FailChance == 0)
-                {
-                    if (choice == 7)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Fail Chance: MAX \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Fail Chance: MAX \v");
-                    }
-                }
-                else
-                {
-                    if (choice == 7)
-                    {
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{Cost.UpgradeFailChance} \v");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.WriteLine($"\t Upgrade Fail Chance: {hero.FailChance - 2} Coin: -{Cost.UpgradeFailChance} \v");
-                    }
-                }
+                ButtonShopProductMAX(4, choice, "Upgrade HP max", $"{hero.HPmax + 5} Coin: -{Cost.UpgradeHPmax}", hero.HPmax >= 50);
 
-                if (choice == 8)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Back \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Back \v");
-                }
+                ButtonShopProductMAX(5, choice, "Heal potion", $"+2-8 + 2 HP Coin: -{Cost.HealPotion}", hero.HP == hero.HPmax);
+
+                ButtonShopProductMAX(6, choice, "Upgrade Bad Luck", $"{hero.BadLuck + 1} Coin: -{Cost.UpgradeBadLuck}", hero.BadLuck == 5);
+
+                ButtonShopProductMAX(7, choice, "Upgrade Fail Chance", $"{hero.FailChance - 2} Coin: -{Cost.UpgradeFailChance}", hero.FailChance == 0);
+
+                Button(8, choice, "Back");
 
                 var key = Console.ReadKey().Key;
 

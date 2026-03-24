@@ -16,7 +16,7 @@ namespace MyGame
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t God Menu \v");
-                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
+                Console.WriteLine($"\t Total kills: {GameManager.killMob} \v");
                 if (!endlessMoney)
                 {
                     if (choice == 0)

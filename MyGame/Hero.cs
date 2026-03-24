@@ -117,6 +117,7 @@ namespace MyGame
             {
                 if (Random.Next(1, 21) < 4+FailChance)
                 {
+                    Logging(Name, LogWarning.Warning, Name + " Visible again");
                     skin = 'H';
                     MapTool.World[y, x] = skin;
                     hero.moveDistans = 1;
@@ -160,21 +161,24 @@ namespace MyGame
                         int damage = Random.Next(hero.lowDamage, hero.highDamage) + BlessingLogic.GetDamageBonusForDE (hero);
                         if (Random.Next(1, 101) <= hero.FailChance)
                         {
-                            GameStats.yourdamage = damage;
+                            hero.Logging(hero.Name, LogWarning.Attack, "Himself");
+                            GameManager.yourdamage = damage;
                             hero.HP -= damage / 2;
                         }
                         else if ((d20 + hero.BreakthroughArmor) >= Mob.listOfCurentMobs[index].armorClass)
                         {
                             PassiveList.IsTriggeredHero(Triggers.OnHitHero, Mob.listOfCurentMobs[index], hero, damage);
-                            GameStats.yourdamage = damage;
+                            GameManager.yourdamage = damage;
                             PassiveList.IsTriggered(Triggers.OnDamageGain, Mob.listOfCurentMobs[index], hero, damage);
                             if (d20 >= 20 - hero.CritChance - HiddenCrit)
                             {
+                                hero.Logging(hero.Name, LogWarning.Attack, "Deals a critical hit to " + Mob.listOfCurentMobs[index].Name);
                                 Mob.listOfCurentMobs[index].HP -= damage * 2;
                                 hero.isCritical = true;
                             }
                             else
                             {
+                                hero.Logging(hero.Name, LogWarning.Attack, "Deals damage to " + Mob.listOfCurentMobs[index].Name);
                                 Mob.listOfCurentMobs[index].HP -= damage;
                             }
                         }
@@ -184,6 +188,8 @@ namespace MyGame
                             MapTool.World[hero.y, hero.x] = hero.skin;
                             hero.moveDistans = 1;
                         }
+                        else
+                            hero.Logging(hero.Name, LogWarning.Attack, "Missed");
                         return;
                     }
 

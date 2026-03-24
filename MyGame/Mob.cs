@@ -347,7 +347,7 @@ namespace MyGame
             Random rand = new Random();
             string name = Name;
             //Сбор статистики
-            GameStats.killMob++;
+            GameManager.killMob++;
             if (tier == 3)
             {
                 GameStats.killBoss++;
@@ -514,12 +514,13 @@ namespace MyGame
                             {
                                 //Проверка КД
                                 int diceCheck = (random.Next(1, 21));
-                                GameStats.enemyd20 = diceCheck;
+                                GameManager.enemyd20 = diceCheck;
                                 if (diceCheck <= hero.BadLuck)
                                 {
                                     int damage = random.Next(lowDamage, highDamage + 1);
-                                    GameStats.enemydamage = damage;
+                                    GameManager.enemydamage = damage;
                                     mob.HP -= damage;
+                                    Logging(Name, LogWarning.Attack, "Himself");
                                 }
                                 else if (diceCheck + GameStats.killBoss > hero.armorClass || diceCheck == 20)
                                 {
@@ -529,18 +530,26 @@ namespace MyGame
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                     //Проверка крита
                                     if (diceCheck == 20)
+                                    {
+                                        Logging(Name, LogWarning.Attack, "Deals a critical hit to " + hero.Name);
                                         hero.HP -= damage * 2;
+                                    }
                                     else
-                                        //Непосредственно атака
+                                    { //Непосредственно атака
+                                        Logging(Name, LogWarning.Attack, "Deals damage to " + hero.Name);
                                         hero.HP -= damage;
-                                    // Прроверка на пассивку при попадании
-
+                                        // Прроверка на пассивку при попадании
+                                    }
+                                }
+                                else
+                                {
+                                    Logging(Name, LogWarning.Attack, "Missed");
                                 }
                                 return true;
                                 //После того как был найден враг не важнр успешная атака или нет завершает ход
                             }
-                            GameStats.enemydamage = 0;
-                            GameStats.enemyd20 = 0;
+                            GameManager.enemydamage = 0;
+                            GameManager.enemyd20 = 0;
                         }
                     }
                     //if (room[i, j] == hero.skin && HasLineOfSight (hero, room))
@@ -564,6 +573,7 @@ namespace MyGame
                     //    return true;
                 }
             }
+            
             return false;
         }
 
@@ -777,14 +787,15 @@ namespace MyGame
                 }
                 return true;
             }
-
+            
             return false;
         }
 
 
         public void AI(Mob mob, Hero hero)
         {
-
+            if (HP <= 3)
+                Logging(Name, LogWarning.Warning, Name + " Near death");
 
             //Проверка на смерть моба
             if (HP <= 0)
@@ -792,11 +803,13 @@ namespace MyGame
                 PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
                 if (HP <= 0)
                 {
+                    Logging(Name, LogWarning.Death, " ");
                     Death(hero, MapTool.World);
                     BlessingLogic.OnMobKilled(hero, mob, hero.isCritical);
                     //Spawn(out mob, room);
                     return;
                 }
+                Logging(Name, LogWarning.Warning, Name + " Risen from the dead");
             }
             bool Checkhit = Attack(hero, mob);
             if (HP <= 0)
@@ -810,6 +823,7 @@ namespace MyGame
             }
             if (!Checkhit && HasLineOfSight(mob, hero))
             {
+                Logging(Name, LogWarning.Sees, "Hero");
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
                 Move(mob, mob.destinationX, mob.destinationY);

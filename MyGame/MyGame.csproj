@@ -75,6 +75,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BattleLog.cs" />
     <Compile Include="Blessing.cs" />
     <Compile Include="BlessLogic.cs" />
     <Compile Include="BlessScreen.cs" />
@@ -92,6 +93,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoomSample.cs" />
     <Compile Include="StartShop.cs" />
+    <Compile Include="UI.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -5,7 +5,7 @@ using System.Xml.Linq;
 namespace MyGame
 {
 
-    internal class Person
+    internal class Person : BattleLog
     {
         public string Name;
         public int HP;
@@ -31,6 +31,8 @@ namespace MyGame
         public static bool isBossFight = false;
         public static BlessingType? CurrentBlessing { get; set; } = null;
         public static bool BlessingUsed { get; set; } = false; // Для False Immortality
+        public static List<string> AllBattleLog = new List<string>();
+        public static List<string> RoundBattleLog = new List<string>();
 
         public static void ResetGameStats()
         {

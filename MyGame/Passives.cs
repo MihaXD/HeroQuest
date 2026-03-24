@@ -301,7 +301,7 @@ namespace MyGame
                             mob.HP = 1;
                         break;
                     case "LEX":
-                        GameStats.win = true;
+                        GameManager.win = true;
                         break;
                     case "Explosive":
                         if (near) {
@@ -325,7 +325,7 @@ namespace MyGame
                         Hero.HP += rand.Next(mob.EXPmin, mob.EXPmax);
                         break;
                     case "Vampyr":
-                        GameStats.Trophy[0] = true;
+                        GameManager.Trophy[0] = true;
                         Hero.Passive = AddPassive(Hero, "ThrustHero");
                         Hero.Passive = AddPassive(Hero, "FragileHero");
                         break;
@@ -335,14 +335,14 @@ namespace MyGame
                         Cost.UpgradeHPmax /= 2;
                         Cost.UpgradeDamage /= 2;
                         Hero.Passive = AddPassive(Hero, "Greed");
-                        GameStats.Trophy[1] = true;
+                        GameManager.Trophy[1] = true;
                         break;
                     case "Dragon":
                         Hero.lowDamage = Math.Max (Hero.highDamage / 2, Hero.lowDamage);
                         GameStats.Trophy[2] = true;
                         break;
                     case "Mage":
-                        GameStats.Trophy[3] = true;
+                        GameManager.Trophy[3] = true;
                         Hero.Passive = AddPassive(Hero, "ThornsHero");
                         break;
                     default:
@@ -379,17 +379,17 @@ namespace MyGame
                             stop = true;
                             // Проверка КД
                             int diceCheck = (rand.Next(1, 21));
-                            GameStats.enemyd20 = diceCheck;
+                            GameManager.enemyd20 = diceCheck;
                             if (diceCheck <= hero.BadLuck)
                             {
                                 damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-                                GameStats.enemydamage = damage;
+                                GameManager.enemydamage = damage;
                                 mob.HP -= damage;
                             }
                             else if (diceCheck > hero.armorClass || diceCheck == 20)
                             {
                                 damage = rand.Next(mob.lowDamage, mob.highDamage + 1);
-                                GameStats.enemydamage = damage;
+                                GameManager.enemydamage = damage;
                                 PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
                                 //Проверка крита
                                 if (diceCheck == 20)
