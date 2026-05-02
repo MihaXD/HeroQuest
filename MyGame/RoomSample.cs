@@ -653,6 +653,14 @@ namespace MyGame
                         Mob mob = new Mob();
                         mob.Spawn(out mob, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);
                         Mob.listOfCurentMobs.Add(mob);
+                        if (GameStats.killBoss > 2)
+                        {
+                            for (i = 1; i < GameStats.killBoss - 1; i++)
+                            {
+                                mob.Spawn(out mob, nextX1[j] + 1, nextX2[j] - 1, nextY1[i] + 1, nextY2[i] - 1);
+                                Mob.listOfCurentMobs.Add(mob);
+                            }
+                        }
                     }
       
                 }
