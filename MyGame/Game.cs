@@ -85,8 +85,6 @@ namespace MyGame
 
             Hero hero = Hero.list[0];
 
-            hero.Reset();
-
             MapTool.WorldBase(hero);
 
             StartShop.CreatePerson(hero);
@@ -171,6 +169,7 @@ namespace MyGame
 
             // Сбор статистики убийств
             Stats.GetStats();
+            hero.Reset();
         }
     }
 }
