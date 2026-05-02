@@ -132,5 +132,23 @@ namespace MyGame
                 }
             }
         }
+        public void ResetHero()
+        {
+            Name = "Hero";
+            lowDamage = 2;
+            highDamage = 4;
+            armorClass = 7;
+            CritChance = -1;
+            BreakthroughArmor = -1;
+            HP = 15;
+            HPmax = 15;
+            skin = 'H';
+            EXP = 25;
+            moveDistans = 1;
+            attackDistans = 1;
+            Passive = new string[] { "" };
+            BadLuck = 1;
+            FailChance = 1;
+        }
     }
 }

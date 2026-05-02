@@ -172,6 +172,7 @@ namespace MyGame
 
             // Сбор статистики убийств
             Stats.GetStats();
+            hero.ResetHero();
         }
     }
 }
