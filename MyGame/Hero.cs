@@ -21,13 +21,13 @@ namespace MyGame
                 Name = "Hero",
                 lowDamage = 2,
                 highDamage = 4,
-                armorClass = 7,
+                armorClass = 9,
                 CritChance = 0,
                 BreakthroughArmor = -2,
                 HP = 15,
                 HPmax = 15,
                 skin = 'H',
-                EXP = 25,
+                EXP = 30,
                 moveDistans = 1,
                 attackDistans = 1,
                 Passive = new string[] { "" },
@@ -40,13 +40,13 @@ namespace MyGame
         {
             lowDamage = 2;
             highDamage = 4;
-            armorClass = 7;
+            armorClass = 9;
             CritChance = 0;
             BreakthroughArmor = -2;
             HP = 15;
             HPmax = 15;
             skin = 'H';
-            EXP = 25;
+            EXP = 30;
             moveDistans = 1;
             attackDistans = 1;
             Passive = new string[] { "" };

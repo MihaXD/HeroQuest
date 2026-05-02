@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 
 namespace MyGame
 {
@@ -76,15 +77,52 @@ namespace MyGame
                 Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
             }
         }
+        public static void Control(ConsoleKey key, Hero hero)
+        {
+            if (key == KeyBinds.Up)
+            {
+                hero.Move(hero.x, hero.y - 1);
+            }
+            else if (key == KeyBinds.Down)
+            {
+                hero.Move(hero.x, hero.y + 1);
+            }
+            else if (key == KeyBinds.Left)
+            {
+                hero.Move(hero.x - 1, hero.y);
+            }
+            else if (key == KeyBinds.Right)
+            {
+                hero.Move(hero.x + 1, hero.y);
+            }
+            else if (key == KeyBinds.Attack)
+            {
+                Hero.FightMob(hero);
+                if (hero.skin != 'H')
+                {
+                    hero.skin = 'H';
+                    MapTool.World[hero.y, hero.x] = hero.skin;
+                }
+            }
+            else if (key == KeyBinds.Stealth)
+            {
+                hero.Stealth();
+            }
+            else if (key == KeyBinds.Pause)
+            {
+                GameMenu.Menu(hero);
+            }
 
-        public static void GameRun()
+            Mob.RoundMob(hero);
+        }
+        public static void GameRun() // ОСНОВНОЙ РАБОЧИЙ КОД, ОТВЕЧАЮЩИЙ ЗА ХОД ИГРЫ
         {
             GameStats.ResetGameStats();
-
             Cost.ResetCost();
-
             Hero hero = Hero.list[0];
-
+            char[,] BaseWorld = new char[38, 58];
+            char[,] BossWorld = new char[18, 38];
+            MapTool.World = BaseWorld;
             MapTool.WorldBase(hero);
 
             StartShop.CreatePerson(hero);
@@ -94,8 +132,6 @@ namespace MyGame
             {
                 while (true)
                 {
-
-
                     if (Mob.listOfCurentMobs.Count == 0)
                         break;
                     if (hero.HP <= 0)
@@ -112,63 +148,38 @@ namespace MyGame
                     Console.WriteLine();
                     HUD(hero, key);
                     key = Console.ReadKey().Key;
-
-
-                    if (key == KeyBinds.Up)
-                    {
-                        hero.Move(hero.x, hero.y - 1);
-                    }
-                    else if (key == KeyBinds.Down)
-                    {
-                        hero.Move(hero.x, hero.y + 1);
-                    }
-                    else if (key == KeyBinds.Left)
-                    {
-                        hero.Move(hero.x - 1, hero.y);
-                    }
-                    else if (key == KeyBinds.Right)
-                    {
-                        hero.Move(hero.x + 1, hero.y);
-                    }
-                    else if (key == KeyBinds.Attack)
-                    {
-                        Hero.FightMob(hero);
-                        if (hero.skin != 'H')
-                        {
-                            hero.skin = 'H';
-                            MapTool.World[hero.y, hero.x] = hero.skin;
-                        }
-                    }
-                    else if (key == KeyBinds.Stealth)
-                    {
-                        hero.Stealth();
-                    }
-                    else if (key == KeyBinds.Pause)
-                    {
-                        GameMenu.Menu(hero);
-                    }
-
-                    Mob.RoundMob(hero);
+                    Control(key, hero);
+                }
+                if (GameStats.killMob / 50 > GameStats.killBoss)
+                {
+                    GameStats.isBossFight = true;
+                }
+                else if (GameStats.isBossFight && GameStats.killMob / 50 <= GameStats.killBoss)
+                {
+                    GameStats.isBossFight = false;
                 }
                 if (hero.HP <= 0)
                     break;
                 
                 if (GameStats.win)
                     break;
-
-                MapTool.WorldBase(hero);
+                if (GameStats.isBossFight == true)
+                {
+                    MapTool.World = BossWorld;
+                    MapTool.WorldBaseBoss(hero);
+                }
+                else
+                {
+                    MapTool.World = BaseWorld;
+                    MapTool.WorldBase(hero);
+                }
             }
+            bool victory = GameStats.win;
 
-
-            bool victory = GameStats.win;  // Запоминаем, победили или нет
-
-            if (!victory)  // Если не победили, значит умерли
+            if (!victory)
             {
                 Stats.death++;
             }
-
-            // Сбор статистики убийств
-            Stats.GetStats();
             hero.Reset();
         }
     }

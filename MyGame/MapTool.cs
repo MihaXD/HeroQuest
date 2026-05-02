@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace MyGame
 {
-    
+
     internal class MapTool
     {
-        public static char[,] World = new char[38, 58];
+        public static char[,] World;
 
         public static void PrintWorld(int x, int y)
         {
@@ -40,6 +40,24 @@ namespace MyGame
         }
 
         public static void WorldBase(Hero hero)
+        {
+            EmptyWorld();
+            RoomSample.ProcedurGen();
+            World[6, 8] = 'H';
+            hero.y = 6;
+            hero.x = 8;
+        }
+        public static void WorldBaseBoss(Hero hero)
+        {
+            EmptyWorld();
+            World[6, 8] = 'H';
+            hero.y = 6;
+            hero.x = 8;
+            Mob mob = new Mob();
+            mob.Spawn(out mob, 5, World.GetLength(1) - 5, 5, World.GetLength(0) - 5);
+            Mob.listOfCurentMobs.Add(mob);
+        }
+        public static void EmptyWorld()
         {
             for (int y = 0; y < World.GetLength(0); y++)
             {
@@ -120,11 +138,6 @@ namespace MyGame
                     }
                 }
             }
-            
-            RoomSample.ProcedurGen();
-            World[6, 8] = 'H';
-            hero.y = 6;
-            hero.x = 8;
         }
     }
 }

@@ -321,8 +321,8 @@ namespace MyGame
                 default:
                     return null;
             }
-
         }
+        public static List<string> DefeatedBosses = new List<string>();
         private Mob[] GetMobsByTier(int targetTier)
         {
             Array mobIDs = Enum.GetValues(typeof(MobID));
@@ -343,13 +343,13 @@ namespace MyGame
         private void Death(Hero hero, char[,] room)
         {
             Random rand = new Random();
-
+            string name = Name;
             //Сбор статистики
             GameStats.killMob++;
             if (tier == 3)
             {
                 GameStats.killBoss++;
-                tier = 0;
+                DefeatedBosses.Add(name);
             }
             switch (skin)
             {
@@ -437,15 +437,22 @@ namespace MyGame
         {
 
             //Рандомим моба
-            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true)
+            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true && GameStats.isBossFight == true)
                 mob = new Mob().List(MobID.Lex);
-            else if (GameStats.killMob % 25 == 0 && GameStats.killMob >= 50)
+            else if (GameStats.isBossFight == true)
             {
                 Mob[] moblist = GetMobsByTier(3);
-                byte spawn = (byte)random.Next(0, moblist.Length);
-                mob = moblist[spawn];
+                Mob selectedMob;
+                do
+                {
+                    byte spawn = (byte)random.Next(0, moblist.Length);
+                    selectedMob = moblist[spawn];
+                }
+                while (DefeatedBosses.Contains(selectedMob.Name));
+
+                mob = selectedMob;
             }
-            else if (GameStats.killMob <= 35)
+            else if (GameStats.killBoss == 0)
             {
                 Mob[] moblist = GetMobsByTier(1);
                 byte spawn = (byte)random.Next(0, moblist.Length);
@@ -694,7 +701,7 @@ namespace MyGame
         /// <summary>
         /// Обновленная логика движения моба с BFS
         /// </summary>
-        private void Move(Mob mob, Person hero, int destinationX, int destinationY)
+        private void Move(Mob mob, int destinationX, int destinationY)
         {
             // 1. Обновляем destination
             mob.destinationX = destinationX;
@@ -777,11 +784,20 @@ namespace MyGame
                 }
             }
             bool Checkhit = Attack(hero, mob);
+            if (HP <= 0)
+            {
+                PassiveList.IsTriggered(Triggers.OnDeath, mob, hero);
+                if (HP <= 0)
+                {
+                    Death(hero, MapTool.World);
+                    return;
+                }
+            }
             if (!Checkhit && HasLineOfSight(mob, hero))
             {
                 mob.destinationX = hero.x;
                 mob.destinationY = hero.y;
-                Move(mob, hero, mob.destinationX, mob.destinationY);
+                Move(mob, mob.destinationX, mob.destinationY);
                 return;
             }
             else if (!Checkhit)
@@ -799,7 +815,7 @@ namespace MyGame
                 //    mob.destinationY = random.Next(1, room.GetLength(0) - 2);
                 //    Move(room, mob.destinationX, mob.destinationY);
                 //}
-                Move(mob, hero, mob.destinationX, mob.destinationY);
+                Move(mob, mob.destinationX, mob.destinationY);
             }
         }
 
