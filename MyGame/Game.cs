@@ -81,19 +81,19 @@ namespace MyGame
         {
             if (key == KeyBinds.Up)
             {
-                hero.Move(hero.x, hero.y - 1);
+                hero.Move(hero.x, hero.y - 1, hero);
             }
             else if (key == KeyBinds.Down)
             {
-                hero.Move(hero.x, hero.y + 1);
+                hero.Move(hero.x, hero.y + 1, hero);
             }
             else if (key == KeyBinds.Left)
             {
-                hero.Move(hero.x - 1, hero.y);
+                hero.Move(hero.x - 1, hero.y, hero);
             }
             else if (key == KeyBinds.Right)
             {
-                hero.Move(hero.x + 1, hero.y);
+                hero.Move(hero.x + 1, hero.y, hero);
             }
             else if (key == KeyBinds.Attack)
             {
@@ -106,7 +106,7 @@ namespace MyGame
             }
             else if (key == KeyBinds.Stealth)
             {
-                hero.Stealth();
+                hero.Stealth(hero);
             }
             else if (key == KeyBinds.Pause)
             {
@@ -150,11 +150,11 @@ namespace MyGame
                     key = Console.ReadKey().Key;
                     Control(key, hero);
                 }
-                if (GameStats.killMob / 50 > GameStats.killBoss)
+                if (GameStats.killMob / 40 > GameStats.killBoss)
                 {
                     GameStats.isBossFight = true;
                 }
-                else if (GameStats.isBossFight && GameStats.killMob / 50 <= GameStats.killBoss)
+                else if (GameStats.isBossFight && GameStats.killMob / 40 <= GameStats.killBoss)
                 {
                     GameStats.isBossFight = false;
                 }
@@ -174,6 +174,8 @@ namespace MyGame
                     MapTool.WorldBase(hero);
                 }
             }
+            hero.EXP += Random.Next(4 - GameStats.killBoss, 7 - GameStats.killBoss);
+
             bool victory = GameStats.win;
 
             if (!victory)

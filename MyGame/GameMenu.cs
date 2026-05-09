@@ -231,7 +231,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HP == hero.HPmax)
+                if (hero.HP >= hero.HPmax)
                 {
                     if (choice == 5)
                     {

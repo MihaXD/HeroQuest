@@ -123,6 +123,11 @@ namespace MyGame
             },
             new Passives()
             {
+            Name = "FragileHero",
+            Conditions = Triggers.OnDamageGainHero
+            },
+            new Passives()
+            {
             Name = "Greed",
             Conditions = Triggers.OnHitHero
             },
@@ -136,7 +141,16 @@ namespace MyGame
             Name = "Mirror",
             Conditions = Triggers.OnDamageGain
             },
-
+            new Passives()
+            {
+            Name = "Emergency",
+            Conditions = Triggers.OnDamageGain
+            },
+            new Passives()
+            {
+            Name = "EmergencyHero",
+            Conditions = Triggers.OnDamageGainHero
+            },
         };
         static string[] AddPassive(Hero hero, string newPassive) //метод для добавления пассивок герою
         {
@@ -287,15 +301,16 @@ namespace MyGame
                     case "Explosive":
                         if (near) {
                             if (rand.Next(1, 21) >= Hero.armorClass)
-                                Hero.HP -= 7;
+                                Hero.HP -= rand.Next (4, 8);
                             else
-                                Hero.HP -= 4;
+                                Hero.HP -= rand.Next(0, 5);
                         }
                         break;
                     case "Venomous":
                         if (near)
                         {
-                            Hero.HPmax -= rand.Next(1, 5);
+                            if (rand.Next (1, Hero.HPmax) > Hero.HP)
+                                Hero.HPmax -= rand.Next(0, 4);
                         }
                         break;
                     case "Rich":
@@ -307,8 +322,7 @@ namespace MyGame
                     case "Vampyr":
                         GameStats.Trophy[0] = true;
                         Hero.Passive = AddPassive(Hero, "ThrustHero");
-                        if (Hero.HP < Hero.HPmax)
-                            Hero.HP = Hero.HPmax;
+                        Hero.Passive = AddPassive(Hero, "FragileHero");
                         break;
                     case "Hunter":
                         Cost.UpgradeCritChance /= 2;
@@ -411,6 +425,9 @@ namespace MyGame
                     case "Thorns":
                         hero.HP--;
                         break;
+                    case "Emergency":
+                        mob.HP++;
+                        break;
                     case "Endurance":
                         damage /= 2;
                         break;
@@ -419,10 +436,10 @@ namespace MyGame
                         break;
                     case "Two heads":
                         if (mob.HP <= 25)
-                        mob.Passive = new string[] { "Dissolution", "Fragile", "Endurance"};
+                        mob.Passive = new string[] { "Stealer", "Fragile", "Endurance"};
                         break;
                     case "Mirror":
-                        mob.highDamage = hero.highDamage;
+                        mob.highDamage = hero.lowDamage + mob.lowDamage + rand.Next (0,5);
                         break;
                     default:
                         break;
@@ -440,6 +457,12 @@ namespace MyGame
                 {
                     case "ThornsHero":
                         mob.HP--;
+                        break;
+                    case "FragileHero":
+                        hero.HP--;
+                        break;
+                    case "EmergencyHero":
+                        hero.HP++;
                         break;
                     default:
                         break;

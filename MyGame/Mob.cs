@@ -51,9 +51,9 @@ namespace MyGame
                     {
                         Name = "Skelet",
                         HP = 10,
-                        armorClass = 10,
+                        armorClass = 11,
                         lowDamage = 1,
-                        highDamage = 2,
+                        highDamage = 3,
                         skin = 'S',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -69,7 +69,7 @@ namespace MyGame
                         Name = "Zombie",
                         HP = 15,
                         armorClass = 5,
-                        lowDamage = 1,
+                        lowDamage = 0,
                         highDamage = 5,
                         skin = 'Z',
                         moveDistans = 1,
@@ -85,9 +85,9 @@ namespace MyGame
                     {
                         Name = "Archer",
                         HP = 6,
-                        armorClass = 7,
-                        lowDamage = 1,
-                        highDamage = 6,
+                        armorClass = 9,
+                        lowDamage = 3,
+                        highDamage = 4,
                         skin = 'A',
                         moveDistans = 1,
                         attackDistans = 2,
@@ -111,7 +111,7 @@ namespace MyGame
                         EXPmin = 15,
                         EXPmax = 30,
                         tier = 3,
-                        Passive = new string[] { "Vampirism", "Undead", "Thrust", "Vampyr" }
+                        Passive = new string[] { "Vampirism", "Undead", "Thrust", "Vampyr", "Emergency" }
                     };
                     return Vampyr;
                 case 4:
@@ -125,7 +125,7 @@ namespace MyGame
                         skin = 'T',
                         moveDistans = 1,
                         attackDistans = 1,
-                        EXPmin = 1,
+                        EXPmin = 2,
                         EXPmax = 5,
                         tier = 2,
                         Passive = new string[] { "Stealer", "Double strike" }
@@ -136,9 +136,9 @@ namespace MyGame
                     {
                         Name = "Creeper",
                         HP = 10,
-                        armorClass = 2,
-                        lowDamage = 0,
-                        highDamage = 1,
+                        armorClass = 6,
+                        lowDamage = 1,
+                        highDamage = 2,
                         skin = 'C',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -177,7 +177,7 @@ namespace MyGame
                         moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 6,
-                        EXPmax = 10,
+                        EXPmax = 8,
                         tier = 2,
                         Passive = new string[] { "Vampirism", "Undead" }
                     };
@@ -189,14 +189,14 @@ namespace MyGame
                         HP = 17,
                         armorClass = 6,
                         lowDamage = 2,
-                        highDamage = 5,
+                        highDamage = 6,
                         skin = 's',
                         moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 4,
                         EXPmax = 7,
                         tier = 2,
-                        Passive = new string[] { "Dissolution" }
+                        Passive = new string[] { "Dissolution", "Thorns" }
                     };
                     return Slime;
                 case 9:
@@ -204,7 +204,7 @@ namespace MyGame
                     {
                         Name = "Rotted Corpse",
                         HP = 11,
-                        armorClass = 5,
+                        armorClass = 1,
                         lowDamage = 1,
                         highDamage = 3,
                         skin = 'r',
@@ -213,7 +213,7 @@ namespace MyGame
                         EXPmin = 2,
                         EXPmax = 4,
                         tier = 1,
-                        Passive = new string[] { "Venomous", "Fragile" }
+                        Passive = new string[] { "Venomous", "Thrust"}
                     };
                     return RottedCorpse;
                 case 10:
@@ -228,7 +228,7 @@ namespace MyGame
                         moveDistans = 2,
                         attackDistans = 2,
                         EXPmin = 3,
-                        EXPmax = 7,
+                        EXPmax = 6,
                         tier = 2,
                         Passive = new string[] { "Thrust", "Double strike" }
                     };
@@ -238,28 +238,28 @@ namespace MyGame
                     {
                         Name = "Fighter",
                         HP = 15,
-                        armorClass = 10,
+                        armorClass = 13,
                         lowDamage = 5,
-                        highDamage = 5,
+                        highDamage = 8,
                         skin = 'F',
                         moveDistans = 1,
                         attackDistans = 1,
                         EXPmin = 6,
                         EXPmax = 10,
                         tier = 2,
-                        Passive = new string[] { "Endurance", "Rich" }
+                        Passive = new string[] { "Endurance"}
                     };
                     return Fighter;
                 case 12:
                     Mob Hunter = new Mob()
                     {
                         Name = "Hunter",
-                        HP = 25,
-                        armorClass = 13,
+                        HP = 30,
+                        armorClass = 14,
                         lowDamage = 3,
-                        highDamage = 7,
+                        highDamage = 12,
                         skin = 'h',
-                        moveDistans = 3,
+                        moveDistans = 2,
                         attackDistans = 1,
                         EXPmin = 15,
                         EXPmax = 30,
@@ -271,8 +271,8 @@ namespace MyGame
                     Mob Dragon = new Mob()
                     {
                         Name = "Dragon",
-                        HP = 50,
-                        armorClass = 10,
+                        HP = 60,
+                        armorClass = 11,
                         lowDamage = 5,
                         highDamage = 10,
                         skin = 'D',
@@ -288,17 +288,17 @@ namespace MyGame
                     Mob Mage = new Mob()
                     {
                         Name = "Mage",
-                        HP = 20,
-                        armorClass = 10,
+                        HP = 35,
+                        armorClass = 12,
                         lowDamage = 1,
-                        highDamage = 13,
+                        highDamage = 16,
                         skin = 'M',
                         moveDistans = 1,
                         attackDistans = 3,
                         EXPmin = 20,
                         EXPmax = 45,
                         tier = 3,
-                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
+                        Passive = new string[] { "Endurance", "Emergency", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
                     };
                     return Mage;
                 case 15:
@@ -306,16 +306,16 @@ namespace MyGame
                     {
                         Name = "L .E. X.",
                         HP = 100,
-                        armorClass = 15,
+                        armorClass = 16,
                         lowDamage = 10,
-                        highDamage = 50,
+                        highDamage = 15,
                         skin = 'L',
                         moveDistans = 1,
                         attackDistans = 3,
                         EXPmin = 999,
                         EXPmax = 999,
                         tier = 0,
-                        Passive = new string[] { "Endurance", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX", "Mirror" }
+                        Passive = new string[] { "Endurance", "Emergency", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX", "Mirror"}
                     };
                     return Lex;
                 default:
@@ -323,7 +323,7 @@ namespace MyGame
             }
         }
         public static List<string> DefeatedBosses = new List<string>();
-        private Mob[] GetMobsByTier(int targetTier)
+        private Mob[] GetMobsByTier(int targetTier, int targetTier2 = -1)
         {
             Array mobIDs = Enum.GetValues(typeof(MobID));
             List<Mob> result = new List<Mob>();
@@ -331,7 +331,7 @@ namespace MyGame
             foreach (MobID id in mobIDs)
             {
                 Mob mob = new Mob().List(id);
-                if (mob != null && mob.tier == targetTier)
+                if (mob != null && (mob.tier == targetTier || mob.tier == targetTier2))
                 {
                     result.Add(mob);
                 }
@@ -437,7 +437,7 @@ namespace MyGame
         {
 
             //Рандомим моба
-            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true && GameStats.isBossFight == true)
+            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true)
                 mob = new Mob().List(MobID.Lex);
             else if (GameStats.isBossFight == true)
             {
@@ -455,6 +455,12 @@ namespace MyGame
             else if (GameStats.killBoss == 0)
             {
                 Mob[] moblist = GetMobsByTier(1);
+                byte spawn = (byte)random.Next(0, moblist.Length);
+                mob = moblist[spawn];
+            }
+            else if (GameStats.killBoss > 2)
+            {
+                Mob[] moblist = GetMobsByTier(1, 2);
                 byte spawn = (byte)random.Next(0, moblist.Length);
                 mob = moblist[spawn];
             }

@@ -23,11 +23,11 @@ namespace MyGame
                 highDamage = 4,
                 armorClass = 9,
                 CritChance = 0,
-                BreakthroughArmor = -2,
-                HP = 15,
-                HPmax = 15,
+                BreakthroughArmor = -1,
+                HP = 20,
+                HPmax = 20,
                 skin = 'H',
-                EXP = 30,
+                EXP = 25,
                 moveDistans = 1,
                 attackDistans = 1,
                 Passive = new string[] { "" },
@@ -42,11 +42,11 @@ namespace MyGame
             highDamage = 4;
             armorClass = 9;
             CritChance = 0;
-            BreakthroughArmor = -2;
-            HP = 15;
-            HPmax = 15;
+            BreakthroughArmor = -1;
+            HP = 20;
+            HPmax = 20;
             skin = 'H';
-            EXP = 30;
+            EXP = 25;
             moveDistans = 1;
             attackDistans = 1;
             Passive = new string[] { "" };
@@ -54,32 +54,62 @@ namespace MyGame
             FailChance = 10;
         }
 
-        public void Move(int x, int y)
+        public void Move(int targetX, int targetY, Hero hero)
         {
-            if (MapTool.World[y, x] == '_')
+            // Вычисляем направление движения
+            int deltaX = Math.Sign(targetX - this.x); // -1, 0 или 1
+            int deltaY = Math.Sign(targetY - this.y); // -1, 0 или 1
+
+            // Двигаемся на moveDistans шагов
+            for (int step = 0; step < hero.moveDistans; step++)
             {
-                MapTool.World[y, x] = skin;
-                MapTool.World[this.y, this.x] = '_';
-                this.x = x;
-                this.y = y;
+                int newX = this.x + deltaX;
+                int newY = this.y + deltaY;
+
+                // Проверяем границы карты
+                if (newY < 0 || newY >= MapTool.World.GetLength(0) ||
+                    newX < 0 || newX >= MapTool.World.GetLength(1))
+                    break;
+
+                // Проверяем, свободна ли клетка
+                if (MapTool.World[newY, newX] == '_')
+                {
+                    // Перемещаем героя
+                    MapTool.World[newY, newX] = skin;
+                    MapTool.World[this.y, this.x] = '_';
+                    this.x = newX;
+                    this.y = newY;
+                }
+                else
+                {
+                    // Встретили препятствие — останавливаемся
+                    break;
+                }
             }
-            FailStealth();
+
+            FailStealth(hero);
         }
-        public void Stealth()
+        public void Stealth(Hero hero)
         {
 
             if (skin == 'H')
             {
-                if (Random.Next(1, 21) > FailChance / 2)
+                if (Random.Next(1, 21) > FailChance)
+                {
                     skin = '0';
+                    hero.moveDistans = 2;
+                }
             }
             else
+            {
                 skin = 'H';
+                hero.moveDistans = 1;
+            }
             MapTool.World[y, x] = skin;
             return;
         }
 
-        private void FailStealth()
+        private void FailStealth(Hero hero)
         {
             if (skin != 'H')
             {
@@ -87,6 +117,7 @@ namespace MyGame
                 {
                     skin = 'H';
                     MapTool.World[y, x] = skin;
+                    hero.moveDistans = 1;
                 }
             }
         }
@@ -100,7 +131,7 @@ namespace MyGame
             GameStats.yourd20 = d20;
             int HiddenCrit = 0;
             if (hero.skin == '0')
-                HiddenCrit = 3;
+                HiddenCrit = Random.Next (1,3);
             //Двойной цикл для сканирования территории атаки на предмет нахождения в ней врага
             int index = 0;
             bool isMob = false;
