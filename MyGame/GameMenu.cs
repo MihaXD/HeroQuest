@@ -144,7 +144,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.BreakthroughArmor == 5)
+                if (hero.BreakthroughArmor == 7)
                 {
                     if (choice == 2)
                     {
@@ -202,7 +202,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HPmax >= 50)
+                if (hero.HPmax >= 60)
                 {
                     if (choice == 4)
                     {
@@ -365,7 +365,7 @@ namespace MyGame
                             }
                             break;
                         case 2:
-                            if (hero.EXP >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
+                            if (hero.EXP >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 7)
                             {
                                 hero.EXP -= Cost.UpgradeBreakthroughArmor;
                                 hero.BreakthroughArmor++;
@@ -381,7 +381,7 @@ namespace MyGame
                             }
                             break;
                         case 4:
-                            if (hero.EXP >= Cost.UpgradeHPmax && hero.HPmax <= 50)
+                            if (hero.EXP >= Cost.UpgradeHPmax && hero.HPmax <= 60)
                             {
                                 hero.EXP -= Cost.UpgradeHPmax;
                                 hero.HPmax += 5;

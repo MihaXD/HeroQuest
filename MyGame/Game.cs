@@ -98,11 +98,6 @@ namespace MyGame
             else if (key == KeyBinds.Attack)
             {
                 Hero.FightMob(hero);
-                if (hero.skin != 'H')
-                {
-                    hero.skin = 'H';
-                    MapTool.World[hero.y, hero.x] = hero.skin;
-                }
             }
             else if (key == KeyBinds.Stealth)
             {
@@ -150,6 +145,7 @@ namespace MyGame
                     key = Console.ReadKey().Key;
                     Control(key, hero);
                 }
+                hero.EXP += Random.Next(4 - GameStats.killBoss, 8 - GameStats.killBoss); // Даются ли эти деньги в конце раунда?
                 if (GameStats.killMob / 40 > GameStats.killBoss)
                 {
                     GameStats.isBossFight = true;
@@ -174,8 +170,6 @@ namespace MyGame
                     MapTool.WorldBase(hero);
                 }
             }
-            hero.EXP += Random.Next(4 - GameStats.killBoss, 7 - GameStats.killBoss);
-
             bool victory = GameStats.win;
 
             if (!victory)

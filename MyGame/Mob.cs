@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace MyGame
 {
@@ -101,7 +102,7 @@ namespace MyGame
                     Mob Vampyr = new Mob()
                     {
                         Name = "Vampyr",
-                        HP = 50,
+                        HP = 55,
                         armorClass = 10,
                         lowDamage = 5,
                         highDamage = 10,
@@ -119,9 +120,9 @@ namespace MyGame
                     {
                         Name = "Thief",
                         HP = 10,
-                        armorClass = 12,
-                        lowDamage = 2,
-                        highDamage = 2,
+                        armorClass = 13,
+                        lowDamage = 4,
+                        highDamage = 4,
                         skin = 'T',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -170,9 +171,9 @@ namespace MyGame
                     {
                         Name = "Ghoul",
                         HP = 20,
-                        armorClass = 8,
+                        armorClass = 11,
                         lowDamage = 3,
-                        highDamage = 6,
+                        highDamage = 8,
                         skin = 'G',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -189,7 +190,7 @@ namespace MyGame
                         HP = 17,
                         armorClass = 6,
                         lowDamage = 2,
-                        highDamage = 6,
+                        highDamage = 5,
                         skin = 's',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -222,8 +223,8 @@ namespace MyGame
                         Name = "Bat",
                         HP = 8,
                         armorClass = 12,
-                        lowDamage = 1,
-                        highDamage = 3,
+                        lowDamage = 2,
+                        highDamage = 5,
                         skin = 'B',
                         moveDistans = 2,
                         attackDistans = 2,
@@ -238,9 +239,9 @@ namespace MyGame
                     {
                         Name = "Fighter",
                         HP = 15,
-                        armorClass = 13,
+                        armorClass = 14,
                         lowDamage = 5,
-                        highDamage = 8,
+                        highDamage = 12,
                         skin = 'F',
                         moveDistans = 1,
                         attackDistans = 1,
@@ -254,10 +255,10 @@ namespace MyGame
                     Mob Hunter = new Mob()
                     {
                         Name = "Hunter",
-                        HP = 30,
-                        armorClass = 14,
-                        lowDamage = 3,
-                        highDamage = 12,
+                        HP = 35,
+                        armorClass = 15,
+                        lowDamage = 4,
+                        highDamage = 10,
                         skin = 'h',
                         moveDistans = 2,
                         attackDistans = 1,
@@ -272,9 +273,9 @@ namespace MyGame
                     {
                         Name = "Dragon",
                         HP = 60,
-                        armorClass = 11,
-                        lowDamage = 5,
-                        highDamage = 10,
+                        armorClass = 12,
+                        lowDamage = 7,
+                        highDamage = 15,
                         skin = 'D',
                         moveDistans = 2,
                         attackDistans = 2,
@@ -288,8 +289,8 @@ namespace MyGame
                     Mob Mage = new Mob()
                     {
                         Name = "Mage",
-                        HP = 35,
-                        armorClass = 12,
+                        HP = 40,
+                        armorClass = 11,
                         lowDamage = 1,
                         highDamage = 16,
                         skin = 'M',
@@ -298,7 +299,7 @@ namespace MyGame
                         EXPmin = 20,
                         EXPmax = 45,
                         tier = 3,
-                        Passive = new string[] { "Endurance", "Emergency", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
+                        Passive = new string[] {"Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
                     };
                     return Mage;
                 case 15:
@@ -323,7 +324,8 @@ namespace MyGame
             }
         }
         public static List<string> DefeatedBosses = new List<string>();
-        private Mob[] GetMobsByTier(int targetTier, int targetTier2 = -1)
+        // Новая версия — возвращает List<Mob>
+        private List<Mob> GetMobsByTier(params int[] tiers)
         {
             Array mobIDs = Enum.GetValues(typeof(MobID));
             List<Mob> result = new List<Mob>();
@@ -331,13 +333,13 @@ namespace MyGame
             foreach (MobID id in mobIDs)
             {
                 Mob mob = new Mob().List(id);
-                if (mob != null && (mob.tier == targetTier || mob.tier == targetTier2))
+                if (mob != null && tiers.Contains(mob.tier)) // Проверяем, входит ли tier в список
                 {
                     result.Add(mob);
                 }
             }
 
-            return result.ToArray();
+            return result;
         }
 
         private void Death(Hero hero, char[,] room)
@@ -435,49 +437,56 @@ namespace MyGame
 
         public void Spawn(out Mob mob, int x1, int x2, int y1, int y2)
         {
-
-            //Рандомим моба
-            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true && GameStats.Trophy[2] == true && GameStats.Trophy[3] == true)
+            // Рандомим моба
+            if (GameStats.Trophy[0] == true && GameStats.Trophy[1] == true &&
+                GameStats.Trophy[2] == true && GameStats.Trophy[3] == true)
+            {
                 mob = new Mob().List(MobID.Lex);
+            }
             else if (GameStats.isBossFight == true)
             {
-                Mob[] moblist = GetMobsByTier(3);
-                Mob selectedMob;
-                do
-                {
-                    byte spawn = (byte)random.Next(0, moblist.Length);
-                    selectedMob = moblist[spawn];
-                }
-                while (DefeatedBosses.Contains(selectedMob.Name));
+                List<Mob> bossList = GetMobsByTier(3);
 
-                mob = selectedMob;
+                // Проверяем, есть ли ещё непобеждённые боссы
+                List<Mob> availableBosses = bossList.FindAll(m => !DefeatedBosses.Contains(m.Name));
+
+                if (availableBosses.Count > 0)
+                {
+                    // Выбираем случайного из доступных
+                    mob = availableBosses[random.Next(0, availableBosses.Count)];
+                }
+                else
+                {
+                    // Все боссы побеждены — спавним Лекса
+                    mob = new Mob().List(MobID.Lex);
+                }
             }
             else if (GameStats.killBoss == 0)
             {
-                Mob[] moblist = GetMobsByTier(1);
-                byte spawn = (byte)random.Next(0, moblist.Length);
-                mob = moblist[spawn];
+                // Только мобы 1-го тира
+                List<Mob> tier1Mobs = GetMobsByTier(1);
+                mob = tier1Mobs[random.Next(0, tier1Mobs.Count)];
             }
             else if (GameStats.killBoss > 2)
             {
-                Mob[] moblist = GetMobsByTier(1, 2);
-                byte spawn = (byte)random.Next(0, moblist.Length);
-                mob = moblist[spawn];
+                // Мобы 1-го и 2-го тира вместе
+                List<Mob> mixedMobs = GetMobsByTier(1, 2);
+                mob = mixedMobs[random.Next(0, mixedMobs.Count)];
             }
             else
             {
-                Mob[] moblist = GetMobsByTier(2);
-                byte spawn = (byte)random.Next(0, moblist.Length);
-                mob = moblist[spawn];
+                // Только мобы 2-го тира
+                List<Mob> tier2Mobs = GetMobsByTier(2);
+                mob = tier2Mobs[random.Next(0, tier2Mobs.Count)];
             }
 
-            //Респавн моба
+            // Респавн моба
             while (true)
             {
                 mob.y = random.Next(y1, y2);
                 mob.x = random.Next(x1, x2);
 
-                //Проверка на то свободно ли место
+                // Проверка на то, свободно ли место
                 if (MapTool.World[mob.y, mob.x] == '_')
                 {
                     MapTool.World[mob.y, mob.x] = mob.skin;
@@ -486,7 +495,6 @@ namespace MyGame
                     return;
                 }
             }
-
         }
 
         private bool Attack(Hero hero, Mob mob)

@@ -27,7 +27,7 @@ namespace MyGame
                 HP = 20,
                 HPmax = 20,
                 skin = 'H',
-                EXP = 25,
+                EXP = 30,
                 moveDistans = 1,
                 attackDistans = 1,
                 Passive = new string[] { "" },
@@ -46,7 +46,7 @@ namespace MyGame
             HP = 20;
             HPmax = 20;
             skin = 'H';
-            EXP = 25;
+            EXP = 30;
             moveDistans = 1;
             attackDistans = 1;
             Passive = new string[] { "" };
@@ -94,7 +94,7 @@ namespace MyGame
 
             if (skin == 'H')
             {
-                if (Random.Next(1, 21) > FailChance)
+                if (Random.Next(1, 21) > 2+FailChance)
                 {
                     skin = '0';
                     hero.moveDistans = 2;
@@ -113,7 +113,7 @@ namespace MyGame
         {
             if (skin != 'H')
             {
-                if (Random.Next(1, 21) < FailChance)
+                if (Random.Next(1, 21) < 4+FailChance)
                 {
                     skin = 'H';
                     MapTool.World[y, x] = skin;
@@ -174,6 +174,12 @@ namespace MyGame
                             {
                                 Mob.listOfCurentMobs[index].HP -= damage;
                             }
+                        }
+                        if (hero.skin != 'H')
+                        {
+                            hero.skin = 'H';
+                            MapTool.World[hero.y, hero.x] = hero.skin;
+                            hero.moveDistans = 1;
                         }
                         return;
                     }
