@@ -122,6 +122,12 @@ namespace MyGame
                         Cost.HealPotion++;
                         break;
                     }
+                case BlessingType.SpiritOfLife:
+                    {
+                        hero.HPmax = 15;
+                        hero.HP = 15;
+                        break;
+                    }
                 default:
                     {
                         break;
