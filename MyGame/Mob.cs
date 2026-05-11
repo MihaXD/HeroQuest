@@ -523,7 +523,7 @@ namespace MyGame
                                 }
                                 else if (diceCheck + GameStats.killBoss > hero.armorClass || diceCheck == 20)
                                 {
-                                    int damage = random.Next(lowDamage, highDamage + 1 + GameStats.killBoss);
+                                    int damage = random.Next(lowDamage, highDamage + 1 + GameStats.killBoss) - BlessingLogic.GetDamageReductionForDE( hero);
                                     GameStats.enemydamage = damage;
                                     PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
@@ -793,6 +793,7 @@ namespace MyGame
                 if (HP <= 0)
                 {
                     Death(hero, MapTool.World);
+                    BlessingLogic.OnMobKilled(hero, mob, hero.isCritical);
                     //Spawn(out mob, room);
                     return;
                 }

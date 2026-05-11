@@ -54,8 +54,6 @@ namespace MyGame
                 Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.listOfCurentMobs[mobIsVisible[0]].armorClass}");
                 Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.listOfCurentMobs[mobIsVisible[0]].skin}");
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.listOfCurentMobs[mobIsVisible[0]].y} X: {Mob.listOfCurentMobs[mobIsVisible[0]].x} \v");
-                Console.WriteLine($" Coin: {hero.Money}");
-                Console.WriteLine($" Kills: {GameStats.killMob}");
                 Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
                 Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
                 Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
@@ -64,9 +62,8 @@ namespace MyGame
                 Console.Write(GameStats.Trophy[0] ? "V " : "_ ");
                 Console.Write(GameStats.Trophy[1] ? "H " : "_ ");
                 Console.Write(GameStats.Trophy[2] ? "D " : "_ ");
-                Console.Write(GameStats.Trophy[3] ? "M" : "_");
-                Console.WriteLine();
-                Console.WriteLine($" Last key: {key}");
+                Console.WriteLine(GameStats.Trophy[3] ? "M" : "_");
+                Console.WriteLine($"Your blessing: {Blessing.GetBlessing(GameStats.CurrentBlessing.Value).Name}");
             }
             //Отрисовка HUD с выключенным дебаг модом
             else
@@ -75,6 +72,7 @@ namespace MyGame
                 Console.WriteLine($" HP: {hero.HP}");
                 Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
                 Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
+                Console.WriteLine($"Your blessing: {Blessing.GetBlessing(GameStats.CurrentBlessing.Value).Name}");
             }
         }
         public static void Control(ConsoleKey key, Hero hero)
@@ -115,12 +113,22 @@ namespace MyGame
             GameStats.ResetGameStats();
             Cost.ResetCost();
             Hero hero = Hero.list[0];
+            GameStats.CurrentBlessing = BlessingScreen.ShowBlessingSelection();
+            Console.Clear();
+            Blessing blessing = Blessing.GetBlessing(GameStats.CurrentBlessing.Value);
+            Console.WriteLine($"\v\v\tBlessing chosen: {blessing.Name}");
+            Console.WriteLine($"\t{blessing.DetailedDescription}");
+            Console.WriteLine("\n\tPress any key to continue...");
+            Console.ReadKey();
+            BlessingLogic.BlessingDebuff(hero);
             char[,] BaseWorld = new char[38, 58];
             char[,] BossWorld = new char[18, 38];
             MapTool.World = BaseWorld;
             MapTool.WorldBase(hero);
 
             StartShop.CreatePerson(hero);
+
+            BlessingLogic.DEDebuff(hero);
 
             ConsoleKey key = ConsoleKey.Enter;
             while (true)
@@ -131,6 +139,11 @@ namespace MyGame
                         break;
                     if (hero.HP <= 0)
                     {
+                        //  Проверка ложного бессмертия перед смертью
+                        if (BlessingLogic.OnDeathPrevention(hero))
+                        {
+                            break;
+                        }
                         Mob.listOfCurentMobs.Clear();
                         break;
                     }
@@ -142,10 +155,17 @@ namespace MyGame
                     //MapTool.WriteArray();
                     Console.WriteLine();
                     HUD(hero, key);
+                    hero.isCritical = false;
                     key = Console.ReadKey().Key;
                     Control(key, hero);
                 }
-                hero.Money += Random.Next(4 - GameStats.killBoss, 8 - GameStats.killBoss); // Даются ли эти деньги в конце раунда?
+                if (hero.HP > 0 && !GameStats.win)
+                {
+                    BlessingLogic.OnRoundEnd(hero);
+                }
+
+                hero.Money += Random.Next(4 - GameStats.killBoss, 8 - GameStats.killBoss);
+
                 if (GameStats.killMob / 40 > GameStats.killBoss)
                 {
                     GameStats.isBossFight = true;
@@ -155,6 +175,7 @@ namespace MyGame
                     GameStats.isBossFight = false;
                 }
                 if (hero.HP <= 0)
+
                     break;
                 
                 if (GameStats.win)

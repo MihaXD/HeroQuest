@@ -76,6 +76,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Blessing.cs" />
+    <Compile Include="BlessLogic.cs" />
+    <Compile Include="BlessScreen.cs" />
     <Compile Include="Game.cs" />
     <Compile Include="GameMenu.cs" />
     <Compile Include="GodMenu.cs" />

@@ -338,7 +338,7 @@ namespace MyGame
                         GameStats.Trophy[1] = true;
                         break;
                     case "Dragon":
-                        Hero.lowDamage = Hero.highDamage / 2;
+                        Hero.lowDamage = Math.Max (Hero.highDamage / 2, Hero.lowDamage);
                         GameStats.Trophy[2] = true;
                         break;
                     case "Mage":

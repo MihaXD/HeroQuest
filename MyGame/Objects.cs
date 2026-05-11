@@ -29,6 +29,8 @@ namespace MyGame
         public static int enemydamage;
         public static bool[] Trophy;
         public static bool isBossFight = false;
+        public static BlessingType? CurrentBlessing { get; set; } = null;
+        public static bool BlessingUsed { get; set; } = false; // Для False Immortality
 
         public static void ResetGameStats()
         {
@@ -90,7 +92,7 @@ namespace MyGame
 
     internal class Cost
     {
-        
+        readonly static Random Random = new Random();
         public static int UpgradeDamage = 2;
         public static int UpgradeArmorClass = 4;
         public static int HealPotion = 2;
@@ -110,6 +112,17 @@ namespace MyGame
             UpgradeBreakthroughArmor = 2;
             UpgradeBadLuck = 5;
             UpgradeFailChance = 5;
+        }
+        public static void RaiseCost(int Increment)
+        {
+            Cost.UpgradeBreakthroughArmor += Increment;
+            Cost.UpgradeBadLuck += Increment;
+            Cost.UpgradeCritChance += Increment;
+            Cost.UpgradeFailChance += Increment;
+            Cost.UpgradeArmorClass += Increment;
+            Cost.UpgradeDamage += Increment;
+            Cost.UpgradeHPmax += Increment;
+            Cost.HealPotion += Increment;
         }
     }
 }

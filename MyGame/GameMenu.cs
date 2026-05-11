@@ -173,7 +173,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.armorClass == 17)
+                if (hero.armorClass == 16)
                 {
                     if (choice == 3)
                     {
@@ -202,7 +202,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.HPmax >= 60)
+                if (hero.HPmax >= 80)
                 {
                     if (choice == 4)
                     {
@@ -373,7 +373,7 @@ namespace MyGame
                             }
                             break;
                         case 3:
-                            if (hero.Money >= Cost.UpgradeArmorClass && hero.armorClass != 17)
+                            if (hero.Money >= Cost.UpgradeArmorClass && hero.armorClass != 16)
                             {
                                 hero.Money -= Cost.UpgradeArmorClass;
                                 hero.armorClass++;
@@ -381,7 +381,7 @@ namespace MyGame
                             }
                             break;
                         case 4:
-                            if (hero.Money >= Cost.UpgradeHPmax && hero.HPmax <= 60)
+                            if (hero.Money >= Cost.UpgradeHPmax && hero.HPmax <= 80)
                             {
                                 hero.Money -= Cost.UpgradeHPmax;
                                 hero.HPmax += 5;
@@ -393,6 +393,7 @@ namespace MyGame
                             if (hero.Money >= Cost.HealPotion && hero.HP <= (hero.HPmax - heal))
                             {
                                 hero.Money -= Cost.HealPotion;
+                                BlessingLogic.SOLDebuff();
                                 hero.HP += heal;
                             }
                             else if (hero.Money >= Cost.HealPotion && hero.HP != hero.HPmax)

@@ -13,6 +13,7 @@ namespace MyGame
         public int FailChance;
         public int BreakthroughArmor;
         public int CritChance;
+        public bool isCritical;
 
         public static List<Hero> list = new List<Hero>()
         {
@@ -27,12 +28,13 @@ namespace MyGame
                 HP = 20,
                 HPmax = 20,
                 skin = 'H',
-                Money = 30,
+                Money = 25,
                 moveDistans = 1,
                 attackDistans = 1,
                 Passive = new string[] { "" },
                 BadLuck = 1,
-                FailChance = 10
+                FailChance = 10,
+                isCritical = false
             }
         };
 
@@ -46,7 +48,7 @@ namespace MyGame
             HP = 20;
             HPmax = 20;
             skin = 'H';
-            Money = 30;
+            Money = 25;
             moveDistans = 1;
             attackDistans = 1;
             Passive = new string[] { "" };
@@ -127,7 +129,7 @@ namespace MyGame
         {
 
             //Сразу прокинул д20 чтобы каждый шаг цикла не считать его
-            int d20 = Random.Next(1, 21);
+            int d20 = Random.Next(1, 21) + BlessingLogic.GetRollBuffForDE (hero);
             GameStats.yourd20 = d20;
             int HiddenCrit = 0;
             if (hero.skin == '0')
@@ -155,7 +157,7 @@ namespace MyGame
 
                     if (isMob)
                     {
-                        int damage = Random.Next(hero.lowDamage, hero.highDamage);
+                        int damage = Random.Next(hero.lowDamage, hero.highDamage) + BlessingLogic.GetDamageBonusForDE (hero);
                         if (Random.Next(1, 101) <= hero.FailChance)
                         {
                             GameStats.yourdamage = damage;
@@ -169,6 +171,7 @@ namespace MyGame
                             if (d20 >= 20 - hero.CritChance - HiddenCrit)
                             {
                                 Mob.listOfCurentMobs[index].HP -= damage * 2;
+                                hero.isCritical = true;
                             }
                             else
                             {
