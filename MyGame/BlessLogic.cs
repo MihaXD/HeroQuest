@@ -118,6 +118,7 @@ namespace MyGame
                 case BlessingType.DeathEdge:
                     {
                         hero.HPmax += 5;
+                        hero.Money -= 5;
                         Cost.HealPotion++;
                         break;
                     }

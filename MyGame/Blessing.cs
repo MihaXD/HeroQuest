@@ -65,6 +65,7 @@ namespace MyGame
                     Description = "Lower HP = Higher damage",
                     DetailedDescription = "The less HP you have, the higher your damage.\n" +
                                           "For every 5 HP missing gain +1 damage.\n" +
+                                          "On <=50% HP +1 d20 attack value. On <= 25% HP +2.\n" +
                                           "Also, you take less damage from attacks based on\n" +
                                           "the number of bosses killed (-1 per boss).\n" +
                                           "Start with 50% HP, but increased Max HP and health potion cost."
