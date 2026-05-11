@@ -13,11 +13,13 @@ namespace MyGame
 
                 Label("Pause");
 
-                PrintStats("Total kills", GameManager.killMob);
+                PrintStats("Total kills", GameStats.killMob);
 
                 Button(0, choice, "Upgrade");
 
-                Button(1, choice, "Back");
+                Button(1, choice, "BattleLog");
+
+                Button(2, choice, "Back");
 
                 if (Program.debugingMode)
                 {
@@ -36,12 +38,12 @@ namespace MyGame
                     switch (Program.debugingMode)
                     {
                         case false:
-                            if (choice < 1)
+                            if (choice < 2)
                                 choice++;
                             break;
 
                         case true:
-                            if (choice < 2)
+                            if (choice < 3)
                                 choice++;
                             break;
                     }
@@ -55,9 +57,12 @@ namespace MyGame
                             Upgrade(hero);
                             break;
                         case 1:
+                            BattleLog.ShowAllBattleLog();
+                            break;
+                        case 2:
 
                             return;
-                        case 2:
+                        case 3:
                             GodMenu.Menu(hero);
                             break;
 
@@ -76,7 +81,7 @@ namespace MyGame
 
                 Label("Upgrade");
 
-                PrintStats("Coin", hero.EXP);
+                PrintStats("Coin", hero.Money);
 
                 Button(0,choice, $"Upgrade damage: {hero.highDamage + 2} Coin: -{Cost.UpgradeDamage}");
 

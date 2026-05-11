@@ -17,7 +17,7 @@ namespace MyGame
                 Console.Clear();
                 Label("God Menu");
 
-                Print($"Total kills: {GameManager.killMob}");
+                Print($"Total kills: {GameStats.killMob}");
 
                 ButtonOnOff(0, choice, "Endless money", endlessMoney);
 
@@ -25,7 +25,7 @@ namespace MyGame
 
                 Button(2, choice, "Suicide");
 
-                Button(3, choice, "Back")
+                Button(3, choice, "Back");
 
                 var key = Console.ReadKey().Key;
 

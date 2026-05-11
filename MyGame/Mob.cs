@@ -347,7 +347,7 @@ namespace MyGame
             Random rand = new Random();
             string name = Name;
             //Сбор статистики
-            GameManager.killMob++;
+            GameStats.killMob++;
             if (tier == 3)
             {
                 GameStats.killBoss++;
@@ -514,11 +514,11 @@ namespace MyGame
                             {
                                 //Проверка КД
                                 int diceCheck = (random.Next(1, 21));
-                                GameManager.enemyd20 = diceCheck;
+                                GameStats.enemyd20 = diceCheck;
                                 if (diceCheck <= hero.BadLuck)
                                 {
                                     int damage = random.Next(lowDamage, highDamage + 1);
-                                    GameManager.enemydamage = damage;
+                                    GameStats.enemydamage = damage;
                                     mob.HP -= damage;
                                     Logging(Name, LogWarning.Attack, "Himself");
                                 }
@@ -548,8 +548,8 @@ namespace MyGame
                                 return true;
                                 //После того как был найден враг не важнр успешная атака или нет завершает ход
                             }
-                            GameManager.enemydamage = 0;
-                            GameManager.enemyd20 = 0;
+                            GameStats.enemydamage = 0;
+                            GameStats.enemyd20 = 0;
                         }
                     }
                     //if (room[i, j] == hero.skin && HasLineOfSight (hero, room))

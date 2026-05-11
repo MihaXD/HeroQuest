@@ -54,12 +54,12 @@ namespace MyGame
                 Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.listOfCurentMobs[mobIsVisible[0]].armorClass}");
                 Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.listOfCurentMobs[mobIsVisible[0]].skin}");
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.listOfCurentMobs[mobIsVisible[0]].y} X: {Mob.listOfCurentMobs[mobIsVisible[0]].x} \v");
-                Console.WriteLine($" Coin: {hero.EXP}");
-                Console.WriteLine($" Kills: {GameManager.killMob}");
+                Console.WriteLine($" Coin: {hero.Money}");
+                Console.WriteLine($" Kills: {GameStats.killMob}");
                 Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
                 Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
-                Console.WriteLine($" Your d20: {GameManager.yourd20} \t\t\t Enemy d20: {GameManager.enemyd20}");
-                Console.WriteLine($" Your damage: {GameManager.yourdamage} \t\t Enemy damage: {GameManager.enemydamage}");
+                Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
+                Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
                 Console.Write("Trophies: ");
                 Console.Write(GameStats.Trophy[0] ? "V " : "_ ");
                 Console.Write(GameStats.Trophy[1] ? "H " : "_ ");
@@ -149,7 +149,7 @@ namespace MyGame
                         Mob.listOfCurentMobs.Clear();
                         break;
                     }
-                    if (GameManager.win)
+                    if (GameStats.win)
                         break;
 
                     Console.Clear();
@@ -181,7 +181,7 @@ namespace MyGame
 
                     break;
                 
-                if (GameManager.win)
+                if (GameStats.win)
                     break;
                 if (GameStats.isBossFight == true)
                 {

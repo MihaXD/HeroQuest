@@ -1,9 +1,10 @@
 ﻿using System;
 using static System.Diagnostics.DebuggableAttribute;
 
+
 namespace MyGame
 {
-    internal class Program
+    internal class Program : UI
     {
         public static bool debugingMode;
         static bool GameOver()
@@ -13,30 +14,13 @@ namespace MyGame
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Game Over \v");
-                Console.WriteLine($"\t Total kills: {GameManager.killMob} \v");
-                if (choice == 0)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Restart \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Restart \v");
-                }
+                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
+                Button(0, choice, "Restart");
 
-                if (choice == 1)
-                {
-                    Console.BackgroundColor = ConsoleColor.White;
-                    Console.ForegroundColor = ConsoleColor.Black;
-                    Console.WriteLine("\t Back \v");
-                    Console.ResetColor();
-                }
-                else
-                {
-                    Console.WriteLine("\t Back \v");
-                }
+                Button(1, choice, "BattleLog");
+
+                Button(2, choice, "Back");
+
                 var key = Console.ReadKey().Key;
                 if (key == KeyBinds.Up)
                 {
@@ -46,7 +30,7 @@ namespace MyGame
 
                 else if (key == KeyBinds.Down)
                 {
-                    if (choice < 1)
+                    if (choice < 2)
                         choice++;
                 }
 
@@ -58,6 +42,9 @@ namespace MyGame
                             return true;
 
                         case 1:
+                            BattleLog.ShowAllBattleLog();
+                            break;
+                        case 2:
                             return false;
                     }
                 }
@@ -71,7 +58,7 @@ namespace MyGame
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t You WON !!! \v");
-                Console.WriteLine($"\t Total kills: {GameManager.killMob} \v");
+                Console.WriteLine($"\t Total kills: {GameStats.killMob} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
@@ -321,7 +308,7 @@ namespace MyGame
                             {
                                 Game.GameRun();
 
-                                if (GameManager.win)
+                                if (GameStats.win)
                                 {
                                     // Если победили — показываем экран победы
                                     if (!Win())  // Если выбрали "Back"

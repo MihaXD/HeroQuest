@@ -162,13 +162,13 @@ namespace MyGame
                         if (Random.Next(1, 101) <= hero.FailChance)
                         {
                             hero.Logging(hero.Name, LogWarning.Attack, "Himself");
-                            GameManager.yourdamage = damage;
+                            GameStats.yourdamage = damage;
                             hero.HP -= damage / 2;
                         }
                         else if ((d20 + hero.BreakthroughArmor) >= Mob.listOfCurentMobs[index].armorClass)
                         {
                             PassiveList.IsTriggeredHero(Triggers.OnHitHero, Mob.listOfCurentMobs[index], hero, damage);
-                            GameManager.yourdamage = damage;
+                            GameStats.yourdamage = damage;
                             PassiveList.IsTriggered(Triggers.OnDamageGain, Mob.listOfCurentMobs[index], hero, damage);
                             if (d20 >= 20 - hero.CritChance - HiddenCrit)
                             {
