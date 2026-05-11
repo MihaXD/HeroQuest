@@ -122,12 +122,12 @@ namespace MyGame
                             switch (endlessMoney)
                             {
                                 case false:
-                                    LastBalans = hero.EXP;
-                                    hero.EXP = int.MaxValue;
+                                    LastBalans = hero.Money;
+                                    hero.Money = int.MaxValue;
                                     endlessMoney = true;
                                     break;
                                 case true:
-                                    hero.EXP = LastBalans;
+                                    hero.Money = LastBalans;
                                     endlessMoney = false;
                                     break;
                             }

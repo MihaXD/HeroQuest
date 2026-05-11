@@ -102,7 +102,7 @@ namespace MyGame
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Upgrade \v");
-                Console.WriteLine($"\v\t Coin = {hero.EXP} \v");
+                Console.WriteLine($"\v\t Coin = {hero.Money} \v");
                 if (choice == 0)
                 {
                     Console.BackgroundColor = ConsoleColor.White;
@@ -173,7 +173,7 @@ namespace MyGame
                     }
                 }
 
-                if (hero.armorClass == 15)
+                if (hero.armorClass == 17)
                 {
                     if (choice == 3)
                     {
@@ -349,71 +349,71 @@ namespace MyGame
                     switch (choice)
                     {
                         case 0:
-                            if (hero.EXP >= Cost.UpgradeDamage)
+                            if (hero.Money >= Cost.UpgradeDamage)
                             {
-                                hero.EXP -= Cost.UpgradeDamage;
+                                hero.Money -= Cost.UpgradeDamage;
                                 hero.highDamage += 2;
                                 Cost.UpgradeDamage += 2;
                             }
                             break;
                         case 1:
-                            if (hero.EXP >= Cost.UpgradeCritChance && hero.CritChance != 10)
+                            if (hero.Money >= Cost.UpgradeCritChance && hero.CritChance != 10)
                             {
-                                hero.EXP -= Cost.UpgradeCritChance;
+                                hero.Money -= Cost.UpgradeCritChance;
                                 hero.CritChance += 1;
                                 Cost.UpgradeCritChance += 3;
                             }
                             break;
                         case 2:
-                            if (hero.EXP >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 7)
+                            if (hero.Money >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 7)
                             {
-                                hero.EXP -= Cost.UpgradeBreakthroughArmor;
+                                hero.Money -= Cost.UpgradeBreakthroughArmor;
                                 hero.BreakthroughArmor++;
                                 Cost.UpgradeBreakthroughArmor += 2;
                             }
                             break;
                         case 3:
-                            if (hero.EXP >= Cost.UpgradeArmorClass && hero.armorClass != 15)
+                            if (hero.Money >= Cost.UpgradeArmorClass && hero.armorClass != 17)
                             {
-                                hero.EXP -= Cost.UpgradeArmorClass;
+                                hero.Money -= Cost.UpgradeArmorClass;
                                 hero.armorClass++;
                                 Cost.UpgradeArmorClass += 2;
                             }
                             break;
                         case 4:
-                            if (hero.EXP >= Cost.UpgradeHPmax && hero.HPmax <= 60)
+                            if (hero.Money >= Cost.UpgradeHPmax && hero.HPmax <= 60)
                             {
-                                hero.EXP -= Cost.UpgradeHPmax;
+                                hero.Money -= Cost.UpgradeHPmax;
                                 hero.HPmax += 5;
                                 Cost.UpgradeHPmax += 2;
                             }
                             break;
                         case 5:
                             int heal = Random.Next(2, 9) + 2;
-                            if (hero.EXP >= Cost.HealPotion && hero.HP <= (hero.HPmax - heal))
+                            if (hero.Money >= Cost.HealPotion && hero.HP <= (hero.HPmax - heal))
                             {
-                                hero.EXP -= Cost.HealPotion;
+                                hero.Money -= Cost.HealPotion;
                                 hero.HP += heal;
                             }
-                            else if (hero.EXP >= Cost.HealPotion && hero.HP != hero.HPmax)
+                            else if (hero.Money >= Cost.HealPotion && hero.HP != hero.HPmax)
                             {
                                 int remainder = hero.HPmax - hero.HP;
-                                hero.EXP -= Cost.HealPotion;
+                                hero.Money -= Cost.HealPotion;
                                 hero.HP += remainder;
                             }
                             break;
                         case 6:
-                            if (hero.EXP >= Cost.UpgradeBadLuck && hero.BadLuck != 5)
+                            if (hero.Money >= Cost.UpgradeBadLuck && hero.BadLuck != 5)
                             {
-                                hero.EXP -= Cost.UpgradeBadLuck;
+                                hero.Money -= Cost.UpgradeBadLuck;
                                 hero.BadLuck += 1;
                                 Cost.UpgradeBadLuck += 5;
                             }
                             break;
                         case 7:
-                            if (hero.EXP >= Cost.UpgradeFailChance && hero.FailChance != 0)
+                            if (hero.Money >= Cost.UpgradeFailChance && hero.FailChance != 0)
                             {
-                                hero.EXP -= Cost.UpgradeFailChance;
+                                hero.Money -= Cost.UpgradeFailChance;
                                 hero.FailChance -= 2;
                                 Cost.UpgradeFailChance += 5;
                             }

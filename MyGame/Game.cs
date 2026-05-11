@@ -54,7 +54,7 @@ namespace MyGame
                 Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.listOfCurentMobs[mobIsVisible[0]].armorClass}");
                 Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.listOfCurentMobs[mobIsVisible[0]].skin}");
                 Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.listOfCurentMobs[mobIsVisible[0]].y} X: {Mob.listOfCurentMobs[mobIsVisible[0]].x} \v");
-                Console.WriteLine($" Coin: {hero.EXP}");
+                Console.WriteLine($" Coin: {hero.Money}");
                 Console.WriteLine($" Kills: {GameStats.killMob}");
                 Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
                 Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
@@ -145,7 +145,7 @@ namespace MyGame
                     key = Console.ReadKey().Key;
                     Control(key, hero);
                 }
-                hero.EXP += Random.Next(4 - GameStats.killBoss, 8 - GameStats.killBoss); // Даются ли эти деньги в конце раунда?
+                hero.Money += Random.Next(4 - GameStats.killBoss, 8 - GameStats.killBoss); // Даются ли эти деньги в конце раунда?
                 if (GameStats.killMob / 40 > GameStats.killBoss)
                 {
                     GameStats.isBossFight = true;

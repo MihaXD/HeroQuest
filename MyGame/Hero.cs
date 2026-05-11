@@ -8,7 +8,7 @@ namespace MyGame
         readonly static Random Random = new Random();
 
         public int HPmax;
-        public int EXP;
+        public int Money;
         public int BadLuck;
         public int FailChance;
         public int BreakthroughArmor;
@@ -27,7 +27,7 @@ namespace MyGame
                 HP = 20,
                 HPmax = 20,
                 skin = 'H',
-                EXP = 30,
+                Money = 30,
                 moveDistans = 1,
                 attackDistans = 1,
                 Passive = new string[] { "" },
@@ -46,7 +46,7 @@ namespace MyGame
             HP = 20;
             HPmax = 20;
             skin = 'H';
-            EXP = 30;
+            Money = 30;
             moveDistans = 1;
             attackDistans = 1;
             Passive = new string[] { "" };

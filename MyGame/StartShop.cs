@@ -15,7 +15,7 @@ namespace MyGame
             {
                 Console.Clear();
                 Console.WriteLine("\v\v\t\t Create your person \v");
-                Console.WriteLine($"\v\t Coin = {hero.EXP} \v");
+                Console.WriteLine($"\v\t Coin = {hero.Money} \v");
 
                 // Damage upgrade (0)
                 if (choice == 0)
@@ -243,58 +243,58 @@ namespace MyGame
                     switch (choice)
                     {
                         case 0:
-                            if (hero.EXP >= Cost.UpgradeDamage)
+                            if (hero.Money >= Cost.UpgradeDamage)
                             {
-                                hero.EXP -= Cost.UpgradeDamage;
+                                hero.Money -= Cost.UpgradeDamage;
                                 hero.highDamage++;
                                 Cost.UpgradeDamage += 2;
                             }
                             break;
                         case 1:
-                            if (hero.EXP >= Cost.UpgradeCritChance && hero.CritChance != 7)
+                            if (hero.Money >= Cost.UpgradeCritChance && hero.CritChance != 7)
                             {
-                                hero.EXP -= Cost.UpgradeCritChance;
+                                hero.Money -= Cost.UpgradeCritChance;
                                 hero.CritChance += 1;
                                 Cost.UpgradeCritChance += 3;
                             }
                             break;
                         case 2:
-                            if (hero.EXP >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
+                            if (hero.Money >= Cost.UpgradeBreakthroughArmor && hero.BreakthroughArmor != 5)
                             {
-                                hero.EXP -= Cost.UpgradeBreakthroughArmor;
+                                hero.Money -= Cost.UpgradeBreakthroughArmor;
                                 hero.BreakthroughArmor++;
                                 Cost.UpgradeBreakthroughArmor += 2;
                             }
                             break;
                         case 3:
-                            if (hero.EXP >= Cost.UpgradeArmorClass && hero.armorClass != 15)
+                            if (hero.Money >= Cost.UpgradeArmorClass && hero.armorClass != 15)
                             {
-                                hero.EXP -= Cost.UpgradeArmorClass;
+                                hero.Money -= Cost.UpgradeArmorClass;
                                 hero.armorClass++;
                                 Cost.UpgradeArmorClass += 2;
                             }
                             break;
                         case 4:
-                            if (hero.EXP >= Cost.UpgradeHPmax && hero.HPmax != 50)
+                            if (hero.Money >= Cost.UpgradeHPmax && hero.HPmax != 50)
                             {
-                                hero.EXP -= Cost.UpgradeHPmax;
+                                hero.Money -= Cost.UpgradeHPmax;
                                 hero.HPmax += 5;
                                 hero.HP = hero.HPmax;
                                 Cost.UpgradeHPmax += 2;
                             }
                             break;
                         case 5: // Bad Luck upgrade
-                            if (hero.EXP >= Cost.UpgradeBadLuck && hero.BadLuck != 5)
+                            if (hero.Money >= Cost.UpgradeBadLuck && hero.BadLuck != 5)
                             {
-                                hero.EXP -= Cost.UpgradeBadLuck;
+                                hero.Money -= Cost.UpgradeBadLuck;
                                 hero.BadLuck += 1;
                                 Cost.UpgradeBadLuck += 5;
                             }
                             break;
                         case 6: // Fail Chance upgrade
-                            if (hero.EXP >= Cost.UpgradeFailChance && hero.FailChance != 0)
+                            if (hero.Money >= Cost.UpgradeFailChance && hero.FailChance != 0)
                             {
-                                hero.EXP -= Cost.UpgradeFailChance;
+                                hero.Money -= Cost.UpgradeFailChance;
                                 hero.FailChance -= 2;
                                 Cost.UpgradeFailChance += 5;
                             }

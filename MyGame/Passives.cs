@@ -151,6 +151,11 @@ namespace MyGame
             Name = "EmergencyHero",
             Conditions = Triggers.OnDamageGainHero
             },
+            new Passives()
+            {
+            Name = "Money bag",
+            Conditions = Triggers.OnDamageGain
+            },
         };
         static string[] AddPassive(Hero hero, string newPassive) //метод для добавления пассивок герою
         {
@@ -301,9 +306,9 @@ namespace MyGame
                     case "Explosive":
                         if (near) {
                             if (rand.Next(1, 21) >= Hero.armorClass)
-                                Hero.HP -= rand.Next (4, 8);
+                                Hero.HP -= rand.Next (5, 8);
                             else
-                                Hero.HP -= rand.Next(0, 5);
+                                Hero.HP -= rand.Next(1, 5);
                         }
                         break;
                     case "Venomous":
@@ -314,7 +319,7 @@ namespace MyGame
                         }
                         break;
                     case "Rich":
-                        Hero.EXP += rand.Next(mob.EXPmin, mob.EXPmax + 1);
+                        Hero.Money += rand.Next(mob.EXPmin, mob.EXPmax + 1);
                         break;
                     case "Tasty":
                         Hero.HP += rand.Next(mob.EXPmin, mob.EXPmax);
@@ -363,7 +368,7 @@ namespace MyGame
                         mob.HP++;
                         continue;
                     case "Stealer":
-                        hero.EXP--;
+                        hero.Money--;
                         mob.EXPmax++;
                         mob.highDamage++;
                         damage += (mob.EXPmax - mob.EXPmin) / 2;
@@ -415,12 +420,12 @@ namespace MyGame
                 switch (mob.Passive[i])
                 {
                     case "Dissolution":
-                        if (rand.Next(1, 21) < 5)
-                            if (hero.armorClass != 10)
+                        if (rand.Next(1, 21) + hero.BadLuck > 10)
+                            if (hero.armorClass > 10)
                                 hero.armorClass--;
-                        if (rand.Next(1, 21) < 5)
+                        if (rand.Next(1, 21) + hero.BadLuck > 10)
                             if (hero.highDamage != hero.lowDamage)
-                                hero.highDamage--;
+                                hero.highDamage-= rand.Next (1,5);
                         break;
                     case "Thorns":
                         hero.HP--;
@@ -433,6 +438,9 @@ namespace MyGame
                         break;
                     case "Fragile":
                         damage++;
+                        break;
+                    case "Money bag":
+                        hero.Money++;
                         break;
                     case "Two heads":
                         if (mob.HP <= 25)
@@ -483,7 +491,7 @@ namespace MyGame
                             hero.HP++;
                         break;
                     case "Greed":
-                        hero.EXP++;
+                        hero.Money++;
                         break;
                     default:
                         break;

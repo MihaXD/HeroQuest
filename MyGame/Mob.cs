@@ -112,7 +112,7 @@ namespace MyGame
                         EXPmin = 15,
                         EXPmax = 30,
                         tier = 3,
-                        Passive = new string[] { "Vampirism", "Undead", "Thrust", "Vampyr", "Emergency" }
+                        Passive = new string[] { "Money bag", "Vampirism", "Undead", "Thrust", "Vampyr", "Emergency" }
                     };
                     return Vampyr;
                 case 4:
@@ -214,7 +214,7 @@ namespace MyGame
                         EXPmin = 2,
                         EXPmax = 4,
                         tier = 1,
-                        Passive = new string[] { "Venomous", "Thrust"}
+                        Passive = new string[] { "Venomous", "Thrust", "Thorns"}
                     };
                     return RottedCorpse;
                 case 10:
@@ -265,7 +265,7 @@ namespace MyGame
                         EXPmin = 15,
                         EXPmax = 30,
                         tier = 3,
-                        Passive = new string[] { "Stealer", "Double strike", "Hunter", "Thrust" }
+                        Passive = new string[] { "Money bag", "Stealer", "Double strike", "Hunter", "Thrust" }
                     };
                     return Hunter;
                 case 13:
@@ -282,7 +282,7 @@ namespace MyGame
                         EXPmin = 25,
                         EXPmax = 40,
                         tier = 3,
-                        Passive = new string[] { "Double strike", "Two heads", "Dragon", "Dissolution" }
+                        Passive = new string[] { "Money bag", "Double strike", "Two heads", "Dragon", "Dissolution" }
                     };
                     return Dragon;
                 case 14:
@@ -299,7 +299,7 @@ namespace MyGame
                         EXPmin = 20,
                         EXPmax = 45,
                         tier = 3,
-                        Passive = new string[] {"Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
+                        Passive = new string[] { "Money bag", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Mage" }
                     };
                     return Mage;
                 case 15:
@@ -316,7 +316,7 @@ namespace MyGame
                         EXPmin = 999,
                         EXPmax = 999,
                         tier = 0,
-                        Passive = new string[] { "Endurance", "Emergency", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX", "Mirror"}
+                        Passive = new string[] {"Money bag", "Endurance", "Emergency", "Dissolution", "Thorns", "Explosive", "Fragile", "Thrust", "Undead", "Vampirism", "Venomous", "Tasty", "Rich", "Stealer", "Double strike", "LEX", "Mirror"}
                     };
                     return Lex;
                 default:
@@ -357,77 +357,77 @@ namespace MyGame
             {
                 case 'S': // Skelet
                     GameStats.killSkelet++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'Z': // Zombie
                     GameStats.killZombie++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'A': // Archer
                     GameStats.killArcher++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'V': // Vampyr
                     GameStats.killVampyr++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'T': // Thief
                     GameStats.killThief++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'C': // Creeper
                     GameStats.killCreeper++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'b': // Lootbug 
                     GameStats.killLootbug++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'G': // Ghoul
                     GameStats.killGhoul++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 's': // Slime 
                     GameStats.killSlime++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'r': // Rotted Corpse
                     GameStats.killRottedCorpse++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'B': // Bat
                     GameStats.killBat++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'F': // Fighter
                     GameStats.killFighter++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'H': // Hunter
                     GameStats.killHunter++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'D': // Dragon
                     GameStats.killDragon++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
 
                 case 'M': // Mage
                     GameStats.killMage++;
-                    hero.EXP += rand.Next(EXPmin, EXPmax + 1);
+                    hero.Money += rand.Next(EXPmin, EXPmax + 1);
                     break;
             }
             //Убираем моба с карты
@@ -521,9 +521,9 @@ namespace MyGame
                                     GameStats.enemydamage = damage;
                                     mob.HP -= damage;
                                 }
-                                else if (diceCheck > hero.armorClass || diceCheck == 20)
+                                else if (diceCheck + GameStats.killBoss > hero.armorClass || diceCheck == 20)
                                 {
-                                    int damage = random.Next(lowDamage, highDamage + 1);
+                                    int damage = random.Next(lowDamage, highDamage + 1 + GameStats.killBoss);
                                     GameStats.enemydamage = damage;
                                     PassiveList.IsTriggered(Triggers.OnHit, mob, hero, damage);
                                     PassiveList.IsTriggeredHero(Triggers.OnDamageGainHero, mob, hero, damage);
