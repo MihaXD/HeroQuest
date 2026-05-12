@@ -103,16 +103,16 @@ namespace MyGame
                     {
                         Console.BackgroundColor = ConsoleColor.Green;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t► CONFIRM");
+                        Console.WriteLine("\t  YES, SIR!!!!!!");
                         Console.ResetColor();
-                        Console.WriteLine("\t  Cancel");
+                        Console.WriteLine("\t►  NO! NO! NO!");
                     }
                     else
                     {
-                        Console.WriteLine("\t  CONFIRM");
+                        Console.WriteLine("\t► YES! YES! YES!");
                         Console.BackgroundColor = ConsoleColor.Red;
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.WriteLine("\t► Cancel");
+                        Console.WriteLine("\t  HELL NO!!!!!");
                         Console.ResetColor();
                     }
 
