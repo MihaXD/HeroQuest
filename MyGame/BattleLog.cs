@@ -13,6 +13,7 @@ namespace MyGame
         Sees = 1,
         Warning = 3,
         Death = 4,
+        Invisible = 5
     }
     internal class BattleLog
     {

@@ -98,12 +98,14 @@ namespace MyGame
             {
                 if (Random.Next(1, 21) > 2+FailChance)
                 {
+                    Logging(Name, LogWarning.Invisible, Name + " going dark");
                     skin = '0';
                     hero.moveDistans = 2;
                 }
             }
             else
             {
+                Logging(Name, LogWarning.Warning, Name + " Visible again");
                 skin = 'H';
                 hero.moveDistans = 1;
             }
