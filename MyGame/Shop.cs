@@ -2,7 +2,7 @@
 
 namespace MyGame
 {
-    internal class GameMenu : UI
+    internal class Shop : UI
     {
         public static void Menu(Hero hero)
         {
@@ -87,11 +87,11 @@ namespace MyGame
 
                 ButtonShopProductMAX(1, choice, "Upgrade Crit. Chance", $"{(hero.CritChance + 1)} Coin: -{Cost.UpgradeCritChance}", hero.CritChance == 10);
 
-                ButtonShopProductMAX(2, choice, "Upgrade Breakthrough Armor", $"{hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor}", hero.BreakthroughArmor == 5);
+                ButtonShopProductMAX(2, choice, "Upgrade Breakthrough Armor", $"{hero.BreakthroughArmor + 1} Coin: -{Cost.UpgradeBreakthroughArmor}", hero.BreakthroughArmor == 7);
 
-                ButtonShopProductMAX(3, choice, "Upgrade Armor class", $"{hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass}", hero.armorClass == 15);
+                ButtonShopProductMAX(3, choice, "Upgrade Armor class", $"{hero.armorClass + 1} Coin: -{Cost.UpgradeArmorClass}", hero.armorClass == 17);
 
-                ButtonShopProductMAX(4, choice, "Upgrade HP max", $"{hero.HPmax + 5} Coin: -{Cost.UpgradeHPmax}", hero.HPmax >= 50);
+                ButtonShopProductMAX(4, choice, "Upgrade HP max", $"{Math.Min (hero.HPmax + 5, 80)} Coin: -{Cost.UpgradeHPmax}", hero.HPmax >= 80);
 
                 ButtonShopProductMAX(5, choice, "Heal potion", $"+2-8 + 2 HP Coin: -{Cost.HealPotion}", hero.HP == hero.HPmax);
 
@@ -144,7 +144,7 @@ namespace MyGame
                             }
                             break;
                         case 3:
-                            if (hero.Money >= Cost.UpgradeArmorClass && hero.armorClass != 16)
+                            if (hero.Money >= Cost.UpgradeArmorClass && hero.armorClass != 17)
                             {
                                 hero.Money -= Cost.UpgradeArmorClass;
                                 hero.armorClass++;
@@ -152,10 +152,10 @@ namespace MyGame
                             }
                             break;
                         case 4:
-                            if (hero.Money >= Cost.UpgradeHPmax && hero.HPmax <= 80)
+                            if (hero.Money >= Cost.UpgradeHPmax && hero.HPmax < 80)
                             {
                                 hero.Money -= Cost.UpgradeHPmax;
-                                hero.HPmax += 5;
+                                hero.HPmax = Math.Min (hero.HPmax + 5, 80);
                                 Cost.UpgradeHPmax += 2;
                             }
                             break;

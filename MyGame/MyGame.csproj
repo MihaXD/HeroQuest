@@ -80,7 +80,7 @@
     <Compile Include="BlessLogic.cs" />
     <Compile Include="BlessScreen.cs" />
     <Compile Include="Game.cs" />
-    <Compile Include="GameMenu.cs" />
+    <Compile Include="Shop.cs" />
     <Compile Include="GodMenu.cs" />
     <Compile Include="Hero.cs" />
     <Compile Include="KeyBinds.cs" />

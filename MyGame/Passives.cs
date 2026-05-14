@@ -420,12 +420,12 @@ namespace MyGame
                 switch (mob.Passive[i])
                 {
                     case "Dissolution":
+                        int damagereduction = rand.Next(1, 5);
                         if (rand.Next(1, 21) + hero.BadLuck > 10)
                             if (hero.armorClass > 10)
                                 hero.armorClass--;
-                        if (rand.Next(1, 21) + hero.BadLuck > 10)
-                            if (hero.highDamage != hero.lowDamage)
-                                hero.highDamage-= rand.Next (1,5);
+                        if ((rand.Next(1, 21) + hero.BadLuck > 10) & (hero.highDamage - damagereduction >= hero.lowDamage))
+                                hero.highDamage = Math.Max(hero.highDamage - damagereduction, hero.lowDamage);
                         break;
                     case "Thorns":
                         hero.HP--;

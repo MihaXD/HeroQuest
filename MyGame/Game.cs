@@ -50,14 +50,7 @@ namespace MyGame
                 Console.WriteLine($"  Hero \t\t\t\t  {Mob.listOfCurentMobs[mobIsVisible[0]].Name} \v");
                 Console.WriteLine($" HP: {hero.HP}\t\t\t\t HP: {Mob.listOfCurentMobs[mobIsVisible[0]].HP}");
                 Console.WriteLine($" MAX HP: {hero.HPmax}");
-                Console.WriteLine($" Damage: {hero.lowDamage}-{hero.highDamage} \t\t\t Damage: {Mob.listOfCurentMobs[mobIsVisible[0]].lowDamage}-{Mob.listOfCurentMobs[mobIsVisible[0]].highDamage} ");
-                Console.WriteLine($" Armor class: {hero.armorClass} \t\t Armor class: {Mob.listOfCurentMobs[mobIsVisible[0]].armorClass}");
-                Console.WriteLine($" Skin: {hero.skin} \t\t\t Skin: {Mob.listOfCurentMobs[mobIsVisible[0]].skin}");
-                Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Positio Y: {Mob.listOfCurentMobs[mobIsVisible[0]].y} X: {Mob.listOfCurentMobs[mobIsVisible[0]].x} \v");
-                Console.WriteLine($" Coin: {hero.Money}");
-                Console.WriteLine($" Kills: {GameStats.killMob}");
-                Console.WriteLine($" Your chance of harming yourself : {hero.FailChance}%");
-                Console.WriteLine($" Enemy's chance of harming themself : {hero.BadLuck * 5}%");
+                Console.WriteLine($" Position Y: {hero.y} X: {hero.x}  \t\t Position Y: {Mob.listOfCurentMobs[mobIsVisible[0]].y} X: {Mob.listOfCurentMobs[mobIsVisible[0]].x}");
                 Console.WriteLine($" Your d20: {GameStats.yourd20} \t\t\t Enemy d20: {GameStats.enemyd20}");
                 Console.WriteLine($" Your damage: {GameStats.yourdamage} \t\t Enemy damage: {GameStats.enemydamage}");
                 Console.Write("Trophies: ");
@@ -105,7 +98,7 @@ namespace MyGame
             }
             else if (key == KeyBinds.Pause)
             {
-                GameMenu.Menu(hero);
+                Shop.Menu(hero);
             }
 
             Mob.RoundMob(hero);

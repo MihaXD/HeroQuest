@@ -794,9 +794,6 @@ namespace MyGame
 
         public void AI(Mob mob, Hero hero)
         {
-            if (HP <= 3)
-                Logging(Name, LogWarning.Warning, Name + " Near death");
-
             //Проверка на смерть моба
             if (HP <= 0)
             {
@@ -878,14 +875,13 @@ namespace MyGame
                 listOfCurentMobs[i].AI(listOfCurentMobs[i], hero);
 
             }
-            for (int i = 0; i < MobIsVisible.Count; i++)
+            // Удаляем ВСЕХ мёртвых мобов (с конца списка!)
+            for (int i = listOfCurentMobs.Count - 1; i >= 0; i--)
             {
-                if (listOfCurentMobs[MobIsVisible[i]].HP <= 0)
+                if (listOfCurentMobs[i].HP <= 0)
                 {
-                    listOfCurentMobs.RemoveAt(MobIsVisible[i]);
-                    break;
+                    listOfCurentMobs.RemoveAt(i);
                 }
-
             }
         }
 
