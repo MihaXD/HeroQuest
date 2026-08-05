@@ -177,6 +177,7 @@ namespace MyGame
                                 hero.Logging(hero.Name, LogWarning.Attack, "Deals a critical hit to " + Mob.listOfCurentMobs[index].Name);
                                 Mob.listOfCurentMobs[index].HP -= damage * 2;
                                 hero.isCritical = true;
+                                BlessingLogic.HealForBL(hero);
                             }
                             else
                             {

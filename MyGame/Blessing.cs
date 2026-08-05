@@ -12,6 +12,7 @@ namespace MyGame
         Mercenary = 1,       // Наемник
         FalseImmortality = 2, // Ложное бессмертие
         DeathEdge = 3,       // Граница смерти
+        Bloodlust = 4,      //Вампиризм
     }
 
     class Blessing
@@ -69,6 +70,16 @@ namespace MyGame
                                           "Also, you take less damage from attacks based on\n" +
                                           "the number of bosses killed (-1 per boss).\n" +
                                           "Start with 50% HP, but increased Max HP and health potion cost."
+                }
+            },
+            { BlessingType.Bloodlust, new Blessing
+                {
+                    Type = BlessingType.Bloodlust,
+                    Name = "Bloodlust",
+                    Description = "Heal upon crit, increase maxHP upon kill",
+                    DetailedDescription = "When you hit enemy with crit you heal 1d4 HP.\n" +
+                                          "When you kill enemy you increase you maximum HP\n" +
+                                          "on 1d2 and heal yourself with 1d5 + 1 HP."
                 }
             }
         };

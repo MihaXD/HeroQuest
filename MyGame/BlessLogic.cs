@@ -27,11 +27,25 @@ namespace MyGame
         // Вызывается при убийстве моба (в Mob.Death)
         public static void OnMobKilled(Hero hero, Mob mob, bool isCritical)
         {
+            Random Random = new Random();
             if (GameStats.CurrentBlessing == BlessingType.Mercenary && isCritical)
             {
                 // Наемник: бонусное золото при критическом убийстве
                 int bonusGold = mob.EXPmax - mob.EXPmin; // Разница между мин и макс наградой за противника
                 hero.Money += bonusGold;
+            }
+            if (GameStats.CurrentBlessing == BlessingType.Bloodlust)
+            {
+                hero.HPmax += Random.Next(1,3);
+                int Blood = Random.Next(2, 7);
+                if (hero.HP + Blood <= hero.HPmax)
+                {
+                    hero.HP += Blood;
+                }
+                else
+                {
+                    hero.HP = hero.HPmax;
+                }
             }
         }
 
@@ -55,6 +69,25 @@ namespace MyGame
                 return true; // Смерть предотвращена
             }
             return false; // Смерть не предотвращена
+        }
+
+        //Лечение при попадании для Bloodlust
+        public static int HealForBL(Hero hero)
+        {
+            Random Random = new Random();
+            if (GameStats.CurrentBlessing == BlessingType.Bloodlust)
+            {
+                int Blood = Random.Next(1, 5);
+                if (hero.HP + Blood <= hero.HPmax)
+                {
+                    hero.HP += Blood;
+                }
+                else
+                {
+                    hero.HP = hero.HPmax;
+                }
+            }
+            return 0;
         }
 
         // Вызывается при расчёте урона героя
@@ -126,6 +159,14 @@ namespace MyGame
                     {
                         hero.HPmax = 15;
                         hero.HP = 15;
+                        break;
+                    }
+                case BlessingType.Bloodlust:
+                    {
+                        hero.HPmax -= 5;
+                        hero.HP /= 2;
+                        Cost.HealPotion += 8;
+                        Cost.UpgradeHPmax = 999;
                         break;
                     }
                 default:

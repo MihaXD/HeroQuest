@@ -18,6 +18,7 @@ namespace MyGame
                 BlessingType.Mercenary,
                 BlessingType.FalseImmortality,
                 BlessingType.DeathEdge,
+                BlessingType.Bloodlust,
             };
 
             bool confirmed = false;
